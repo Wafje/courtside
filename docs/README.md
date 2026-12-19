@@ -29,7 +29,7 @@ the browser and is hard-wired to one club (`BVBL1441`). There is no backend and 
 
 | # | Phase | Status | Depends on |
 |---|---|---|---|
-| 1 | [Hotfix](phases/1-hotfix.md) | In progress | – |
+| 1 | [Hotfix](phases/1-hotfix.md) | Done (`phase-1-hotfix`) | – |
 | 2 | [Foundation: upgrade, API layer, types](phases/2-foundation.md) | Planned | 1 |
 | 3 | [Click-through pages](phases/3-click-through.md) | Planned | 2 |
 | 4 | [Rebrand, favourites and search](phases/4-rebrand-favourites.md) | Planned | 3 |
