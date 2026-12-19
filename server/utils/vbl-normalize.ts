@@ -15,24 +15,44 @@ import type {
   Score,
   SearchResult,
   Standing,
-  TeamRef
+  TeamRef,
+  Venue
 } from '#shared/types/vbl'
 
 // --- Raw shapes -------------------------------------------------------------------------
 
 export interface RawPouleRef { guid: string, naam: string }
 
+export interface RawAddress {
+  straat?: string | null
+  huisNr?: string | null
+  huisNrToev?: string | null
+  postcode?: string | null
+  plaats?: string | null
+}
+
+export interface RawVenue {
+  naam?: string | null
+  adres?: RawAddress | null
+}
+
 export interface RawOrgTeam {
   guid: string
   naam: string
   categorie?: string | null
   poules?: RawPouleRef[] | null
+  shirtKleur?: string | null
 }
 
+/** Also has `email` and `bestuur` (board members): deliberately not read. */
 export interface RawOrg {
   guid: string
   naam: string
   plaats?: string | null
+  adres?: RawAddress | null
+  website?: string | null
+  shirtKleur?: string | null
+  accomms?: RawVenue[] | null
   teams?: RawOrgTeam[] | null
 }
 
@@ -68,16 +88,7 @@ export interface RawMatch {
   pouleGUID?: string | null
   pouleNaam?: string | null
   wedOff?: string[] | null
-  accommodatieDoc?: {
-    naam?: string | null
-    adres?: {
-      straat?: string | null
-      huisNr?: string | null
-      huisNrToev?: string | null
-      postcode?: string | null
-      plaats?: string | null
-    } | null
-  } | null
+  accommodatieDoc?: RawVenue | null
 }
 
 export interface RawPouleTeam {
@@ -97,6 +108,7 @@ export interface RawPoule {
   guid: string
   naam: string
   teams?: RawPouleTeam[] | null
+  relatedPoules?: Array<{ pouleGUID: string, naam: string }> | null
 }
 
 export interface RawParticipant {
@@ -174,6 +186,26 @@ const houseNumber = (number: string | null | undefined, addition: string | null 
   return /^\d+$/.test(extra) ? `${nr}/${extra}` : `${nr}${extra}`
 }
 
+const formatAddress = (address: RawAddress | null | undefined): string =>
+  [address?.straat?.trim(), houseNumber(address?.huisNr, address?.huisNrToev), address?.postcode, address?.plaats?.trim()]
+    .filter(Boolean)
+    .join(' ')
+
+const normalizeVenue = (raw: RawVenue): Venue => ({ name: raw.naam ?? null, address: formatAddress(raw.adres) })
+
+const colour = (raw: string | null | undefined): string | null =>
+  raw && /^#[0-9a-f]{6}$/i.test(raw.trim()) ? raw.trim().toLowerCase() : null
+
+/** Add a scheme to bare domains (`www.example.be`); drop anything that isn't http(s). */
+const website = (raw: string | null | undefined): string | null => {
+  const value = raw?.trim()
+  if (!value) {
+    return null
+  }
+  const url = /^https?:\/\//i.test(value) ? value : `https://${value}`
+  return URL.canParse(url) ? url : null
+}
+
 const toNumber = (raw: string | null | undefined): number => Number(raw?.trim() || 0) || 0
 
 const isPlayed = (gespeeld: string | null | undefined, score: Score | null) =>
@@ -187,12 +219,17 @@ export const normalizeClubTeam = (raw: RawOrgTeam, clubName: string): ClubTeam =
   shortName: raw.naam.replace(clubName, '').trim() || raw.naam,
   category: raw.categorie?.replace(/\s+/g, ' ').trim() ?? '',
   poules: (raw.poules ?? []).map(pouleRef),
+  colour: colour(raw.shirtKleur),
 })
 
 export const normalizeClub = (raw: RawOrg): Club => ({
   id: raw.guid,
   name: raw.naam,
   city: raw.plaats ?? null,
+  address: formatAddress(raw.adres) || null,
+  website: website(raw.website),
+  colour: colour(raw.shirtKleur),
+  venues: (raw.accomms ?? []).map(normalizeVenue),
   teams: (raw.teams ?? []).map(team => normalizeClubTeam(team, raw.naam)),
 })
 
@@ -215,7 +252,6 @@ export const normalizeTeamMatch = (raw: RawTeamMatch): MatchSummary => {
 export const normalizeMatch = (raw: RawMatch): Match => {
   const score = parseScore(raw.uitslag)
   const venue = raw.accommodatieDoc
-  const address = venue?.adres
   return {
     id: raw.guid,
     date: parseDate(raw.datumString),
@@ -227,17 +263,7 @@ export const normalizeMatch = (raw: RawMatch): Match => {
     played: isPlayed(raw.gespeeld, score),
     poule: { id: raw.pouleGUID ?? '', name: raw.pouleNaam?.trim() ?? '' },
     venueName: venue?.naam ?? null,
-    venue: venue
-      ? {
-          name: venue.naam ?? null,
-          address: [
-            address?.straat,
-            houseNumber(address?.huisNr, address?.huisNrToev),
-            address?.postcode,
-            address?.plaats
-          ].filter(Boolean).join(' '),
-        }
-      : null,
+    venue: venue ? normalizeVenue(venue) : null,
     referees: raw.wedOff ?? [],
   }
 }
@@ -256,6 +282,9 @@ export const normalizePoule = (raw: RawPoule): Poule => ({
     pointsAgainst: toNumber(team.ptTegen),
     points: toNumber(team.wedPunt),
   })),
+  related: (raw.relatedPoules ?? [])
+    .filter(p => p.pouleGUID !== raw.guid)
+    .map(p => ({ id: p.pouleGUID, name: p.naam.trim() })),
 })
 
 /**

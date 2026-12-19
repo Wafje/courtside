@@ -28,6 +28,9 @@ export const usePoule = (id: MaybeRefOrGetter<string | null | undefined>) =>
     }
   )
 
+export const usePouleMatches = (id: MaybeRefOrGetter<string>) =>
+  useFetch<MatchSummary[]>(() => `${api('poules', id)()}/matches`)
+
 export const useMatch = (id: MaybeRefOrGetter<string>) =>
   useFetch<Match>(api('matches', id))
 

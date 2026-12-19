@@ -10,6 +10,19 @@ const VBL_API = 'https://vblcb.wisseq.eu/VBLCB_WebService/data'
  */
 const vblToken = () => 'na'
 
+/**
+ * Cache settings for the API routes. Bump `CACHE_VERSION` whenever a normalizer's output
+ * changes shape, so cached responses in the old shape are not served after a deploy
+ * (or from `.data/` in development).
+ */
+const CACHE_VERSION = '3'
+export const vblCache = (name: string, maxAgeSeconds: number) => ({
+  name: `vbl-${name}`,
+  maxAge: maxAgeSeconds,
+  swr: true,
+  integrity: CACHE_VERSION,
+})
+
 /** GUIDs look like `BVBL1441`, `BVBL1441HSE  1` or `BVBL26279150WVHSE31AJE`. */
 const GUID_PATTERN = /^BVBL[A-Z0-9 ]{1,40}$/i
 

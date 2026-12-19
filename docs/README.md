@@ -33,7 +33,7 @@ the browser and is hard-wired to one club (`BVBL1441`). There is no backend and 
 | 1 | [Hotfix](phases/1-hotfix.md) | Done (`phase-1-hotfix`) | – |
 | 2a | [Upgrade: Nuxt 4, Node, dependencies](phases/2a-upgrade.md) | Done (`phase-2a-upgrade`) | 1 |
 | 2b | [Foundation: API layer, types, components](phases/2b-foundation.md) | Done (`phase-2b-foundation`), language open | 2a |
-| 3 | [Click-through pages](phases/3-click-through.md) | Planned | 2b |
+| 3 | [Click-through pages](phases/3-click-through.md) | Done | 2b |
 | 4 | [Rebrand, favourites and search](phases/4-rebrand-favourites.md) | Planned | 3 |
 | 5 | [Match page and calendar](phases/5-match-and-calendar.md) | Planned | 2b |
 | 6 | [VBL login and sync](phases/6-login-and-sync.md) | Blocked on VBL | 2b |

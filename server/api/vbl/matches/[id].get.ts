@@ -13,4 +13,4 @@ export default defineCachedEventHandler(async (event) => {
     throw notFound('Match')
   }
   return normalizeMatch(match)
-}, { name: 'vbl-match', maxAge: 60, swr: true })
+}, vblCache('match', 60))

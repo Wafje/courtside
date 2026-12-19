@@ -73,19 +73,29 @@ export interface ClubTeam {
   /** Name without the club name, e.g. `HSE A`. */
   shortName: string
   category: string
+  /** The first poule is the league; the others are cup rounds. Friendlies are not listed. */
   poules: PouleRef[]
+  /** Shirt colour (`#rrggbb`) when the team has its own. */
+  colour: string | null
 }
 
 export interface Club {
   id: string
   name: string
   city: string | null
+  /** One line: street, number, postcode and town. */
+  address: string | null
+  website: string | null
+  /** Shirt colour (`#rrggbb`). */
+  colour: string | null
+  venues: Venue[]
   teams: ClubTeam[]
 }
 
 export interface Team extends ClubTeam {
   clubId: string
   clubName: string
+  clubColour: string | null
 }
 
 export interface Standing {
@@ -104,6 +114,8 @@ export interface Poule {
   id: string
   name: string
   standings: Standing[]
+  /** Other series at the same level (e.g. series B next to A). */
+  related: PouleRef[]
 }
 
 export interface SearchResult {

@@ -8,4 +8,4 @@ export default defineCachedEventHandler(async (event) => {
     vblPut<RawEvents>('DwfVgngByWedGuid', { WedGUID: id })
   ])
   return buildBoxScore(participants, events)
-}, { name: 'vbl-boxscore', maxAge: 60, swr: true })
+}, vblCache('boxscore', 60))

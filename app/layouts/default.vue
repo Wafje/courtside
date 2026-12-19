@@ -12,8 +12,6 @@
 </template>
 
 <script setup lang="ts">
-const APP_NAME = 'Koninklijke Basket Avelgem'
-
 useHead({
   htmlAttrs: {
     class: 'h-full bg-gray-50',

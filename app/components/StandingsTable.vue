@@ -66,12 +66,13 @@
       <tr
         v-for="row in standings"
         :key="row.team.id"
+        :class="row.team.id === highlight ? 'bg-yellow-100 font-semibold' : ''"
       >
         <td class="text-yellow-600 px-2 text-left">
           {{ row.rank ?? '-' }}
         </td>
         <td class="px-2 text-left">
-          {{ row.team.name }}
+          <TeamLink :team="row.team" />
         </td>
         <td class="hidden px-2 text-center sm:table-cell font-thin">
           {{ row.won }}
@@ -99,5 +100,9 @@
 <script setup lang="ts">
 import type { Standing } from '#shared/types/vbl'
 
-defineProps<{ standings: Standing[] }>()
+defineProps<{
+  standings: Standing[]
+  /** Team id whose row stands out. */
+  highlight?: string
+}>()
 </script>

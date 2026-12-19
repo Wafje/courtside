@@ -13,4 +13,4 @@ export default defineCachedEventHandler(async (event): Promise<SearchResult[]> =
   return [...(teams ?? []), ...(poules ?? [])]
     .map(normalizeSearchHit)
     .filter((hit): hit is SearchResult => hit !== null)
-}, { name: 'vbl-search', maxAge: 60 * 60, swr: true })
+}, vblCache('search', 60 * 60))
