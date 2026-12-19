@@ -28,9 +28,8 @@ can't add the `?preset=` parameter, so the app does the redirect.
   | kba.nead.be | `ec17aee346b11c37.vercel-dns-017.com` |
   | scaldis.nead.be | `ba1fc71258f0f6d9.vercel-dns-017.com` |
 
-- **Deploys:** every push to `main` deploys to production once the Vercel GitHub app has access to
-  the repository (GitHub → Settings → Applications → Vercel → Repository access), and the project is
-  connected (`vercel git connect`, or Vercel → Settings → Git).
+- **Deploys:** the project is connected to `Wafje/courtside`: every push to `main` deploys to
+  production, other branches get a preview deployment.
 
 ## Notes
 
