@@ -3,7 +3,7 @@
     <li v-for="match in matches" :key="match.guid">
       <div class="flex flex-col items-center pt-4">
         <div class="font-thin">
-          {{ convertDate(match.datumString, match.beginTijd) }}
+          {{ formatMatchDate(match.datumString, match.beginTijd) }}
         </div>
         <div class="py-1 flex flex-row justify-between w-full">
           <div class="flex-1 flex items-center justify-start">
@@ -33,7 +33,6 @@
 
 <script setup lang="ts">
 import { MapPinIcon } from '@heroicons/vue/24/outline'
-import moment from 'moment'
 
 const props = defineProps<{ teamguid: string }>()
 
@@ -47,11 +46,6 @@ matches.sort((a, b) => { return a.jsDTCode - b.jsDTCode })
 const getImageUrl = (guid: string) => {
   const regex = /BVBL\d+/g
   return `https://vblcb.wisseq.eu/vbldata/organisatie/${guid.match(regex)}_Small.jpg`
-}
-
-const convertDate = (date: string, time: string) => {
-  const dt = moment(date + ' ' + time, 'DD-MM-YYYY HH.mm')
-  return dt.format('dd DD MMM. HH:mm')
 }
 
 const convertScore = (score: string) => {

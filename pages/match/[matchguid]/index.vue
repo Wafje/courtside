@@ -2,7 +2,7 @@
   <div class="mx-auto max-w-2xl">
     <div class="flex flex-col items-center py-4">
       <div class="font-thin">
-        {{ convertDate(match.datumString, match.beginTijd) }}
+        {{ formatMatchDate(match.datumString, match.beginTijd) }}
       </div>
       <div class="py-1 flex flex-row justify-between w-full">
         <div class="flex-1 flex items-center justify-start">
@@ -42,8 +42,6 @@
 </template>
 
 <script setup>
-import moment from 'moment'
-
 const route = useRoute()
 
 const url = new URL('https://vblcb.wisseq.eu/VBLCB_WebService/data/MatchByWedGuid')
@@ -135,11 +133,6 @@ const getImageUrl = (guid) => {
   if (!guid) { return }
   const regex = /BVBL\d+/g
   return `https://vblcb.wisseq.eu/vbldata/organisatie/${guid.match(regex)}_Small.jpg`
-}
-
-const convertDate = (date, time) => {
-  const dt = moment(date + ' ' + time, 'DD-MM-YYYY HH.mm')
-  return dt.format('dd DD MMM. HH:mm')
 }
 
 const convertScore = (score) => {
