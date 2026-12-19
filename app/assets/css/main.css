@@ -11,3 +11,12 @@
     cursor: pointer;
   }
 }
+
+@layer components {
+  /* No tap highlight or text selection on tappable badges and tabs (mobile). */
+  .no-highlights {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+}

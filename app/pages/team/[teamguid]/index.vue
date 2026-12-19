@@ -10,7 +10,7 @@
         >
           <button
             :class="[
-              'no_highlights',
+              'no-highlights',
               'w-full rounded-lg py-2.5 text-sm font-medium leading-5',
               'outline-hidden',
               selected
@@ -24,32 +24,25 @@
       </TabList>
       <TabPanels class="mt-2">
         <TabPanel>
-          <TeamMatches :teamguid="route.params.teamguid" />
+          <TeamMatches :teamguid="teamId" />
         </TabPanel>
         <TabPanel>
-          <TeamRanking :teamguid="route.params.teamguid" />
+          <TeamRanking :teamguid="teamId" />
         </TabPanel>
       </TabPanels>
     </TabGroup>
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { TabGroup, TabList, Tab, TabPanels, TabPanel } from '@headlessui/vue'
 
 const route = useRoute()
+const teamId = computed(() => String(route.params.teamguid))
 
 const categories = ['Matches', 'Ranking']
-</script>
 
-<style>
-.no_highlights{
-      -webkit-tap-highlight-color: transparent;
-      -webkit-touch-callout: none;
-      -webkit-user-select: none;
-      -khtml-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-    }
-</style>
+// Shares its request with the Ranking tab (same key).
+const { data: team } = await useTeam(teamId)
+useHead({ title: () => team.value?.name })
+</script>
