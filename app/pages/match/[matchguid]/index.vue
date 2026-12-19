@@ -125,6 +125,12 @@
         <p class="mt-2 px-2 text-xs text-gray-500">
           {{ $t('sheet.starters') }}
         </p>
+        <p
+          v-if="[...boxScore.home.players, ...boxScore.away.players].some(p => p.minutes !== null)"
+          class="mt-1 px-2 text-xs text-gray-500"
+        >
+          {{ $t('sheet.minutesNote') }}
+        </p>
       </template>
     </template>
   </div>

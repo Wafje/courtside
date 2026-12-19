@@ -10,33 +10,15 @@
     <p class="mt-1 text-gray-500">
       {{ $t('calendar.hint') }}
     </p>
-    <div class="mt-2 flex flex-wrap gap-2 pb-1">
-      <a
-        :href="webcalUrl"
-        class="rounded-md bg-orange-600 px-3 py-1.5 font-semibold text-white hover:bg-orange-500"
-      >{{ $t('calendar.subscribe') }}</a>
-      <a
-        :href="googleUrl"
-        target="_blank"
-        rel="noopener"
-        class="rounded-md bg-white px-3 py-1.5 font-semibold text-gray-700 ring-1 ring-gray-200 hover:bg-gray-50"
-      >{{ $t('calendar.google') }}</a>
-      <a
-        :href="feedUrl"
-        download
-        class="rounded-md bg-white px-3 py-1.5 font-semibold text-gray-700 ring-1 ring-gray-200 hover:bg-gray-50"
-      >{{ $t('calendar.download') }}</a>
-    </div>
+    <CalendarLinks
+      class="mt-2 pb-1"
+      :team-id="teamId"
+    />
   </details>
 </template>
 
 <script setup lang="ts">
 import { CalendarDaysIcon } from '@heroicons/vue/24/outline'
 
-const props = defineProps<{ teamId: string }>()
-
-const feedUrl = computed(() => `${window.location.origin}/api/calendar/team/${encodeGuid(props.teamId)}.ics`)
-// webcal:// makes calendar apps subscribe (and keep checking) instead of importing once.
-const webcalUrl = computed(() => feedUrl.value.replace(/^https?:/, 'webcal:'))
-const googleUrl = computed(() => `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcalUrl.value)}`)
+defineProps<{ teamId: string }>()
 </script>

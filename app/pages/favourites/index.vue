@@ -73,6 +73,31 @@
     </p>
 
     <section
+      v-if="favouriteTeams.length"
+      class="rounded-md bg-white px-4 py-3 text-sm shadow-xs"
+    >
+      <h2 class="mb-1 font-medium text-gray-900">
+        {{ $t('calendar.favouritesTitle') }}
+      </h2>
+      <p class="mb-3 text-gray-600">
+        {{ $t('calendar.favouritesHint') }}
+      </p>
+      <ul
+        role="list"
+        class="divide-y divide-gray-100"
+      >
+        <li
+          v-for="team in favouriteTeams"
+          :key="team.id"
+          class="flex flex-wrap items-center justify-between gap-2 py-2"
+        >
+          <span class="min-w-0 truncate">{{ team.name }}</span>
+          <CalendarLinks :team-id="team.id" />
+        </li>
+      </ul>
+    </section>
+
+    <section
       v-if="favourites.length"
       class="rounded-md bg-white px-4 py-3 text-sm shadow-xs"
     >
@@ -113,6 +138,7 @@ usePageTitle(() => t('favourites.title'))
 const route = useRoute()
 const router = useRouter()
 const { favourites, addAll } = useFavourites()
+const favouriteTeams = computed(() => favourites.value.filter(item => item.type === 'team'))
 const { copy, copied } = useClipboard({ legacy: true })
 
 const shareUrl = computed(() =>

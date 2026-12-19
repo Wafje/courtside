@@ -64,6 +64,11 @@ export interface BoxScorePlayer {
   fouls: number
   threes: number
   freeThrows: number
+  /**
+   * Approximate minutes on court, from substitutions logged per whole minute.
+   * `null` when the score sheet's substitutions don't add up (then no player gets minutes).
+   */
+  minutes: number | null
   /** In the starting five. */
   starter: boolean
   captain: boolean

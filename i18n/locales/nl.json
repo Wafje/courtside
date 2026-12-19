@@ -59,7 +59,9 @@
     "points": "P",
     "pointsLong": "Punten",
     "freeThrows": "1",
-    "freeThrowsLong": "Vrije worpen"
+    "freeThrowsLong": "Vrije worpen",
+    "minutes": "Min",
+    "minutesLong": "Speelminuten (benadering)"
   },
   "competition": {
     "all": "Alles",
@@ -162,13 +164,15 @@
     "assistant": "Assistent",
     "starters": "Vetgedrukt: basisvijf · (K): kapitein",
     "captain": "kapitein",
-    "period": "Periode"
+    "period": "Periode",
+    "minutesNote": "Min: benadering op basis van de wissels, die per minuut genoteerd worden."
   },
   "calendar": {
     "title": "Agenda",
     "subscribe": "Abonneren",
     "google": "Google Agenda",
-    "download": "Downloaden (.ics)",
-    "hint": "Alle wedstrijden in je agenda; uitgestelde wedstrijden worden automatisch bijgewerkt."
+    "hint": "Alle wedstrijden in je agenda, via de agenda van Basketbal Vlaanderen. Uitgestelde wedstrijden worden automatisch bijgewerkt.",
+    "favouritesTitle": "Agenda's van je ploegen",
+    "favouritesHint": "Abonneer je per ploeg op de agenda van Basketbal Vlaanderen."
   }
 }
