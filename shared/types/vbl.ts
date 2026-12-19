@@ -121,6 +121,9 @@ export interface Poule {
 export interface SearchResult {
   id: string
   name: string
-  type: 'team' | 'poule'
+  /** Clubs are derived from the team hits (VBL's search has no club search). */
+  type: 'club' | 'team' | 'poule'
   category: string | null
+  /** For clubs and teams. */
+  clubId: string | null
 }

@@ -37,6 +37,8 @@ Array of matches, **not sorted** (sort on `jsDTCode`). Fields: `guid`, `tTGUID`/
 Array with one poule: `guid`, `naam`, `relatedPoules`, `teams[]` = **the standings**:
 `rangNr` (padded, trim it), `naam`, `guid`, `wedAant`, `wedWinst`, `wedGelijk`, `wedVerloren`,
 `wedPunt`, `ptVoor`, `ptTegen`, `wedWinStreak`. Replaces the dead `TeamDetailByGuid` for rankings.
+For youth poules the anonymous response lists every team with all zeros, even mid-season: VBL
+seems to show those standings only to logged-in members of the clubs involved.
 
 ### `GET MatchByWedGuid?issguid={matchGuid}`
 Array with **the match object directly** (changed in 2026: it used to be wrapped in `doc`).

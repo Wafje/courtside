@@ -5,14 +5,20 @@
       @retry="refreshPoule()"
     />
     <template v-else-if="poule">
-      <h1 class="mb-1 text-lg font-semibold">
-        {{ poule.name }}
-      </h1>
+      <div class="mb-1 flex items-start gap-2">
+        <h1 class="flex-1 text-lg font-semibold">
+          {{ poule.name }}
+        </h1>
+        <FavouriteButton
+          class="text-gray-400"
+          :item="pouleBookmark(poule)"
+        />
+      </div>
       <div
         v-if="poule.related.length"
         class="mb-3 flex flex-wrap items-center gap-2 text-xs"
       >
-        <span class="text-gray-500">Other series:</span>
+        <span class="text-gray-500">{{ $t('poule.otherSeries') }}</span>
         <NuxtLink
           v-for="related in poule.related"
           :key="related.id"
@@ -22,30 +28,31 @@
           {{ related.name }}
         </NuxtLink>
       </div>
-      <AppTabs :tabs="['Ranking', 'Matches']">
+      <AppTabs :tabs="[$t('poule.ranking'), $t('poule.matches')]">
         <template #tab-0>
+          <StandingsHidden v-if="standingsHidden(poule.standings, poule.id, matches)" />
           <StandingsTable
-            v-if="poule.standings.length"
+            v-else-if="poule.standings.length"
             :standings="poule.standings"
           />
           <p
             v-else
             class="py-8 text-center font-thin"
           >
-            No ranking available.
+            {{ $t('standings.none') }}
           </p>
         </template>
         <template #tab-1>
           <ErrorState
             v-if="matchesError"
-            message="Could not load the matches."
+            :message="$t('match.listError')"
             @retry="refreshMatches()"
           />
           <p
             v-else-if="matchesStatus === 'pending'"
             class="py-8 text-center font-thin"
           >
-            Loading matches…
+            {{ $t('match.loadingList') }}
           </p>
           <MatchList
             v-else
@@ -73,4 +80,5 @@ const {
 } = usePouleMatches(pouleId)
 
 usePageTitle(() => poule.value?.name)
+useRecordVisit(() => poule.value && pouleBookmark(poule.value))
 </script>

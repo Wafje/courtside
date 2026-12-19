@@ -20,7 +20,7 @@
     v-if="!matches.length"
     class="py-8 text-center font-thin"
   >
-    No matches.
+    {{ $t('match.none') }}
   </p>
 </template>
 

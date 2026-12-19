@@ -32,9 +32,9 @@ the browser and is hard-wired to one club (`BVBL1441`). There is no backend and 
 |---|---|---|---|
 | 1 | [Hotfix](phases/1-hotfix.md) | Done (`phase-1-hotfix`) | – |
 | 2a | [Upgrade: Nuxt 4, Node, dependencies](phases/2a-upgrade.md) | Done (`phase-2a-upgrade`) | 1 |
-| 2b | [Foundation: API layer, types, components](phases/2b-foundation.md) | Done (`phase-2b-foundation`), language open | 2a |
-| 3 | [Click-through pages](phases/3-click-through.md) | Done | 2b |
-| 4 | [Rebrand, favourites and search](phases/4-rebrand-favourites.md) | Planned | 3 |
+| 2b | [Foundation: API layer, types, components](phases/2b-foundation.md) | Done (`phase-2b-foundation`) | 2a |
+| 3 | [Click-through pages](phases/3-click-through.md) | Done (`phase-3-click-through`) | 2b |
+| 4 | [Rebrand, favourites and search](phases/4-rebrand-favourites.md) | Done (domain open) | 3 |
 | 5 | [Match page and calendar](phases/5-match-and-calendar.md) | Planned | 2b |
 | 6 | [VBL login and sync](phases/6-login-and-sync.md) | Blocked on VBL | 2b |
 
@@ -51,4 +51,4 @@ takes calendar time, not development time.
 - **Never show or store personal data** the API leaks: email addresses (`AccountInfo`), birth dates,
   data from `RelByRelGuid`. See [vbl-api.md](vbl-api.md#privacy).
 - **Unofficial branding.** No VBL logo or name as the brand; a footer says the data comes from Basketbal Vlaanderen.
-- **Pick one interface language** (Dutch suggested) and stick to it.
+- **Interface language:** Dutch. Every text goes in `i18n/locales/nl.json`, never in a component.
