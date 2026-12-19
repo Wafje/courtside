@@ -11,7 +11,7 @@ in the Nuxt 4 structure.
 
 | Package | Now | Target | Notes |
 |---|---|---|---|
-| Node | 24.11 | **≥ 24.15** | Nuxt 4.7 requires `^22.22.3 \|\| ^24.15.0 \|\| >=26`. Today's `nuxi dev` hang is likely related. |
+| Node | 24.11 | **≥ 24.15** | Nuxt 4.7 requires `^22.22.3 \|\| ^24.15.0 \|\| >=26`. (The `nuxi dev` hang is not Node-related: it also hangs on 24.24 with Nuxt 3.8.) |
 | `nuxt` | 3.8.1 | 4.7.x | See migration steps below. |
 | `vue`, `vue-router` | 3.3.8, 4.2.5 | follow Nuxt | Nuxt 4.7 depends on `vue ^3.5` and `vue-router ^5`; don't pin other versions. |
 | `@nuxt/devtools` | 1.0.2 (`latest`) | 4.x, pinned | Nuxt no longer installs it itself; pin it instead of `latest`, or drop it. |
@@ -31,7 +31,7 @@ in the Nuxt 4 structure.
 | `eslint` | 8.53 | 9.x / 10.x | `@nuxt/eslint` supports `^9 \|\| ^10`. |
 | `@nuxtjs/eslint-config-typescript` | 12.1.0 | **remove** | Legacy `.eslintrc` config; replace with `@nuxt/eslint` (flat `eslint.config.mjs`). |
 
-Also choose one package manager: the repo has a `yarn.lock`, and `npm` was used locally.
+Package manager: stay on Yarn 1 (`yarn.lock`), the one the repo and Vercel already use.
 
 ## Steps
 
