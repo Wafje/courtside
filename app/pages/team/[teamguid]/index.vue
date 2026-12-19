@@ -1,48 +1,61 @@
 <template>
   <div class="mx-auto max-w-2xl">
-    <TabGroup>
-      <TabList class="flex space-x-1 rounded-xl bg-green-900/20 p-1">
-        <Tab
-          v-for="category in categories"
-          :key="category"
-          v-slot="{ selected }"
-          as="template"
-        >
-          <button
-            :class="[
-              'no-highlights',
-              'w-full rounded-lg py-2.5 text-sm font-medium leading-5',
-              'outline-hidden',
-              selected
-                ? 'bg-white text-green-700 shadow-sm'
-                : 'text-green-100 hover:bg-white/[0.12] hover:text-white',
-            ]"
-          >
-            {{ category }}
-          </button>
-        </Tab>
-      </TabList>
-      <TabPanels class="mt-2">
-        <TabPanel>
-          <TeamMatches :teamguid="teamId" />
-        </TabPanel>
-        <TabPanel>
-          <TeamRanking :teamguid="teamId" />
-        </TabPanel>
-      </TabPanels>
-    </TabGroup>
+    <ErrorState
+      v-if="teamError"
+      @retry="refreshAll"
+    />
+    <template v-else-if="team">
+      <AppBreadcrumbs
+        :items="[
+          { label: team.clubName, to: clubPath(team.clubId) },
+          { label: team.shortName },
+        ]"
+      />
+      <TeamHeader
+        :team="team"
+        :matches="matches ?? []"
+      />
+      <AppTabs
+        class="mt-4"
+        :tabs="['Matches', 'Ranking']"
+      >
+        <template #tab-0>
+          <ErrorState
+            v-if="matchesError"
+            message="Could not load the matches."
+            @retry="refreshMatches()"
+          />
+          <TeamMatches
+            v-else-if="matches"
+            :team="team"
+            :matches="matches"
+          />
+        </template>
+        <template #tab-1>
+          <TeamRanking :team="team" />
+        </template>
+      </AppTabs>
+    </template>
   </div>
 </template>
 
 <script setup lang="ts">
-import { TabGroup, TabList, Tab, TabPanels, TabPanel } from '@headlessui/vue'
+definePageMeta({
+  // The match list scrolls to the last played match itself; only back/forward
+  // navigation lets the router restore the previous position.
+  scrollToTop: () => useState<boolean>('nav-was-history').value,
+})
 
 const route = useRoute()
 const teamId = computed(() => String(route.params.teamguid))
 
-const categories = ['Matches', 'Ranking']
+// Both requests start before either is awaited.
+const [
+  { data: team, error: teamError, refresh: refreshTeam },
+  { data: matches, error: matchesError, refresh: refreshMatches }
+] = await Promise.all([useTeam(teamId), useTeamMatches(teamId)])
 
-// Shares its request with the Ranking tab (same key).
-const { data: team } = await useTeam(teamId)
-useHead({ title: () => team.value?.name })
+const refreshAll = () => Promise.all([refreshTeam(), refreshMatches()])
+
+usePageTitle(() => team.value?.name)
 </script>

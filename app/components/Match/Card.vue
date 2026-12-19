@@ -3,6 +3,8 @@
     <MatchHeader
       class="pt-4"
       :match="match"
+      :perspective="perspective"
+      :tag="tag"
       link
     />
     <div class="flex justify-end py-4">
@@ -10,7 +12,7 @@
         v-if="match.venueName"
         type="button"
         class="inline-flex items-center gap-x-1.5 rounded-md bg-white text-yellow-700 shadow-sm px-3 py-2 text-xs font-semibold hover:bg-yellow-50"
-        @click="openMaps(match.id)"
+        @click="openMatchVenue(match.id)"
       >
         {{ match.venueName }}
         <MapPinIcon
@@ -26,7 +28,11 @@
 import { MapPinIcon } from '@heroicons/vue/24/outline'
 import type { MatchSummary } from '#shared/types/vbl'
 
-defineProps<{ match: MatchSummary }>()
+defineProps<{
+  match: MatchSummary
+  perspective?: string
+  tag?: string
+}>()
 
-const openMaps = useVenueMaps()
+const { openMatchVenue } = useVenueMaps()
 </script>
