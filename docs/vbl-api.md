@@ -30,7 +30,8 @@ Works for any club.
 ### `GET TeamMatchesByGuid?teamguid={teamGuid}`
 Array of matches, **not sorted** (sort on `jsDTCode`). Fields: `guid`, `tTGUID`/`tTNaam` (home),
 `tUGUID`/`tUNaam` (away), `datumString` (`DD-MM-YYYY`), `beginTijd` (`HH.mm`), `jsDTCode` (epoch ms),
-`gespeeld` (`G` played / `N` not), `uitslag` (`" 58- 70"`, empty if not played), `accGUID`, `accNaam`,
+`gespeeld` (`G` played / `N` not), `uitslag` (`" 58- 70"`, empty if not played), `accGUID`, `accNaam`
+(the venue; `accGUID` matches a `guid` in the home club's `accomms` from `OrgDetailByGuid`, which has the address),
 `pouleGUID`, `pouleNaam`, `wedOff[]` (referees). Friendlies show up as poules named `... OEFEN`.
 
 ### `GET pouleByGuid?pouleguid={pouleGuid}`
@@ -53,7 +54,8 @@ Same match, now wrapped in `_default` (was `doc`). Prefer `MatchByWedGuid`.
 ### `PUT DwfDeelByWedGuid`: match participants
 Body: `{ "AuthHeader": "na", "WQVer": "ddc1.0", "WedGUID": "{matchGuid}", "CRUD": "R" }`
 Returns `TtDeel` (home) and `TuDeel` (away). Per person: `RelGUID`, `Naam`, `RugNr`, `Functie`
-(`S` player, `C` coach, `A` assistant, `D` delegate), `Rol1e5` (starter), `RolAanv` (captain).
+(`S` player, `C` coach, `A` assistant, `D` delegate), `Rol1e5` (`Y` for the five starters; also `Y`
+on coaches, so only read it for players), `RolAanv` (`Y` for the captain). Staff names can be empty.
 ⚠️ Also returns `AccountInfo` (an email address) and `GebDat` (birth date). Never use them.
 
 ### `PUT DwfVgngByWedGuid`: match events
@@ -70,7 +72,11 @@ Returns `GebNis[]`. Per event: `GebType`, `Periode`, `Minuut`, `TofU` (`T` home,
 | 50 | Substitution | `in`, `uit` |
 | 60 | Remark | `Uitslag:  58- 70`, ` 5de fout!` |
 
-Summing type-10 points per team reproduces the official result.
+Summing type-10 points per team reproduces the official result. Events are chronological;
+`Minuut` is 1-10 within the period (whole minutes only), `Periode` 99 holds after-match remarks.
+
+`MatchByWedGuid`'s live fields (`liveStand`, `liveStats`, `dwfStatus`) were empty for every match checked,
+including on match day; the app decides "live" from the start time instead.
 
 ### `PUT WqSearch`: search
 Body: `{ "AuthHeader": "na", "WQVer": "ddc1.0", "CbBucket": "iss", "ZoekCode": "Avelgem", "ZoekMethode": "Team" }`
