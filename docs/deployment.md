@@ -10,29 +10,27 @@ Why redirect instead of serving the app on all three domains: favourites are sto
 so one address keeps everyone's favourites in one place. Vercel's own "redirect domain" option
 can't add the `?preset=` parameter, so the app does the redirect.
 
-## One-time setup
+## Setup (done 2026-12-20)
 
-1. **GitHub:** create an empty repository `courtside` (no README or licence), then push:
-   ```sh
-   git remote rename origin kba-old            # keep the old repository as a second remote
-   git remote add origin git@github.com:<user>/courtside.git
-   git push -u origin main
-   ```
-2. **Vercel:** Add New → Project → import `courtside`. Framework preset: Nuxt (detected).
-   Settings → General → Node.js version: **24.x** (Nuxt 4.7 needs ≥ 24.15).
-   No environment variables are needed.
-3. **Domains** (Vercel project → Settings → Domains):
-   - First remove `kba.nead.be` from the old KBA project and `scaldis.nead.be` from the old Scaldis
-     project (a domain can only belong to one project).
-   - Add `courtside.nead.be`, `kba.nead.be` and `scaldis.nead.be` to the new project, each as a normal
-     domain (not "redirect to another domain"), all on the Production environment.
-4. **DNS** for `nead.be`:
-   - If the domain's nameservers are Vercel's, Vercel creates the records itself.
-   - Otherwise, at the DNS provider: a `CNAME` record for `courtside`, `kba` and `scaldis`, each to
-     `cname.vercel-dns.com` (Vercel shows the exact value per domain). kba and scaldis probably
-     already have this record from the old projects; then nothing changes.
-5. **Check:** open https://kba.nead.be → you land on https://courtside.nead.be with KBA HSE A as a
-   favourite; same for scaldis. Then archive or delete the old Vercel projects.
+- **GitHub:** `Wafje/courtside` (public). The old KBA repository is kept as the git remote `kba-old`.
+- **Vercel:** project `courtside` (team "sanderlesage's projects"), framework Nuxt, Node.js 24.x
+  (Nuxt 4.7 needs ≥ 24.15). No environment variables. Production also answers on
+  `courtside-brown.vercel.app` (`courtside.vercel.app` belongs to someone else).
+- **Domains:** `courtside.nead.be`, `kba.nead.be` and `scaldis.nead.be` are normal domains on the
+  `courtside` project (not "redirect"). kba and scaldis were removed from the old projects
+  `kbavelgem-pwa` and `scaldis`, which can be archived or deleted.
+- **DNS (Route53):** all three names are `CNAME cname.vercel-dns.com`, which works. Vercel now
+  recommends a per-domain target instead; switching is optional:
+
+  | Name | Recommended CNAME |
+  |---|---|
+  | courtside.nead.be | `b5afdb0e14e43d02.vercel-dns-017.com` |
+  | kba.nead.be | `ec17aee346b11c37.vercel-dns-017.com` |
+  | scaldis.nead.be | `ba1fc71258f0f6d9.vercel-dns-017.com` |
+
+- **Deploys:** every push to `main` deploys to production once the Vercel GitHub app has access to
+  the repository (GitHub → Settings → Applications → Vercel → Repository access), and the project is
+  connected (`vercel git connect`, or Vercel → Settings → Git).
 
 ## Notes
 
