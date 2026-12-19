@@ -94,6 +94,17 @@ export const standingsHidden = (standings: Standing[], pouleId: string, matches:
   standings.every(s => s.played === 0)
   && (matches ?? []).some(m => m.poule.id === pouleId && m.played)
 
+/**
+ * Basketbal Vlaanderen's own calendar feed of a team (the "Exporteer wedstrijdprogramma" link on
+ * vblweb.wisseq.eu). Their site writes the team GUID with its spaces as zeros: `BVBL1441HSE001`.
+ */
+export const vblCalendarUrl = (teamId: string, scheme: 'webcal' | 'https' = 'webcal') =>
+  `${scheme}://vblcal.wisseq.eu/vblcalsync/calsync.aspx?guid=${encodeURIComponent(teamId.replace(/ /g, '0'))}`
+
+/** Google Calendar's "add by URL" for a feed. */
+export const googleCalendarUrl = (feedUrl: string) =>
+  `https://www.google.com/calendar/render?cid=${encodeURIComponent(feedUrl)}`
+
 /** Live window after the start time; a basketball match takes under two hours. */
 const LIVE_WINDOW_MS = 3 * 60 * 60 * 1000
 

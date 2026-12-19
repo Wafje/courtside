@@ -8,6 +8,7 @@
         <col>
         <col>
         <col>
+        <col v-if="hasMinutes">
       </colgroup>
       <thead class="border-b border-white/10 text-sm leading-6">
         <tr>
@@ -22,6 +23,13 @@
             class="py-2 px-2 font-semibold"
           >
             {{ $t('boxScore.name') }}
+          </th>
+          <th
+            v-if="hasMinutes"
+            scope="col"
+            class="py-2 px-2 text-center font-semibold"
+          >
+            <abbr :title="$t('boxScore.minutesLong')">{{ $t('boxScore.minutes') }}</abbr>
           </th>
           <th
             scope="col"
@@ -69,6 +77,12 @@
             >(K)</abbr>
           </td>
           <td
+            v-if="hasMinutes"
+            class="px-2 text-center text-gray-600"
+          >
+            {{ player.minutes }}
+          </td>
+          <td
             class="px-2 text-center"
             :class="{ 'font-semibold text-red-700': player.fouls >= 5 }"
           >
@@ -106,5 +120,7 @@
 <script setup lang="ts">
 import type { TeamSheet } from '#shared/types/vbl'
 
-defineProps<{ team: TeamSheet }>()
+const props = defineProps<{ team: TeamSheet }>()
+
+const hasMinutes = computed(() => props.team.players.some(player => player.minutes !== null))
 </script>
