@@ -18,7 +18,7 @@ can't add the `?preset=` parameter, so the app does the redirect.
   `courtside-brown.vercel.app` (`courtside.vercel.app` belongs to someone else).
 - **Domains:** `courtside.nead.be`, `kba.nead.be` and `scaldis.nead.be` are normal domains on the
   `courtside` project (not "redirect"). kba and scaldis were removed from the old projects
-  `kbavelgem-pwa` and `scaldis`, which can be archived or deleted.
+  `kbavelgem-pwa` and `scaldis`, which were then deleted (2026-12-20).
 - **DNS (Route53):** all three names are `CNAME cname.vercel-dns.com`, which works. Vercel now
   recommends a per-domain target instead; switching is optional:
 
