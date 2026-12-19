@@ -93,3 +93,16 @@ export const accentStyle = (colour: string | null | undefined) => {
 export const standingsHidden = (standings: Standing[], pouleId: string, matches: MatchSummary[] | null | undefined) =>
   standings.every(s => s.played === 0)
   && (matches ?? []).some(m => m.poule.id === pouleId && m.played)
+
+/** Live window after the start time; a basketball match takes under two hours. */
+const LIVE_WINDOW_MS = 3 * 60 * 60 * 1000
+
+/**
+ * A match is live from its start time until it has a result (at most 3 hours).
+ * VBL's own live fields (`liveStand`, `liveStats`) are not filled in, so this is a guess from the schedule.
+ */
+export const isLive = (match: Pick<MatchSummary, 'played' | 'timestamp'>, now = Date.now()) =>
+  !match.played && match.timestamp !== null && now >= match.timestamp && now - match.timestamp < LIVE_WINDOW_MS
+
+/** Label for a period: quarters `K1`-`K4`, overtimes `V1`, `V2`, ... */
+export const periodKey = (period: number) => (period <= 4 ? { key: 'quarter', n: period } : { key: 'overtime', n: period - 4 })

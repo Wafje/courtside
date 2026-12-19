@@ -10,12 +10,17 @@ import type {
   ClubTeam,
   Match,
   MatchSummary,
+  PeriodScore,
   Poule,
   PouleRef,
   Score,
+  ScorePoint,
   SearchResult,
+  StaffMember,
   Standing,
   TeamRef,
+  TeamSheet,
+  TeamTotals,
   Venue
 } from '#shared/types/vbl'
 
@@ -32,6 +37,7 @@ export interface RawAddress {
 }
 
 export interface RawVenue {
+  guid?: string | null
   naam?: string | null
   adres?: RawAddress | null
 }
@@ -68,6 +74,7 @@ export interface RawTeamMatch {
   jsDTCode?: number | null
   gespeeld?: string | null
   uitslag?: string | null
+  accGUID?: string | null
   accNaam?: string | null
   pouleGUID?: string | null
   pouleNaam?: string | null
@@ -117,6 +124,10 @@ export interface RawParticipant {
   RugNr?: string | null
   /** `S` player, `C` coach, `A` assistant, `D` delegate. */
   Functie?: string | null
+  /** `Y` when in the starting five. */
+  Rol1e5?: string | null
+  /** `Y` for the captain. */
+  RolAanv?: string | null
 }
 
 export interface RawParticipants {
@@ -127,6 +138,10 @@ export interface RawParticipants {
 export interface RawEvent {
   /** 10 score, 20 timeout, 30 foul, 40 period, 50 substitution, 60 remark. */
   GebType: number
+  /** 1-4 quarters, 5+ overtime, 99 after the match. */
+  Periode?: number | null
+  /** 1-10 within the period. */
+  Minuut?: number | null
   /** `T` home, `U` away, `X` none. */
   TofU: string
   RelGUID?: string | null
@@ -191,7 +206,8 @@ const formatAddress = (address: RawAddress | null | undefined): string =>
     .filter(Boolean)
     .join(' ')
 
-const normalizeVenue = (raw: RawVenue): Venue => ({ name: raw.naam ?? null, address: formatAddress(raw.adres) })
+export const normalizeVenue = (raw: RawVenue): Venue =>
+  ({ id: raw.guid ?? null, name: raw.naam ?? null, address: formatAddress(raw.adres) })
 
 const colour = (raw: string | null | undefined): string | null =>
   raw && /^#[0-9a-f]{6}$/i.test(raw.trim()) ? raw.trim().toLowerCase() : null
@@ -245,6 +261,7 @@ export const normalizeTeamMatch = (raw: RawTeamMatch): MatchSummary => {
     score,
     played: isPlayed(raw.gespeeld, score),
     poule: { id: raw.pouleGUID ?? '', name: raw.pouleNaam?.trim() ?? '' },
+    venueId: raw.accGUID ?? null,
     venueName: raw.accNaam ?? null,
   }
 }
@@ -262,6 +279,7 @@ export const normalizeMatch = (raw: RawMatch): Match => {
     score,
     played: isPlayed(raw.gespeeld, score),
     poule: { id: raw.pouleGUID ?? '', name: raw.pouleNaam?.trim() ?? '' },
+    venueId: venue?.guid ?? null,
     venueName: venue?.naam ?? null,
     venue: venue ? normalizeVenue(venue) : null,
     referees: raw.wedOff ?? [],
@@ -291,42 +309,106 @@ export const normalizePoule = (raw: RawPoule): Poule => ({
  * Per-player points, fouls and three-pointers, from the participants and the event log.
  * Only players (`Functie` `S`) are listed; events of coaches and the bench are ignored.
  */
-export const buildBoxScore = (participants: RawParticipants | null, events: RawEvents | null): BoxScore => {
-  const squad = (raw: RawParticipant[] | null | undefined) => new Map<string, BoxScorePlayer>(
-    (raw ?? [])
-      .filter(p => p.Functie === 'S')
-      .map(p => [p.RelGUID, {
+const emptyTotals = (): TeamTotals => ({ points: 0, freeThrows: 0, twos: 0, threes: 0, fouls: 0, timeouts: 0 })
+
+const sheet = (raw: RawParticipant[] | null | undefined) => {
+  const players = new Map<string, BoxScorePlayer>()
+  const staff: StaffMember[] = []
+  for (const p of raw ?? []) {
+    if (p.Functie === 'S') {
+      players.set(p.RelGUID, {
         id: p.RelGUID,
         number: p.RugNr?.trim() ? Number(p.RugNr) : null,
         name: p.Naam,
         points: 0,
         fouls: 0,
         threes: 0,
-      }])
-  )
-  const home = squad(participants?.TtDeel)
-  const away = squad(participants?.TuDeel)
+        freeThrows: 0,
+        starter: p.Rol1e5 === 'Y',
+        captain: p.RolAanv === 'Y',
+      })
+    }
+    else if ((p.Functie === 'C' || p.Functie === 'A') && p.Naam?.trim()) {
+      staff.push({ id: p.RelGUID, name: p.Naam, role: p.Functie === 'C' ? 'coach' : 'assistant' })
+    }
+  }
+  // Head coach first.
+  staff.sort((a, b) => Number(a.role === 'assistant') - Number(b.role === 'assistant'))
+  return { players, staff, totals: emptyTotals() }
+}
+
+/**
+ * Box score, period scores and score flow from the digital score sheet.
+ * Events are chronological; a score event's text is "<points> (<home>-<away>)", e.g. "3 (2-7)".
+ */
+export const buildBoxScore = (participants: RawParticipants | null, events: RawEvents | null): BoxScore => {
+  const home = sheet(participants?.TtDeel)
+  const away = sheet(participants?.TuDeel)
+  const periods = new Map<number, PeriodScore>()
+  const flow: ScorePoint[] = []
+  const running = { home: 0, away: 0 }
+
+  const periodOf = (event: RawEvent) => {
+    const period = Number(event.Periode)
+    return period >= 1 && period < 99 ? period : null
+  }
 
   for (const event of events?.GebNis ?? []) {
-    const team = event.TofU === 'T' ? home : event.TofU === 'U' ? away : null
-    const player = event.RelGUID ? team?.get(event.RelGUID) : undefined
-    if (!player) {
+    const period = periodOf(event)
+    if (period && (event.GebType === 10 || event.GebType === 40) && !periods.has(period)) {
+      periods.set(period, { period, home: 0, away: 0 })
+    }
+    const side = event.TofU === 'T' ? 'home' : event.TofU === 'U' ? 'away' : null
+    if (!side) {
       continue
     }
+    const team = side === 'home' ? home : away
+    const player = event.RelGUID ? team.players.get(event.RelGUID) : undefined
+
     if (event.GebType === 10) {
-      // Text is "<points> (<home>-<away>)", e.g. "3 (2-7)".
-      const points = Number(event.Text?.match(/\d+/)?.[0] ?? 0)
-      player.points += points
-      if (points === 3) {
-        player.threes += 1
+      const text = event.Text ?? ''
+      const points = Number(text.match(/\d+/)?.[0] ?? 0)
+      team.totals.points += points
+      if (points === 1) team.totals.freeThrows += 1
+      else if (points === 2) team.totals.twos += 1
+      else if (points === 3) team.totals.threes += 1
+      if (player) {
+        player.points += points
+        if (points === 3) player.threes += 1
+        if (points === 1) player.freeThrows += 1
+      }
+      // The running score in the text is authoritative; fall back to adding up.
+      const score = text.match(/\((\d+)\s*-\s*(\d+)\)/)
+      running[side] += points
+      if (score) {
+        running.home = Number(score[1])
+        running.away = Number(score[2])
+      }
+      if (period) {
+        periods.get(period)![side] += points
+        flow.push({ period, minute: Number(event.Minuut) || 1, home: running.home, away: running.away, side, points })
       }
     }
+    else if (event.GebType === 20) {
+      team.totals.timeouts += 1
+    }
     else if (event.GebType === 30) {
-      player.fouls += 1
+      team.totals.fouls += 1
+      if (player) {
+        player.fouls += 1
+      }
     }
   }
 
-  return { home: [...home.values()], away: [...away.values()] }
+  const toSheet = (team: ReturnType<typeof sheet>): TeamSheet =>
+    ({ players: [...team.players.values()], staff: team.staff, totals: team.totals })
+
+  return {
+    home: toSheet(home),
+    away: toSheet(away),
+    periods: [...periods.values()].sort((a, b) => a.period - b.period),
+    flow,
+  }
 }
 
 export const normalizeSearchHit = (raw: RawSearchHit): SearchResult | null => {
