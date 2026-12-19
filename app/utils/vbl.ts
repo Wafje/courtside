@@ -1,4 +1,4 @@
-import type { ClubTeam, MatchSummary } from '#shared/types/vbl'
+import type { ClubTeam, MatchSummary, Standing } from '#shared/types/vbl'
 
 /** Club logo (small), served by VBL. */
 export const logoUrl = (clubId: string | null | undefined): string | undefined =>
@@ -85,3 +85,11 @@ export const accentStyle = (colour: string | null | undefined) => {
   const luminance = 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
   return { backgroundColor: background, color: luminance > 0.4 ? '#111827' : '#ffffff' }
 }
+
+/**
+ * VBL hides the standings of (youth) poules from anonymous users: the teams are listed with
+ * all zeros although matches have been played. Seen when the poule has a played match.
+ */
+export const standingsHidden = (standings: Standing[], pouleId: string, matches: MatchSummary[] | null | undefined) =>
+  standings.every(s => s.played === 0)
+  && (matches ?? []).some(m => m.poule.id === pouleId && m.played)

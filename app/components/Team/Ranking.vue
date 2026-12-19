@@ -33,7 +33,9 @@
         </NuxtLink>
         - {{ team.category }}
       </p>
+      <StandingsHidden v-if="standingsHidden(poule.standings, poule.id, matches)" />
       <StandingsTable
+        v-else
         :standings="poule.standings"
         :highlight="team.id"
       />
@@ -48,9 +50,13 @@
 </template>
 
 <script setup lang="ts">
-import type { Team } from '#shared/types/vbl'
+import type { MatchSummary, Team } from '#shared/types/vbl'
 
-const props = defineProps<{ team: Team }>()
+const props = defineProps<{
+  team: Team
+  /** The team's matches, to tell hidden standings from a season that hasn't started. */
+  matches?: MatchSummary[] | null
+}>()
 
 // The league (first poule) by default; cup rounds can be picked when there are any.
 const selectedId = ref(props.team.poules[0]?.id)

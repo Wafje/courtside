@@ -32,7 +32,10 @@
           />
         </template>
         <template #tab-1>
-          <TeamRanking :team="team" />
+          <TeamRanking
+            :team="team"
+            :matches="matches"
+          />
         </template>
       </AppTabs>
     </template>

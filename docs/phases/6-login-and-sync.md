@@ -27,6 +27,8 @@ Ask Basketbal Vlaanderen / Wisseq for:
 
 Meanwhile, to find out what login unlocks: log in on `vblstats.wisseq.eu`, open the browser's network tab
 and check what `TeamDetailByGuid` (roster `spelersLijst`?) and `StatCbGet` return.
+Also check `pouleByGuid` for a youth poule: anonymously it returns all zeros, and the standings
+are probably visible only to logged-in members of the clubs in that poule.
 
 **Alternative:** basketballstatsvlaanderen.be offers a Club-API with a per-club API key (`/api-docs`).
 Possible for KBA-specific features, less so for a general app.

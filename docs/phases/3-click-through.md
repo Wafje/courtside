@@ -59,7 +59,8 @@ Team GUIDs contain two spaces: encode them in URLs, and make sure links round-tr
 ## Left for later
 
 - Team roster: needs login (phase 6).
-- Some youth poules have no standings in VBL's data and show all zeros.
+- Youth standings: VBL lists the teams with all zeros for anonymous users (they seem to need a login
+  linked to one of the clubs). The app says so instead of showing the zeros (`standingsHidden()`).
 - The poule's Matches tab combines every team's schedule on the server (about 0.3 s uncached).
 
 ## Done when

@@ -24,8 +24,9 @@
       </div>
       <AppTabs :tabs="['Ranking', 'Matches']">
         <template #tab-0>
+          <StandingsHidden v-if="standingsHidden(poule.standings, poule.id, matches)" />
           <StandingsTable
-            v-if="poule.standings.length"
+            v-else-if="poule.standings.length"
             :standings="poule.standings"
           />
           <p
