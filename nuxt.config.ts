@@ -16,20 +16,35 @@ export default defineNuxtConfig({
     },
   },
   pwa: {
+    registerType: 'autoUpdate',
+    // Same manifest URL, service worker URL and start URL as the previous PWA module,
+    // so installed apps keep working and pick up the new service worker.
+    manifestFilename: 'manifest.json',
     manifest: {
       name: 'Koninklijke Basket Avelgem',
-      description: 'App to display ranking and matches',
-      background_color: '#212529',
       short_name: 'KB Avelgem',
+      description: 'App to display ranking and matches',
+      lang: 'en',
+      start_url: '/?standalone=true',
+      display: 'standalone',
+      background_color: '#212529',
+      theme_color: '#000000',
+      icons: [
+        { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: '/pwa-maskable-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+        { src: '/pwa-maskable-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+      ],
     },
-    icon: {
-      maskablePadding: 0,
+    generateSW: {
+      // The SPA shell is served by the Nitro server, not a precached index.html,
+      // so there is no offline navigation fallback.
+      navigateFallback: null,
     },
   },
   modules: [
     '@nuxtjs/device',
-    '@kevinmarrec/nuxt-pwa'
-
+    '@vite-pwa/nuxt'
   ],
   css: ['~/assets/css/main.css'],
   postcss: {
@@ -37,9 +52,6 @@ export default defineNuxtConfig({
       tailwindcss: {},
       autoprefixer: {},
     },
-  },
-  experimental: {
-    watcher: 'parcel',
   },
   ssr: false,
   devtools: {

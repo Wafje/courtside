@@ -37,6 +37,8 @@ Package manager: stay on Yarn 1 (`yarn.lock`), the one the repo and Vercel alrea
 
 One commit per step; after each step run the checks under "Done when".
 
+Progress: steps 1–4 done (`nuxi dev` works again since step 3).
+
 1. **Node:** install Node ≥ 24.15. Add `.nvmrc` and `"engines"` to `package.json`, update
    `.devcontainer/devcontainer.json`, and set the same version in the Vercel project settings.
 2. **Remove `moment`:** format dates with `Intl.DateTimeFormat` in a small helper (phase 2b moves it to `utils/`).
@@ -49,6 +51,12 @@ One commit per step; after each step run the checks under "Done when".
    - remove `experimental.watcher: 'parcel'` unless something still needs it.
 4. **PWA:** swap `@kevinmarrec/nuxt-pwa` for `@vite-pwa/nuxt`, with the same name, colours and icons.
    The service worker changes, so check that an already-installed PWA updates (scope and start URL unchanged).
+   *Done together with step 3:* the old module crashes `nuxt prepare` on Nuxt 4 (its bundled `sharp`
+   binary fails to load), and `@nuxtjs/device` 3 is disabled on Nuxt 4, so both had to change at once.
+   The manifest keeps the old URL (`/manifest.json`), start URL and colours; the service worker keeps `/sw.js`.
+   Icons are the files the old module generated, now committed as `public/pwa-*.png`.
+   `navigateFallback` must stay `null`: the SPA shell is served by Nitro, not precached, and a fallback
+   to `/` makes the service worker fail at startup.
 5. **Tailwind 4:** run the official upgrade tool (`npx @tailwindcss/upgrade`). It moves the config into
    `main.css` (`@import "tailwindcss"`, `@theme` for the Anton font) and renames some utilities
    (e.g. `shadow` → `shadow-sm`, default ring width). Remove `tailwind.config.js`, `postcss` and `autoprefixer`.
