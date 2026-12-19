@@ -1,0 +1,129 @@
+{
+  "app": {
+    "tagline": "Wedstrijden, uitslagen en klassementen van het Vlaamse basketbal",
+    "unofficial": "Onofficiële app · gegevens van Basketbal Vlaanderen",
+    "back": "Terug",
+    "home": "Start"
+  },
+  "common": {
+    "loadError": "Kon de gegevens van Basketbal Vlaanderen niet laden.",
+    "retry": "Opnieuw proberen",
+    "loading": "Laden…",
+    "breadcrumb": "Kruimelpad"
+  },
+  "result": {
+    "short": { "W": "W", "D": "G", "L": "V" },
+    "long": { "W": "Gewonnen", "D": "Gelijk", "L": "Verloren" },
+    "streak": {
+      "W": "{n} keer op rij gewonnen",
+      "D": "{n} keer op rij gelijk",
+      "L": "{n} keer op rij verloren"
+    }
+  },
+  "match": {
+    "title": "Wedstrijd",
+    "home": "Thuis",
+    "away": "Uit",
+    "vs": "vs",
+    "poule": "Reeks",
+    "venue": "Sporthal",
+    "referees": "Scheidsrechters",
+    "openInMaps": "{place} openen in kaarten",
+    "theVenue": "de sporthal",
+    "noScoreSheet": "Nog geen scoreblad.",
+    "scoreSheetError": "Kon het scoreblad niet laden.",
+    "none": "Geen wedstrijden.",
+    "listError": "Kon de wedstrijden niet laden.",
+    "loadingList": "Wedstrijden laden…",
+    "today": "Vandaag",
+    "next": "Volgende wedstrijd",
+    "last": "Laatste uitslag"
+  },
+  "boxScore": {
+    "number": "#",
+    "name": "Naam",
+    "fouls": "F",
+    "foulsLong": "Fouten",
+    "threes": "3",
+    "threesLong": "Driepunters",
+    "points": "P",
+    "pointsLong": "Punten"
+  },
+  "competition": {
+    "all": "Alles",
+    "league": "Competitie",
+    "cup": "Beker",
+    "friendly": "Oefenwedstrijd"
+  },
+  "standings": {
+    "rank": "#",
+    "team": "Ploeg",
+    "won": "W",
+    "wonLong": "Gewonnen",
+    "drawn": "G",
+    "drawnLong": "Gelijk",
+    "lost": "V",
+    "lostLong": "Verloren",
+    "pointsFor": "+",
+    "pointsForLong": "Punten voor",
+    "pointsAgainst": "-",
+    "pointsAgainstLong": "Punten tegen",
+    "points": "P",
+    "pointsLong": "Klassementspunten",
+    "none": "Geen klassement beschikbaar.",
+    "hidden": "Basketbal Vlaanderen deelt het klassement van deze reeks niet publiek.",
+    "hiddenWhy": "Jeugdklassementen zijn alleen zichtbaar voor aangemelde leden van de clubs."
+  },
+  "team": {
+    "matches": "Wedstrijden",
+    "ranking": "Klassement",
+    "league": "Competitie"
+  },
+  "club": {
+    "teams": "Ploegen",
+    "venues": "Sporthallen"
+  },
+  "poule": {
+    "otherSeries": "Andere reeksen:",
+    "ranking": "Klassement",
+    "matches": "Wedstrijden"
+  },
+  "search": {
+    "label": "Zoeken",
+    "placeholder": "Zoek een club, ploeg of reeks",
+    "minLength": "Typ minstens 3 letters.",
+    "noResults": "Niets gevonden voor “{q}”.",
+    "error": "Zoeken lukt nu niet.",
+    "clubs": "Clubs",
+    "teams": "Ploegen",
+    "poules": "Reeksen"
+  },
+  "favourites": {
+    "title": "Favorieten",
+    "add": "Aan favorieten toevoegen",
+    "remove": "Uit favorieten verwijderen",
+    "share": "Favorieten delen",
+    "shareHint": "Open deze link op een ander toestel om je favorieten mee te nemen.",
+    "copy": "Link kopiëren",
+    "copied": "Gekopieerd",
+    "importTitle": "Favorieten importeren",
+    "importText": "Deze link bevat {n} favoriet. Toevoegen aan je favorieten op dit toestel? | Deze link bevat {n} favorieten. Toevoegen aan je favorieten op dit toestel?",
+    "importConfirm": "Toevoegen",
+    "importCancel": "Annuleren",
+    "importDone": "Favorieten toegevoegd.",
+    "importInvalid": "Deze link bevat geen geldige favorieten."
+  },
+  "home": {
+    "howToTitle": "Zo begin je",
+    "howTo1": "Zoek je club, ploeg of reeks.",
+    "howTo2": "Tik op de ster om ze aan je favorieten toe te voegen.",
+    "howTo3": "Je favorieten verschijnen hier, met de volgende wedstrijd en de laatste uitslag.",
+    "recent": "Recent bekeken",
+    "clearRecent": "Wissen"
+  },
+  "type": {
+    "club": "Club",
+    "team": "Ploeg",
+    "poule": "Reeks"
+  }
+}

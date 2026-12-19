@@ -12,7 +12,7 @@
         :class="option.id === selectedId ? 'bg-green-700 text-white' : 'bg-white text-gray-700 shadow-sm hover:bg-gray-100'"
         @click="selectedId = option.id"
       >
-        {{ index === 0 ? 'League' : option.name }}
+        {{ index === 0 ? $t('team.league') : option.name }}
       </button>
     </div>
 
@@ -44,7 +44,7 @@
       v-else
       class="font-thin"
     >
-      No ranking available.
+      {{ $t('standings.none') }}
     </p>
   </div>
 </template>

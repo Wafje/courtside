@@ -39,6 +39,10 @@
         >{{ streakText }}</span>
       </div>
     </div>
+    <FavouriteButton
+      class="self-start"
+      :item="bookmark"
+    />
   </div>
 </template>
 
@@ -47,13 +51,16 @@ import type { MatchSummary, Team } from '#shared/types/vbl'
 
 const props = defineProps<{ team: Team, matches: MatchSummary[] }>()
 
+const { t } = useI18n()
+
+const bookmark = computed(() => teamBookmark(props.team))
+
 const form = computed(() => recentForm(props.matches, props.team))
 const streak = computed(() => currentStreak(form.value.map(entry => entry.result)))
 const streakText = computed(() => {
   if (!streak.value) {
     return ''
   }
-  const word = { W: 'wins', D: 'draws', L: 'losses' }[streak.value.result]
-  return `${streak.value.length} ${word} in a row`
+  return t(`result.streak.${streak.value.result}`, { n: streak.value.length })
 })
 </script>

@@ -31,7 +31,7 @@
           :to="matchPath(match.id, perspective)"
           :class="badge"
         >
-          {{ score || 'vs' }}
+          {{ score || $t('match.vs') }}
         </NuxtLink>
         <span
           v-else-if="score"
@@ -67,13 +67,15 @@ const props = defineProps<{
   tag?: string
 }>()
 
+const { t } = useI18n()
+
 const score = computed(() => formatScore(props.match))
 const result = computed(() => (props.perspective ? resultFor(props.match, props.perspective) : null))
 const side = computed(() => {
   if (!props.perspective) {
     return null
   }
-  return isHomeTeam(props.match, props.perspective) ? 'Home' : 'Away'
+  return t(isHomeTeam(props.match, props.perspective) ? 'match.home' : 'match.away')
 })
 // From a team's point of view the opponent stands out; otherwise both names look the same.
 const nameWeight = (teamId: string) =>

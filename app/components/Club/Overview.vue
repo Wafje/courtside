@@ -5,7 +5,7 @@
         :club-id="club.id"
         size="lg"
       />
-      <div class="min-w-0">
+      <div class="min-w-0 flex-1">
         <h1 class="text-xl font-semibold">
           {{ club.name }}
         </h1>
@@ -23,6 +23,10 @@
           class="text-sm text-yellow-700 hover:underline"
         >{{ websiteLabel }}</a>
       </div>
+      <FavouriteButton
+        class="self-start text-gray-400"
+        :item="clubBookmark(club)"
+      />
     </div>
 
     <section
@@ -31,7 +35,7 @@
       class="mb-6"
     >
       <h2 class="text-sm font-medium text-gray-500">
-        {{ group.category || 'Teams' }}
+        {{ group.category || $t('club.teams') }}
       </h2>
       <ul
         role="list"
@@ -72,7 +76,7 @@
       class="mb-6"
     >
       <h2 class="text-sm font-medium text-gray-500">
-        Venues
+        {{ $t('club.venues') }}
       </h2>
       <ul
         role="list"
@@ -94,7 +98,7 @@
           <button
             type="button"
             class="shrink-0 rounded-md p-2 text-yellow-700 hover:bg-yellow-50"
-            :aria-label="`Open ${venue.name} in maps`"
+            :aria-label="$t('match.openInMaps', { place: venue.name })"
             @click="openPlace(venue.name, venue.address)"
           >
             <MapPinIcon

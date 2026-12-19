@@ -16,49 +16,49 @@
           scope="col"
           class="py-2 px-2 text-left font-semibold"
         >
-          R
+          {{ $t('standings.rank') }}
         </th>
         <th
           scope="col"
           class="py-2 px-2 font-semibold"
         >
-          Team
+          {{ $t('standings.team') }}
         </th>
         <th
           scope="col"
           class="hidden py-2 px-2 text-center font-semibold sm:table-cell"
         >
-          W
+          <abbr :title="$t('standings.wonLong')">{{ $t('standings.won') }}</abbr>
         </th>
         <th
           scope="col"
           class="hidden py-2 px-2 text-center font-semibold sm:table-cell"
         >
-          D
+          <abbr :title="$t('standings.drawnLong')">{{ $t('standings.drawn') }}</abbr>
         </th>
         <th
           scope="col"
           class="hidden py-2 px-2 text-center font-semibold sm:table-cell"
         >
-          L
+          <abbr :title="$t('standings.lostLong')">{{ $t('standings.lost') }}</abbr>
         </th>
         <th
           scope="col"
           class="hidden py-2 px-2 text-center font-semibold sm:table-cell"
         >
-          +
+          <abbr :title="$t('standings.pointsForLong')">{{ $t('standings.pointsFor') }}</abbr>
         </th>
         <th
           scope="col"
           class="hidden py-2 px-2 text-center font-semibold sm:table-cell"
         >
-          -
+          <abbr :title="$t('standings.pointsAgainstLong')">{{ $t('standings.pointsAgainst') }}</abbr>
         </th>
         <th
           scope="col"
           class="py-2 px-2 text-center font-semibold"
         >
-          P
+          <abbr :title="$t('standings.pointsLong')">{{ $t('standings.points') }}</abbr>
         </th>
       </tr>
     </thead>

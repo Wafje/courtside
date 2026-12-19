@@ -5,6 +5,7 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
     '@nuxtjs/device',
+    '@nuxtjs/i18n',
     '@vite-pwa/nuxt'
   ],
   ssr: false,
@@ -15,6 +16,7 @@ export default defineNuxtConfig({
     head: {
       charset: 'utf-8',
       link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'icon', sizes: '16x16', href: '/favicon-16x16.png' },
         { rel: 'icon', sizes: '32x32', href: '/favicon-32x32.png' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
@@ -39,20 +41,27 @@ export default defineNuxtConfig({
       },
     },
   },
+  i18n: {
+    // Dutch only for now; all texts are in i18n/locales, so English can be added later.
+    defaultLocale: 'nl',
+    strategy: 'no_prefix',
+    locales: [{ code: 'nl', language: 'nl-BE', name: 'Nederlands', file: 'nl.json' }],
+    detectBrowserLanguage: false,
+  },
   pwa: {
     registerType: 'autoUpdate',
     // Same manifest URL, service worker URL and start URL as the previous PWA module,
     // so installed apps keep working and pick up the new service worker.
     manifestFilename: 'manifest.json',
     manifest: {
-      name: 'Koninklijke Basket Avelgem',
-      short_name: 'KB Avelgem',
-      description: 'App to display ranking and matches',
-      lang: 'en',
+      name: 'Courtside',
+      short_name: 'Courtside',
+      description: 'Wedstrijden, uitslagen en klassementen van het Vlaamse basketbal (onofficieel)',
+      lang: 'nl-BE',
       start_url: '/?standalone=true',
       display: 'standalone',
       background_color: '#212529',
-      theme_color: '#000000',
+      theme_color: '#212529',
       icons: [
         { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
         { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

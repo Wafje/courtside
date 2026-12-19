@@ -1,6 +1,6 @@
 <template>
   <nav
-    aria-label="Breadcrumb"
+    :aria-label="$t('common.breadcrumb')"
     class="mb-3 text-sm text-gray-500"
   >
     <ol class="flex flex-wrap items-center gap-x-1">

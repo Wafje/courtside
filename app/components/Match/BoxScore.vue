@@ -14,31 +14,31 @@
             scope="col"
             class="py-2 px-2 text-left font-semibold"
           >
-            #
+            {{ $t('boxScore.number') }}
           </th>
           <th
             scope="col"
             class="py-2 px-2 font-semibold"
           >
-            Name
+            {{ $t('boxScore.name') }}
           </th>
           <th
             scope="col"
             class="py-2 px-2 text-center font-semibold"
           >
-            F
+            <abbr :title="$t('boxScore.foulsLong')">{{ $t('boxScore.fouls') }}</abbr>
           </th>
           <th
             scope="col"
             class="py-2 px-2 text-center font-semibold"
           >
-            3
+            <abbr :title="$t('boxScore.threesLong')">{{ $t('boxScore.threes') }}</abbr>
           </th>
           <th
             scope="col"
             class="py-2 px-2 text-center font-semibold"
           >
-            P
+            <abbr :title="$t('boxScore.pointsLong')">{{ $t('boxScore.points') }}</abbr>
           </th>
         </tr>
       </thead>

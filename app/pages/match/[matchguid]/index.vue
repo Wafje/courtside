@@ -15,7 +15,7 @@
       <dl class="mb-4 space-y-2 rounded-md bg-white px-4 py-3 text-sm shadow-xs">
         <div class="flex gap-2">
           <dt class="w-20 shrink-0 text-gray-500">
-            Poule
+            {{ $t('match.poule') }}
           </dt>
           <dd>
             <NuxtLink
@@ -31,7 +31,7 @@
           class="flex gap-2"
         >
           <dt class="w-20 shrink-0 text-gray-500">
-            Venue
+            {{ $t('match.venue') }}
           </dt>
           <dd class="flex min-w-0 flex-1 items-start justify-between gap-2">
             <div class="min-w-0">
@@ -43,7 +43,7 @@
             <button
               type="button"
               class="shrink-0 rounded-md p-1 text-yellow-700 hover:bg-yellow-50"
-              :aria-label="`Open ${match.venue.name ?? 'the venue'} in maps`"
+              :aria-label="$t('match.openInMaps', { place: match.venue.name ?? $t('match.theVenue') })"
               @click="openPlace(match.venue.name, match.venue.address)"
             >
               <MapPinIcon
@@ -58,7 +58,7 @@
           class="flex gap-2"
         >
           <dt class="w-20 shrink-0 text-gray-500">
-            Referees
+            {{ $t('match.referees') }}
           </dt>
           <dd>{{ match.referees.join(', ') }}</dd>
         </div>
@@ -66,14 +66,14 @@
 
       <ErrorState
         v-if="boxScoreError"
-        message="Could not load the score sheet."
+        :message="$t('match.scoreSheetError')"
         @retry="refreshBoxScore()"
       />
       <p
         v-else-if="!boxScore?.home.length && !boxScore?.away.length"
         class="py-8 text-center font-thin"
       >
-        No score sheet yet.
+        {{ $t('match.noScoreSheet') }}
       </p>
       <template v-else>
         <h2 class="text-base font-semibold leading-7">
@@ -119,9 +119,10 @@ const perspective = computed(() => {
 })
 
 const { openPlace } = useVenueMaps()
+const { t } = useI18n()
 
 const breadcrumbs = computed(() => {
-  const here = { label: 'Match' }
+  const here = { label: t('match.title') }
   const team = fromTeam.value
   if (perspective.value && team) {
     return [

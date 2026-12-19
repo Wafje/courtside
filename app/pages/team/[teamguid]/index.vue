@@ -17,12 +17,12 @@
       />
       <AppTabs
         class="mt-4"
-        :tabs="['Matches', 'Ranking']"
+        :tabs="[$t('team.matches'), $t('team.ranking')]"
       >
         <template #tab-0>
           <ErrorState
             v-if="matchesError"
-            message="Could not load the matches."
+            :message="$t('match.listError')"
             @retry="refreshMatches()"
           />
           <TeamMatches
@@ -61,4 +61,5 @@ const [
 const refreshAll = () => Promise.all([refreshTeam(), refreshMatches()])
 
 usePageTitle(() => team.value?.name)
+useRecordVisit(() => team.value && teamBookmark(team.value))
 </script>

@@ -31,7 +31,8 @@ import type { Competition } from '~/utils/vbl'
 
 const props = defineProps<{ team: Team, matches: MatchSummary[] }>()
 
-const labels: Record<Competition, string> = { league: 'League', cup: 'Cup', friendly: 'Friendly' }
+const { t } = useI18n()
+const label = (competition: Competition | 'all') => t(`competition.${competition}`)
 
 const filter = ref<Competition | 'all'>('all')
 
@@ -39,10 +40,10 @@ const filter = ref<Competition | 'all'>('all')
 const filters = computed(() => {
   const present = new Set(props.matches.map(m => competitionOf(m, props.team)))
   return [
-    { value: 'all' as const, label: 'All' },
+    { value: 'all' as const, label: label('all') },
     ...(['league', 'cup', 'friendly'] as const)
       .filter(c => present.has(c))
-      .map(c => ({ value: c, label: labels[c] }))
+      .map(c => ({ value: c, label: label(c) }))
   ]
 })
 
@@ -53,6 +54,6 @@ const visible = computed(() => filter.value === 'all'
 /** League matches need no label; cup matches and friendlies get one. */
 const tagFor = (match: MatchSummary) => {
   const competition = competitionOf(match, props.team)
-  return competition === 'league' ? undefined : labels[competition]
+  return competition === 'league' ? undefined : label(competition)
 }
 </script>
