@@ -1,0 +1,52 @@
+# Roadmap: from KBA app to a general VBL app
+
+This folder holds the plan for turning the *Koninklijke Basket Avelgem* app into a general,
+unofficial app for Basketbal Vlaanderen (VBL) competitions.
+
+- [vbl-api.md](vbl-api.md): what we know about the VBL (wisseq) API, verified against the live API.
+- [phases/](phases/): one file per phase, with scope, tasks and the definition of done.
+  Each phase gets its own git branch (`phase-<n>-<name>`).
+
+## Where we are (2026-12-19)
+
+The app is a client-only Nuxt 3.8 SPA (`ssr: false`) on Vercel. It calls the VBL API straight from
+the browser and is hard-wired to one club (`BVBL1441`). There is no backend and no Supabase yet.
+
+| Page | State |
+|---|---|
+| Home (club teams) | Works |
+| Team (matches + ranking) | **Broken**: `TeamDetailByGuid` now returns `null` |
+| Match details | Fixed in phase 1; can only be reached by direct URL until the team page works |
+
+## Goals
+
+1. **Reliable:** an API change breaks one file, not the whole app, and the user sees an error instead of a white screen.
+2. **Click-through:** every team, club and poule is a link, and every page works from that entity's point of view, not KBA's.
+3. **General:** the app is not tied to one club. Users search for teams and keep favourites.
+4. **Richer:** more value from data we already receive (quarter scores, score flow, calendar).
+5. **Logged in (when VBL allows it):** unlock data that needs a VBL account.
+
+## Phases
+
+| # | Phase | Status | Depends on |
+|---|---|---|---|
+| 1 | [Hotfix](phases/1-hotfix.md) | Done (`phase-1-hotfix`) | – |
+| 2a | [Upgrade: Nuxt 4, Node, dependencies](phases/2a-upgrade.md) | Planned | 1 |
+| 2b | [Foundation: API layer, types, components](phases/2b-foundation.md) | Planned | 2a |
+| 3 | [Click-through pages](phases/3-click-through.md) | Planned | 2b |
+| 4 | [Rebrand, favourites and search](phases/4-rebrand-favourites.md) | Planned | 3 |
+| 5 | [Match page and calendar](phases/5-match-and-calendar.md) | Planned | 2b |
+| 6 | [VBL login and sync](phases/6-login-and-sync.md) | Blocked on VBL | 2b |
+
+Phase 2a (upgrade) comes before 2b so the new code is written once, in the Nuxt 4 structure.
+Phase 5 only needs the API layer from phase 2b, so it can run alongside phases 3 and 4.
+Phase 6 waits on an app registration from Basketbal Vlaanderen; ask for it early because it
+takes calendar time, not development time.
+
+## Ground rules for all phases
+
+- **All VBL calls go through one layer** (phase 2b). Pages and components never build wisseq URLs.
+- **Never show or store personal data** the API leaks: email addresses (`AccountInfo`), birth dates,
+  data from `RelByRelGuid`. See [vbl-api.md](vbl-api.md#privacy).
+- **Unofficial branding.** No VBL logo or name as the brand; a footer says the data comes from Basketbal Vlaanderen.
+- **Pick one interface language** (Dutch suggested) and stick to it.

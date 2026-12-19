@@ -50,7 +50,9 @@ const url = new URL('https://vblcb.wisseq.eu/VBLCB_WebService/data/MatchByWedGui
 url.searchParams.append('issguid', route.params.matchguid)
 
 const resp = await useFetch(url.toString())
-const match = resp.data.value[0].doc
+// The VBL API used to wrap the match in `doc`; it now returns the match object directly.
+const rawMatch = resp.data.value?.[0]
+const match = rawMatch?.doc ?? rawMatch?._default ?? rawMatch ?? {}
 
 const respParticipants = await useFetch('https://vblcb.wisseq.eu/VBLCB_WebService/data/DwfDeelByWedGuid', {
   method: 'PUT',
@@ -62,8 +64,8 @@ const respParticipants = await useFetch('https://vblcb.wisseq.eu/VBLCB_WebServic
   },
 })
 
-const homeParticipants = respParticipants.data.value.TtDeel
-const awayParticipants = respParticipants.data.value.TuDeel
+const homeParticipants = respParticipants.data.value?.TtDeel ?? []
+const awayParticipants = respParticipants.data.value?.TuDeel ?? []
 
 const home = {}
 for (const p of homeParticipants.filter(p => p.Functie === 'S')) {

@@ -1,6 +1,6 @@
 <template>
   <ul role="list" class="divide-y divide-gray-100">
-    <li v-for="match in matches" :key="matches.guid">
+    <li v-for="match in matches" :key="match.guid">
       <div class="flex flex-col items-center pt-4">
         <div class="font-thin">
           {{ convertDate(match.datumString, match.beginTijd) }}
@@ -11,11 +11,9 @@
             <span class="px-2 text-xs font-thin">{{ match.tTNaam }}</span>
           </div>
           <div class="px-1 flex-shrink font-semibold">
-            <button v-if="match.uitslag" type="button" class="inline-flex items-center gap-x-1.5 rounded-md bg-white text-yellow-700 shadow px-3 py-2 text-base font-semibold hover:bg-yellow-50">
-              <NuxtLink :to="`/match/${match.guid}`">
-                {{ convertScore(match.uitslag) }}
-              </NuxtLink>
-            </button>
+            <NuxtLink v-if="match.uitslag" :to="`/match/${match.guid}`" class="inline-flex items-center gap-x-1.5 rounded-md bg-white text-yellow-700 shadow px-3 py-2 text-base font-semibold hover:bg-yellow-50">
+              {{ convertScore(match.uitslag) }}
+            </NuxtLink>
           </div>
           <div class="flex-1 flex items-center justify-end text-right">
             <span class="px-2 text-xs font-thin">{{ match.tUNaam }}</span>
@@ -69,33 +67,35 @@ const convertScore = (score: string) => {
   }
 }
 
+const { isAndroid, isSafari } = useDevice()
+
 const getAddress = async (matchGuid: string) => {
-  const url = new URL('https://vblcb.wisseq.eu/VBLCB_WebService/data/MatchesByWedGuid')
-  url.searchParams.append('issguid', matchGuid)
+  // MatchByWedGuid returns the match object directly (it used to be wrapped in `doc`).
+  const resp: any = await $fetch('https://vblcb.wisseq.eu/VBLCB_WebService/data/MatchByWedGuid', {
+    query: { issguid: matchGuid },
+  })
+  const acc = resp?.[0]?.accommodatieDoc
+  if (!acc) { return '' }
+  const adres = acc.adres || {}
 
-  const resp = await useFetch(url.toString())
-  const addressStruct = resp.data.value[0].doc.accommodatieDoc
-
-  return `${addressStruct.naam || ''} ${addressStruct.adres.straat || ''} ${addressStruct.adres.huisNr || ''}${addressStruct.adres.huisNrToev || ''} ${addressStruct.adres.plaats || ''}`
+  return [acc.naam, adres.straat, `${adres.huisNr || ''}${adres.huisNrToev || ''}`, adres.postcode, adres.plaats]
+    .filter(Boolean)
+    .join(' ')
 }
 
 const getAddressURI = async (matchGuid: string) => {
-  const { isAndroid, isSafari } = useDevice()
-  const address = await getAddress(matchGuid)
-  address.replaceAll(' ', '+')
+  const query = encodeURIComponent(await getAddress(matchGuid))
 
   if (isAndroid) {
-    return new URL('geo:0,0?q=' + address)
+    return new URL('geo:0,0?q=' + query)
   } else if (isSafari) {
-    return new URL('https://maps.apple.com/?q=' + address)
+    return new URL('https://maps.apple.com/?q=' + query)
   } else {
-    return new URL('https://maps.google.com/?q=' + address)
+    return new URL('https://maps.google.com/?q=' + query)
   }
 }
 
 const openMaps = (matchGuid: string) => {
-  const { isSafari } = useDevice()
-
   getAddressURI(matchGuid).then((url) => {
     if (isSafari) {
       window.location.assign(url)
