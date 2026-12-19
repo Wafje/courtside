@@ -45,7 +45,7 @@
         class="mt-2 border-t border-gray-100 pt-2"
       >
         <h3 class="text-xs font-medium uppercase tracking-wide text-gray-400">
-          {{ $t('match.next') }}
+          {{ $t(next.date === todayInBelgium() ? 'match.today' : 'match.next') }}
         </h3>
         <MatchHeader
           :match="next"
@@ -68,10 +68,10 @@ const props = defineProps<{
 }>()
 
 const last = computed(() => props.matches?.[lastPlayedIndex(props.matches)] ?? null)
-// After today: today's matches are in the home page's "Vandaag" section, and unplayed
-// matches in the past (postponed, no result yet) are not "next".
+// The first unplayed match from today on: a match later today is the next one, and is
+// labelled "Vandaag". Unplayed matches in the past (postponed, no result yet) are not "next".
 const next = computed(() => {
   const today = todayInBelgium()
-  return props.matches?.find(m => !m.played && (m.date ?? '') > today) ?? null
+  return props.matches?.find(m => !m.played && (m.date ?? '') >= today) ?? null
 })
 </script>
