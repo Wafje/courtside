@@ -7,6 +7,7 @@
         <col>
         <col>
         <col>
+        <col>
       </colgroup>
       <thead class="border-b border-white/10 text-sm leading-6">
         <tr>
@@ -32,6 +33,12 @@
             scope="col"
             class="py-2 px-2 text-center font-semibold"
           >
+            <abbr :title="$t('boxScore.freeThrowsLong')">{{ $t('boxScore.freeThrows') }}</abbr>
+          </th>
+          <th
+            scope="col"
+            class="py-2 px-2 text-center font-semibold"
+          >
             <abbr :title="$t('boxScore.threesLong')">{{ $t('boxScore.threes') }}</abbr>
           </th>
           <th
@@ -44,32 +51,60 @@
       </thead>
       <tbody class="divide-y divide-white/5">
         <tr
-          v-for="player in players"
+          v-for="player in team.players"
           :key="player.id"
         >
           <td class="text-yellow-600 px-2 text-left">
             {{ player.number }}
           </td>
-          <td class="px-2 text-left">
+          <td
+            class="px-2 text-left"
+            :class="{ 'font-semibold': player.starter }"
+          >
             {{ player.name }}
+            <abbr
+              v-if="player.captain"
+              :title="$t('sheet.captain')"
+              class="text-xs font-normal text-gray-500 no-underline"
+            >(K)</abbr>
+          </td>
+          <td
+            class="px-2 text-center"
+            :class="{ 'font-semibold text-red-700': player.fouls >= 5 }"
+          >
+            {{ player.fouls }}
           </td>
           <td class="px-2 text-center">
-            {{ player.fouls }}
+            {{ player.freeThrows }}
           </td>
           <td class="px-2 text-center">
             {{ player.threes }}
           </td>
-          <td class="px-2 text-center">
+          <td class="px-2 text-center font-semibold">
             {{ player.points }}
           </td>
         </tr>
       </tbody>
     </table>
+    <p
+      v-if="team.staff.length"
+      class="px-2 text-sm text-gray-600"
+    >
+      <template
+        v-for="(member, index) in team.staff"
+        :key="member.id"
+      >
+        <template v-if="index > 0">
+          ·
+        </template>
+        {{ $t(`sheet.${member.role}`) }}: {{ member.name }}
+      </template>
+    </p>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { BoxScorePlayer } from '#shared/types/vbl'
+import type { TeamSheet } from '#shared/types/vbl'
 
-defineProps<{ players: BoxScorePlayer[] }>()
+defineProps<{ team: TeamSheet }>()
 </script>

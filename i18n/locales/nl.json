@@ -12,8 +12,16 @@
     "breadcrumb": "Kruimelpad"
   },
   "result": {
-    "short": { "W": "W", "D": "G", "L": "V" },
-    "long": { "W": "Gewonnen", "D": "Gelijk", "L": "Verloren" },
+    "short": {
+      "W": "W",
+      "D": "G",
+      "L": "V"
+    },
+    "long": {
+      "W": "Gewonnen",
+      "D": "Gelijk",
+      "L": "Verloren"
+    },
     "streak": {
       "W": "{n} keer op rij gewonnen",
       "D": "{n} keer op rij gelijk",
@@ -37,7 +45,9 @@
     "loadingList": "Wedstrijden laden…",
     "today": "Vandaag",
     "next": "Volgende wedstrijd",
-    "last": "Laatste uitslag"
+    "last": "Laatste uitslag",
+    "live": "Live",
+    "liveHint": "Wordt elke 30 seconden bijgewerkt."
   },
   "boxScore": {
     "number": "#",
@@ -47,7 +57,9 @@
     "threes": "3",
     "threesLong": "Driepunters",
     "points": "P",
-    "pointsLong": "Punten"
+    "pointsLong": "Punten",
+    "freeThrows": "1",
+    "freeThrowsLong": "Vrije worpen"
   },
   "competition": {
     "all": "Alles",
@@ -125,5 +137,38 @@
     "club": "Club",
     "team": "Ploeg",
     "poule": "Reeks"
+  },
+  "sheet": {
+    "periods": "Score per kwart",
+    "quarter": "K{n}",
+    "overtime": "V{n}",
+    "quarterLong": "Kwart {n}",
+    "overtimeLong": "Verlenging {n}",
+    "total": "Totaal",
+    "totals": "Teamstatistieken",
+    "points": "Punten",
+    "freeThrows": "Vrije worpen",
+    "twos": "2-punters",
+    "threes": "3-punters",
+    "fouls": "Fouten",
+    "timeouts": "Time-outs",
+    "flow": "Scoreverloop",
+    "flowAt": "{period}, minuut {minute}",
+    "showTable": "Toon als tabel",
+    "minute": "Minuut",
+    "team": "Ploeg",
+    "score": "Stand",
+    "coach": "Coach",
+    "assistant": "Assistent",
+    "starters": "Vetgedrukt: basisvijf · (K): kapitein",
+    "captain": "kapitein",
+    "period": "Periode"
+  },
+  "calendar": {
+    "title": "Agenda",
+    "subscribe": "Abonneren",
+    "google": "Google Agenda",
+    "download": "Downloaden (.ics)",
+    "hint": "Alle wedstrijden in je agenda; uitgestelde wedstrijden worden automatisch bijgewerkt."
   }
 }

@@ -9,6 +9,10 @@
         v-if="tag"
         class="ml-1 rounded bg-gray-200 px-1.5 py-0.5 text-xs font-medium text-gray-700"
       >{{ tag }}</span>
+      <span
+        v-if="live"
+        class="ml-1 rounded bg-red-600 px-1.5 py-0.5 text-xs font-semibold uppercase text-white"
+      >{{ $t('match.live') }}</span>
     </div>
     <div class="py-1 flex flex-row justify-between w-full">
       <div class="flex-1 flex items-center justify-start">
@@ -70,6 +74,8 @@ const props = defineProps<{
 const { t } = useI18n()
 
 const score = computed(() => formatScore(props.match))
+// Checked when rendered; the match page re-renders on each live refresh.
+const live = computed(() => isLive(props.match))
 const result = computed(() => (props.perspective ? resultFor(props.match, props.perspective) : null))
 const side = computed(() => {
   if (!props.perspective) {

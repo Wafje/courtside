@@ -15,6 +15,7 @@
         :team="team"
         :matches="matches ?? []"
       />
+      <TeamCalendar :team-id="team.id" />
       <AppTabs
         class="mt-4"
         :tabs="[$t('team.matches'), $t('team.ranking')]"
