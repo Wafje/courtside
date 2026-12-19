@@ -97,4 +97,4 @@ Find a club through its teams (club ID = prefix of the team GUID).
 
 The API returns personal data without login: emails (`AccountInfo` in `DwfDeelByWedGuid`), birth dates
 (`GebDat`), and member details (`RelByRelGuid`). The app must never display, log, cache or store these
-fields. The API layer (phase 2) should strip them before data reaches the client.
+fields. The API layer (phase 2b) should strip them before data reaches the client.

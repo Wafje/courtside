@@ -2,7 +2,7 @@
 
 **Goal:** every team, club and poule is a link, and every page works for any club, from that
 entity's point of view. Nothing assumes KBA anymore.
-**Depends on:** phase 2.
+**Depends on:** phase 2b.
 
 ## Routes
 

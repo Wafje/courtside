@@ -29,10 +29,10 @@
 - The Ranking tab shows the league standings.
 - The maps button opens the right venue.
 - Tested on a production build (`nuxi build` + `node .output/server/index.mjs`):
-  `nuxi dev` hangs on Node 24 with Nuxt 3.8 until phase 2.
+  `nuxi dev` hangs on Node 24 with Nuxt 3.8 until phase 2a.
 
 ## Notes
 
 - Local runs log `Unexpected token '<'` from `/_vercel/insights/script.js`. That file only exists on Vercel, so ignore it.
 - Shirt numbers aren't unique in a squad (two #9s seen), so `components/Match/Players.vue` keys rows on a non-unique value.
-  Fix in phase 2 (key on `RelGUID`).
+  Fix in phase 2b (key on `RelGUID`).

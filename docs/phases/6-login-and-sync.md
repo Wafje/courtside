@@ -2,7 +2,7 @@
 
 **Goal:** let users log in with their VBL account to unlock data that needs it, and optionally
 sync favourites and get notifications.
-**Depends on:** phase 2. **Blocked on:** an app registration from Basketbal Vlaanderen.
+**Depends on:** phase 2b. **Blocked on:** an app registration from Basketbal Vlaanderen.
 
 ## How login works (researched 2026-12-19)
 
@@ -36,7 +36,7 @@ Possible for KBA-specific features, less so for a general app.
 - [ ] Server routes: `/auth/signin` (redirect to B2C), `/auth/callback` (exchange code with the client secret),
   `/auth/signout`. Consider `nuxt-auth-utils` (check that its Azure B2C provider supports custom policies).
 - [ ] Encrypted session cookie; refresh tokens kept server-side.
-- [ ] The phase 2 API layer sends the user's token instead of `"na"` (`Authorization` header and `AuthHeader` body field).
+- [ ] The phase 2b API layer sends the user's token instead of `"na"` (`Authorization` header and `AuthHeader` body field).
 - [ ] UI: login button, logged-in state, features that need login shown as locked when logged out.
 - [ ] Secrets in Vercel environment variables, never in the repo.
 

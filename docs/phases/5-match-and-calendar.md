@@ -1,7 +1,7 @@
 # Phase 5: Match page and calendar
 
 **Goal:** get more out of data we already receive.
-**Depends on:** phase 2 (can run alongside phases 3 and 4).
+**Depends on:** phase 2b (can run alongside phases 3 and 4).
 
 ## Tasks
 
