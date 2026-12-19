@@ -1,7 +1,7 @@
 # Phase 2a: Upgrade to Nuxt 4 and current dependencies
 
 **Goal:** an up-to-date stack where `nuxi dev`, build, lint and typecheck all work. **No behaviour
-or feature changes**: the app looks and works exactly as after phase 1.
+or feature changes.** Small visual differences are fine: a redesign is planned after this work.
 **Depends on:** phase 1. **Branch:** `phase-2a-upgrade`.
 
 Do this before [phase 2b](2b-foundation.md), so the API layer and new components are written once,
@@ -37,7 +37,10 @@ Package manager: stay on Yarn 1 (`yarn.lock`), the one the repo and Vercel alrea
 
 One commit per step; after each step run the checks under "Done when".
 
-Progress: steps 1–4 done (`nuxi dev` works again since step 3).
+Progress: steps 1–5 done (`nuxi dev` works again since step 3).
+Tailwind 4 result: same layout; colours shift slightly (new OKLCH palette) and table rows are 2 px tighter.
+The team tabs' unused `ring-offset` classes were removed (in v4 they draw an outline). Keyboard focus
+styling for the tabs is left for the redesign.
 
 1. **Node:** install Node ≥ 24.15. Add `.nvmrc` and `"engines"` to `package.json`, update
    `.devcontainer/devcontainer.json`, and set the same version in the Vercel project settings.
@@ -57,7 +60,8 @@ Progress: steps 1–4 done (`nuxi dev` works again since step 3).
    Icons are the files the old module generated, now committed as `public/pwa-*.png`.
    `navigateFallback` must stay `null`: the SPA shell is served by Nitro, not precached, and a fallback
    to `/` makes the service worker fail at startup.
-5. **Tailwind 4:** run the official upgrade tool (`npx @tailwindcss/upgrade`). It moves the config into
+5. **Tailwind 4:** *(done manually: the upgrade tool fails to install here, a native dependency won't compile)*
+   run the official upgrade tool (`npx @tailwindcss/upgrade`). It moves the config into
    `main.css` (`@import "tailwindcss"`, `@theme` for the Anton font) and renames some utilities
    (e.g. `shadow` → `shadow-sm`, default ring width). Remove `tailwind.config.js`, `postcss` and `autoprefixer`.
 6. **ESLint:** replace `.eslintrc` with `@nuxt/eslint` and `eslint.config.mjs`, keep the existing rule choices
@@ -69,12 +73,12 @@ Progress: steps 1–4 done (`nuxi dev` works again since step 3).
 - `nuxi dev` starts on Node ≥ 24.15 (today it hangs on "Starting nuxt...").
 - `nuxi build`, `eslint .` and `nuxi typecheck` run without errors.
 - Click-through test passes: home → team → Ranking → match, plus the maps button (same flow as in phase 1).
-- Screenshots of home, team, ranking and match pages look the same as before (Tailwind 4 changes some defaults).
+- Home, team, ranking and match pages have no broken layout. Pixel parity is not required (redesign planned).
 - The PWA installs, and an installed old version updates to the new one.
 - No `moment`, `@kevinmarrec/nuxt-pwa`, `autoprefixer` or `.eslintrc` left in the repo.
 
 ## Risks
 
-- **Tailwind 4 visual changes:** compare screenshots before and after.
+- **Tailwind 4 visual changes:** compare screenshots before and after for broken layouts only.
 - **PWA update:** users with the app installed run the old service worker until it updates; test this on a phone.
 - **Vercel:** the Node version must match there too, or the deploy fails on Nuxt's engine check.

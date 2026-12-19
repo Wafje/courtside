@@ -7,9 +7,9 @@
             :class="[
               'no_highlights',
               'w-full rounded-lg py-2.5 text-sm font-medium leading-5',
-              'ring-white/60 ring-offset-2 ring-offset-green-700 outline-none',
+              'outline-hidden',
               selected
-                ? 'bg-white text-green-700 shadow'
+                ? 'bg-white text-green-700 shadow-sm'
                 : 'text-green-100 hover:bg-white/[0.12] hover:text-white',
             ]"
           >
