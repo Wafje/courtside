@@ -38,10 +38,13 @@ export interface MatchSummary {
   score: Score | null
   played: boolean
   poule: PouleRef
+  venueId: string | null
   venueName: string | null
 }
 
 export interface Venue {
+  /** Venue GUID (`accGUID`), when known. */
+  id: string | null
   name: string | null
   /** One line: street, number, postcode and town. */
   address: string
@@ -60,11 +63,58 @@ export interface BoxScorePlayer {
   points: number
   fouls: number
   threes: number
+  freeThrows: number
+  /** In the starting five. */
+  starter: boolean
+  captain: boolean
+}
+
+export interface StaffMember {
+  id: string
+  name: string
+  role: 'coach' | 'assistant'
+}
+
+/** Team totals from the score sheet's events (they include points not tied to a listed player). */
+export interface TeamTotals {
+  points: number
+  /** Made shots, by value. */
+  freeThrows: number
+  twos: number
+  threes: number
+  fouls: number
+  timeouts: number
+}
+
+export interface TeamSheet {
+  players: BoxScorePlayer[]
+  staff: StaffMember[]
+  totals: TeamTotals
+}
+
+/** Points scored in one period. Periods 1-4 are quarters, 5 and up are overtimes. */
+export interface PeriodScore {
+  period: number
+  home: number
+  away: number
+}
+
+/** The running score after a scoring event. `minute` is 1-10 within the period (1-5 in overtime). */
+export interface ScorePoint {
+  period: number
+  minute: number
+  home: number
+  away: number
+  side: 'home' | 'away'
+  points: number
 }
 
 export interface BoxScore {
-  home: BoxScorePlayer[]
-  away: BoxScorePlayer[]
+  home: TeamSheet
+  away: TeamSheet
+  periods: PeriodScore[]
+  /** Chronological. Empty until the first basket. */
+  flow: ScorePoint[]
 }
 
 export interface ClubTeam {
