@@ -2,7 +2,7 @@
 
 **Goal:** an up-to-date stack where `nuxi dev`, build, lint and typecheck all work. **No behaviour
 or feature changes.** Small visual differences are fine: a redesign is planned after this work.
-**Depends on:** phase 1. **Branch:** `phase-2a-upgrade`.
+**Depends on:** phase 1. **Branch:** `phase-2a-upgrade`. **Status:** done, except the manual PWA check on a phone (see below).
 
 Do this before [phase 2b](2b-foundation.md), so the API layer and new components are written once,
 in the Nuxt 4 structure.
@@ -37,7 +37,7 @@ Package manager: stay on Yarn 1 (`yarn.lock`), the one the repo and Vercel alrea
 
 One commit per step; after each step run the checks under "Done when".
 
-Progress: steps 1–6 done (`nuxi dev` works again since step 3).
+Progress: all steps done (`nuxi dev` works again since step 3).
 Tailwind 4 result: same layout; colours shift slightly (new OKLCH palette) and table rows are 2 px tighter.
 The team tabs' unused `ring-offset` classes were removed (in v4 they draw an outline). Keyboard focus
 styling for the tabs is left for the redesign.
@@ -67,6 +67,9 @@ styling for the tabs is left for the redesign.
 6. **ESLint:** replace `.eslintrc` with `@nuxt/eslint` and `eslint.config.mjs`, keep the existing rule choices
    (no trailing commas in arrays, etc.), and fix what it reports.
 7. **The rest:** bump the remaining packages from the table; add `vue-tsc` and a `typecheck` script.
+   *Done:* TypeScript 6.0 (the last version before the TypeScript 7 rewrite), `vue-tsc` 3, Headless UI 1.7.23,
+   Heroicons 2.2, Vercel Analytics 2 (`inject()` unchanged). The first typecheck found 20 errors, all from
+   untyped VBL data: fixed with minimal local interfaces, which phase 2b replaces with shared types.
 
 ## Done when
 
@@ -75,6 +78,8 @@ styling for the tabs is left for the redesign.
 - Click-through test passes: home → team → Ranking → match, plus the maps button (same flow as in phase 1).
 - Home, team, ranking and match pages have no broken layout. Pixel parity is not required (redesign planned).
 - The PWA installs, and an installed old version updates to the new one.
+  *Checked in headless Chrome:* the manifest is served at `/manifest.json` and the service worker registers and
+  activates at `/sw.js`. **Still to check by hand:** an already-installed copy on a phone updating after deploy.
 - No `moment`, `@kevinmarrec/nuxt-pwa`, `autoprefixer` or `.eslintrc` left in the repo.
 
 ## Risks

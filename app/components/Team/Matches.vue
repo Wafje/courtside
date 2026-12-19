@@ -62,9 +62,22 @@ const props = defineProps<{ teamguid: string }>()
 const url = new URL('https://vblcb.wisseq.eu/VBLCB_WebService/data/TeamMatchesByGuid')
 url.searchParams.append('teamguid', props.teamguid)
 
-const resp = await useFetch(url.toString())
-const matches: Array<object> = resp.data.value
-matches.sort((a, b) => a.jsDTCode - b.jsDTCode)
+// Minimal shape of a TeamMatchesByGuid row; replaced by shared types in phase 2b.
+interface TeamMatch {
+  guid: string
+  tTGUID: string
+  tTNaam: string
+  tUGUID: string
+  tUNaam: string
+  datumString: string
+  beginTijd: string
+  jsDTCode: number
+  uitslag: string
+  accNaam: string
+}
+
+const resp = await useFetch<TeamMatch[]>(url.toString())
+const matches = [...(resp.data.value ?? [])].sort((a, b) => a.jsDTCode - b.jsDTCode)
 
 const getImageUrl = (guid: string) => {
   const regex = /BVBL\d+/g

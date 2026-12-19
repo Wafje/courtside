@@ -119,15 +119,29 @@ const props = defineProps<{ teamguid: string }>()
 
 const API = 'https://vblcb.wisseq.eu/VBLCB_WebService/data'
 
+// Minimal response shapes; replaced by shared types in phase 2b.
+interface ClubTeam { guid: string, categorie?: string, poules?: Array<{ guid: string }> }
+interface Standing {
+  guid: string
+  naam: string
+  rangNr?: string
+  wedWinst?: string
+  wedGelijk?: string
+  wedVerloren?: string
+  ptVoor?: string
+  ptTegen?: string
+  wedPunt?: string
+}
+interface Poule { guid: string, naam: string, teams: Standing[] }
+
 // TeamDetailByGuid no longer returns data: find the team's poules through its club,
 // then load the standings of the first one (the league) with pouleByGuid.
 const clubGuid = props.teamguid.match(/BVBL\d+/)?.[0]
-const { data: club } = await useFetch(`${API}/OrgDetailByGuid`, { query: { issguid: clubGuid } })
+const { data: club } = await useFetch<Array<{ teams?: ClubTeam[] }>>(`${API}/OrgDetailByGuid`, { query: { issguid: clubGuid } })
 const team = club.value?.[0]?.teams?.find(t => t.guid === props.teamguid)
 const pouleGuid = team?.poules?.[0]?.guid
 
-const { data: poules } = pouleGuid
-  ? await useFetch(`${API}/pouleByGuid`, { query: { pouleguid: pouleGuid } })
-  : { data: ref(null) }
-const poule = poules.value?.[0]
+const poule = pouleGuid
+  ? (await useFetch<Poule[]>(`${API}/pouleByGuid`, { query: { pouleguid: pouleGuid } })).data.value?.[0]
+  : undefined
 </script>

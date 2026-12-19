@@ -68,5 +68,13 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ players: Array }>()
+interface Player {
+  nr: number
+  name: string
+  score: number
+  fouls: number
+  p3: number
+}
+
+const props = defineProps<{ players: Player[] }>()
 </script>

@@ -9,7 +9,7 @@ unofficial app for Basketbal Vlaanderen (VBL) competitions.
 
 ## Where we are (2026-12-19)
 
-The app is a client-only Nuxt 3.8 SPA (`ssr: false`) on Vercel. It calls the VBL API straight from
+The app is a client-only Nuxt SPA (`ssr: false`) on Vercel (Nuxt 4.7 since phase 2a). It calls the VBL API straight from
 the browser and is hard-wired to one club (`BVBL1441`). There is no backend and no Supabase yet.
 
 | Page | State |
@@ -31,7 +31,7 @@ the browser and is hard-wired to one club (`BVBL1441`). There is no backend and 
 | # | Phase | Status | Depends on |
 |---|---|---|---|
 | 1 | [Hotfix](phases/1-hotfix.md) | Done (`phase-1-hotfix`) | – |
-| 2a | [Upgrade: Nuxt 4, Node, dependencies](phases/2a-upgrade.md) | Planned | 1 |
+| 2a | [Upgrade: Nuxt 4, Node, dependencies](phases/2a-upgrade.md) | Done (`phase-2a-upgrade`) | 1 |
 | 2b | [Foundation: API layer, types, components](phases/2b-foundation.md) | Planned | 2a |
 | 3 | [Click-through pages](phases/3-click-through.md) | Planned | 2b |
 | 4 | [Rebrand, favourites and search](phases/4-rebrand-favourites.md) | Planned | 3 |
