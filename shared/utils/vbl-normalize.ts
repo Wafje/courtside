@@ -385,6 +385,24 @@ export const minutesPlayed = (events: RawEvent[], side: 'T' | 'U'): Map<string, 
   return minutes
 }
 
+/**
+ * The starting five from the score sheet: players who go `in` during the first period before
+ * anything else happens (score, timeout or foul). `null` unless exactly five are found.
+ * Scorers sometimes forget to tick a starter (`Rol1e5`), but the opening lineup is always entered.
+ */
+export const openingLineup = (events: RawEvent[], side: 'T' | 'U'): Set<string> | null => {
+  const lineup = new Set<string>()
+  for (const event of events) {
+    const p = Number(event.Periode)
+    if (!(p >= 1 && p < 99)) continue
+    if (p !== 1 || event.GebType === 10 || event.GebType === 20 || event.GebType === 30) break
+    if (event.GebType === 50 && event.TofU === side && event.RelGUID && event.Text?.trim() === 'in') {
+      lineup.add(event.RelGUID)
+    }
+  }
+  return lineup.size === 5 ? lineup : null
+}
+
 const emptyTotals = (): TeamTotals => ({ points: 0, freeThrows: 0, twos: 0, threes: 0, fouls: 0, timeouts: 0 })
 
 const sheet = (raw: RawParticipant[] | null | undefined) => {
@@ -474,6 +492,14 @@ export const buildBoxScore = (participants: RawParticipants | null, events: RawE
       if (player) {
         player.fouls += 1
       }
+    }
+  }
+
+  // Starters from the opening lineup when the score sheet has one; else the `Rol1e5` flag.
+  for (const [team, side] of [[home, 'T'], [away, 'U']] as const) {
+    const lineup = openingLineup(events?.GebNis ?? [], side)
+    if (lineup && [...lineup].every(id => team.players.has(id))) {
+      for (const player of team.players.values()) player.starter = lineup.has(player.id)
     }
   }
 
