@@ -3,7 +3,7 @@
 **Goal:** a codebase where an API change is a one-file fix and every page has loading and error
 states. No new features.
 **Depends on:** [phase 2a](2a-upgrade.md) (Nuxt 4 and current dependencies). **Branch:** `phase-2b-foundation`.
-**Status:** done, except the interface language (decision pending, see below).
+**Status:** done. The interface language was settled in phase 4 (Dutch, `@nuxtjs/i18n`).
 
 ## Tasks
 
@@ -36,7 +36,7 @@ states. No new features.
 - [x] Key player rows on `RelGUID` instead of shirt number.
 
 ### Consistency
-- [ ] **Pick the interface language** (Dutch suggested); move strings to one place, or `@nuxtjs/i18n`.
+- [x] **Pick the interface language:** Dutch, with `@nuxtjs/i18n` (done in phase 4).
   *Open:* proposal is to decide this with the rebrand (phase 4) and the redesign, since most texts change then.
 - [x] Per-page `<title>` via `useHead` ("HSE A · Koninklijke Basket Avelgem"); the app name comes from the layout.
 
