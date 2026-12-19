@@ -8,15 +8,15 @@ const matchDateFormat = new Intl.DateTimeFormat('en-GB', {
 })
 
 /**
- * Format a VBL match date (`DD-MM-YYYY`) and start time (`HH.mm`), e.g. "Sun 13 Dec, 15:00".
- * Returns an empty string when the date is missing or malformed.
+ * Format a match date (`YYYY-MM-DD`) and start time (`HH:MM`), both Belgian local time,
+ * e.g. "Sun 13 Dec, 15:00". Returns an empty string when the date is missing or malformed.
  */
-export const formatMatchDate = (date?: string, time?: string): string => {
-  const [day, month, year] = (date ?? '').split('-').map(Number)
-  if (!day || !month || !year) {
+export const formatMatchDate = (date?: string | null, time?: string | null): string => {
+  const [year, month, day] = (date ?? '').split('-').map(Number)
+  if (!year || !month || !day) {
     return ''
   }
 
-  const [hours, minutes] = (time ?? '').split('.').map(Number)
+  const [hours, minutes] = (time ?? '').split(':').map(Number)
   return matchDateFormat.format(new Date(year, month - 1, day, hours || 0, minutes || 0))
 }

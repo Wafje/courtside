@@ -25,7 +25,13 @@ Team GUIDs contain two spaces: encode them in URLs, and make sure links round-tr
   - [ ] last-5 form and win streak (`wedWinStreak`);
   - [ ] the team highlighted in the standings;
   - [ ] a poule switcher (league / cup), friendlies hidden or grouped;
-  - [ ] scroll to, or highlight, the next match.
+  - [ ] **Auto-scroll on the Matches tab:** when the tab opens (on page load and when switching back to it),
+    scroll so the **most recent played match is at the top**, with upcoming matches below it.
+    - Account for the fixed 64 px header (e.g. `scroll-margin-top` on the match rows), otherwise the match
+      lands underneath it. An earlier version (removed in `b7ddc61`) used `scrollIntoView({ block: 'start' })`
+      without this.
+    - Scroll instantly on page load (no smooth animation); no scroll when the team has no played match yet.
+    - Coming back from a match page with the browser's back button restores the previous scroll position instead.
 - [ ] Club accent colour from `shirtKleur` (fallback to a neutral theme) instead of the hard-coded `#EBCD35`.
 - [ ] Header shows a back link and the current club/team, not the fixed "Koninklijke Basket Avelgem".
 - [ ] Every match row links to its match page, including unplayed matches (venue, referees, squads).

@@ -13,7 +13,6 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'Koninklijke Basket Avelgem',
       charset: 'utf-8',
       link: [
         { rel: 'icon', sizes: '16x16', href: '/favicon-16x16.png' },

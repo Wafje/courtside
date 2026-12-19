@@ -2,16 +2,17 @@
   <div class="py-2">
     <table class="w-full whitespace-nowrap text-left border-separate border-spacing-y-4">
       <colgroup>
-        <col class="">
+        <col>
         <col class="w-full">
-        <col class="">
-        <col class="">
+        <col>
+        <col>
+        <col>
       </colgroup>
-      <thead class="border-b border-white/10 text-sm leading-6 ">
+      <thead class="border-b border-white/10 text-sm leading-6">
         <tr>
           <th
             scope="col"
-            class="py-2 px-2 text-left font-semibold sm:table-cell"
+            class="py-2 px-2 text-left font-semibold"
           >
             #
           </th>
@@ -23,19 +24,19 @@
           </th>
           <th
             scope="col"
-            class="py-2 px-2 text-center font-semibold sm:table-cell"
+            class="py-2 px-2 text-center font-semibold"
           >
             F
           </th>
           <th
             scope="col"
-            class="py-2 px-2 text-center font-semibold sm:table-cell"
+            class="py-2 px-2 text-center font-semibold"
           >
             3
           </th>
           <th
             scope="col"
-            class="py-2 px-2 text-center font-semibold sm:table-cell"
+            class="py-2 px-2 text-center font-semibold"
           >
             P
           </th>
@@ -44,22 +45,22 @@
       <tbody class="divide-y divide-white/5">
         <tr
           v-for="player in players"
-          :key="player.nr"
+          :key="player.id"
         >
           <td class="text-yellow-600 px-2 text-left">
-            {{ player.nr }}
+            {{ player.number }}
           </td>
           <td class="px-2 text-left">
             {{ player.name }}
           </td>
-          <td class="px-2 text-center sm:table-cell">
+          <td class="px-2 text-center">
             {{ player.fouls }}
           </td>
-          <td class="px-2 text-center sm:table-cell">
-            {{ player.p3 }}
+          <td class="px-2 text-center">
+            {{ player.threes }}
           </td>
-          <td class="px-2 text-center sm:table-cell">
-            {{ player.score }}
+          <td class="px-2 text-center">
+            {{ player.points }}
           </td>
         </tr>
       </tbody>
@@ -68,13 +69,7 @@
 </template>
 
 <script setup lang="ts">
-interface Player {
-  nr: number
-  name: string
-  score: number
-  fouls: number
-  p3: number
-}
+import type { BoxScorePlayer } from '#shared/types/vbl'
 
-const props = defineProps<{ players: Player[] }>()
+defineProps<{ players: BoxScorePlayer[] }>()
 </script>
