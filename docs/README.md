@@ -45,6 +45,8 @@ Phase 5 only needs the API layer from phase 2b, so it can run alongside phases 3
 Phase 6 waits on an app registration from Basketbal Vlaanderen; ask for it early because it
 takes calendar time, not development time.
 
+Deployment (GitHub, Vercel, domains): [deployment.md](deployment.md).
+
 ## Ground rules for all phases
 
 - **All VBL calls go through one module,** `app/utils/vblApi.ts`, called from the browser (VBL rate-limits
