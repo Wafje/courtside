@@ -4,12 +4,25 @@ Everything here was checked against the live API on 2026-12-19. The API is undoc
 changes without notice; when something breaks, check the response shape first.
 
 Base URL: `https://vblcb.wisseq.eu/VBLCB_WebService/data`
-CORS: `Access-Control-Allow-Origin: *`, so browser calls work.
+CORS: `Access-Control-Allow-Origin: *` for GET and PUT; allowed request headers `Content-Type`, `Accept`,
+`authorization` and `ssoBearer`. Browser calls work from any site.
+Rate limits: strict, **per IP address** (no rate-limit headers in the responses).
 
 ## In this app
 
-All calls go through `server/utils/vbl.ts`; the app uses the routes under `/api/vbl/` (see `server/api/vbl/`),
-which return the models in `shared/types/vbl.ts`. The sections below describe the raw VBL API.
+The browser calls VBL directly, so every visitor uses their own IP address against the per-IP rate
+limits (a server in between would send everyone's traffic from one IP). All calls are in
+`app/utils/vblApi.ts` (`vbl.club()`, `vbl.team()`, ...), which converts responses with
+`shared/utils/vbl-normalize.ts` to the models in `shared/types/vbl.ts` and caches the converted
+results in memory per tab (20 s for matches and score sheets, up to 1 hour for clubs and search).
+To spare the limits:
+- a team comes from its club's `OrgDetailByGuid` (shared with the club page);
+- a poule's matches (one `TeamMatchesByGuid` per team) only load when the Matches tab is opened.
+
+Until the `direct-vbl-calls` branch (December 2026) the calls went through server routes
+(`/api/vbl/...`); that was dropped because of the per-IP limits.
+
+The sections below describe the raw VBL API.
 
 ## Identifiers
 
@@ -119,4 +132,6 @@ Find a club through its teams (club ID = prefix of the team GUID).
 
 The API returns personal data without login: emails (`AccountInfo` in `DwfDeelByWedGuid`), birth dates
 (`GebDat`), and member details (`RelByRelGuid`). The app must never display, log, cache or store these
-fields. The API layer (phase 2b) should strip them before data reaches the client.
+fields. Since the browser calls VBL directly, these fields do arrive in the visitor's browser (as on VBL's
+own sites); the normalizers copy only the fields the app uses, so they never reach components, the
+cache or storage.

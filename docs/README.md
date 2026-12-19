@@ -47,7 +47,8 @@ takes calendar time, not development time.
 
 ## Ground rules for all phases
 
-- **All VBL calls go through one layer** (phase 2b). Pages and components never build wisseq URLs.
+- **All VBL calls go through one module,** `app/utils/vblApi.ts`, called from the browser (VBL rate-limits
+  per IP). Pages and components never build wisseq URLs.
 - **Never show or store personal data** the API leaks: email addresses (`AccountInfo`), birth dates,
   data from `RelByRelGuid`. See [vbl-api.md](vbl-api.md#privacy).
 - **Unofficial branding.** No VBL logo or name as the brand; a footer says the data comes from Basketbal Vlaanderen.
