@@ -22,31 +22,93 @@
         </colgroup>
         <thead class="border-b border-white/10 text-sm leading-6 ">
           <tr>
-            <th scope="col" class="py-2 px-2 text-left font-semibold sm:table-cell">R</th>
-            <th scope="col" class="py-2 px-2 font-semibold">Team</th>
-            <th scope="col" class="hidden py-2 px-2 text-center font-semibold sm:table-cell">W</th>
-            <th scope="col" class="hidden py-2 px-2 text-center font-semibold sm:table-cell">D</th>
-            <th scope="col" class="hidden py-2 px-2 text-center font-semibold sm:table-cell">L</th>
-            <th scope="col" class="hidden py-2 px-2 text-center font-semibold sm:table-cell">+</th>
-            <th scope="col" class="hidden py-2 px-2 text-center font-semibold sm:table-cell">-</th>
-            <th scope="col" class="py-2 px-2 text-center font-semibold sm:table-cell">P</th>
+            <th
+              scope="col"
+              class="py-2 px-2 text-left font-semibold sm:table-cell"
+            >
+              R
+            </th>
+            <th
+              scope="col"
+              class="py-2 px-2 font-semibold"
+            >
+              Team
+            </th>
+            <th
+              scope="col"
+              class="hidden py-2 px-2 text-center font-semibold sm:table-cell"
+            >
+              W
+            </th>
+            <th
+              scope="col"
+              class="hidden py-2 px-2 text-center font-semibold sm:table-cell"
+            >
+              D
+            </th>
+            <th
+              scope="col"
+              class="hidden py-2 px-2 text-center font-semibold sm:table-cell"
+            >
+              L
+            </th>
+            <th
+              scope="col"
+              class="hidden py-2 px-2 text-center font-semibold sm:table-cell"
+            >
+              +
+            </th>
+            <th
+              scope="col"
+              class="hidden py-2 px-2 text-center font-semibold sm:table-cell"
+            >
+              -
+            </th>
+            <th
+              scope="col"
+              class="py-2 px-2 text-center font-semibold sm:table-cell"
+            >
+              P
+            </th>
           </tr>
         </thead>
         <tbody class="divide-y divide-white/5">
-          <tr v-for="row in poule.teams" :key="row.guid">
-            <td class="text-yellow-600 px-2 text-left">{{ row.rangNr?.trim() }}</td>
-            <td class="px-2 text-left">{{ row.naam }}</td>
-            <td class="hidden px-2 text-center sm:table-cell font-thin">{{ row.wedWinst }}</td>
-            <td class="hidden px-2 text-center sm:table-cell font-thin">{{ row.wedGelijk }}</td>
-            <td class="hidden px-2 text-center sm:table-cell font-thin">{{ row.wedVerloren }}</td>
-            <td class="hidden px-2 text-center sm:table-cell font-thin">{{ row.ptVoor }}</td>
-            <td class="hidden px-2 text-center sm:table-cell font-thin">{{ row.ptTegen }}</td>
-            <td class="px-2 text-center sm:table-cell">{{ row.wedPunt }}</td>
+          <tr
+            v-for="row in poule.teams"
+            :key="row.guid"
+          >
+            <td class="text-yellow-600 px-2 text-left">
+              {{ row.rangNr?.trim() }}
+            </td>
+            <td class="px-2 text-left">
+              {{ row.naam }}
+            </td>
+            <td class="hidden px-2 text-center sm:table-cell font-thin">
+              {{ row.wedWinst }}
+            </td>
+            <td class="hidden px-2 text-center sm:table-cell font-thin">
+              {{ row.wedGelijk }}
+            </td>
+            <td class="hidden px-2 text-center sm:table-cell font-thin">
+              {{ row.wedVerloren }}
+            </td>
+            <td class="hidden px-2 text-center sm:table-cell font-thin">
+              {{ row.ptVoor }}
+            </td>
+            <td class="hidden px-2 text-center sm:table-cell font-thin">
+              {{ row.ptTegen }}
+            </td>
+            <td class="px-2 text-center sm:table-cell">
+              {{ row.wedPunt }}
+            </td>
           </tr>
         </tbody>
       </table>
     </template>
-    <p v-else class="font-thin">
+    <p
+      v-else
+      class="font-thin"
+    >
       No ranking available.
     </p>
   </div>

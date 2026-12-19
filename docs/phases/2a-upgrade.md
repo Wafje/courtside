@@ -37,7 +37,7 @@ Package manager: stay on Yarn 1 (`yarn.lock`), the one the repo and Vercel alrea
 
 One commit per step; after each step run the checks under "Done when".
 
-Progress: steps 1–5 done (`nuxi dev` works again since step 3).
+Progress: steps 1–6 done (`nuxi dev` works again since step 3).
 Tailwind 4 result: same layout; colours shift slightly (new OKLCH palette) and table rows are 2 px tighter.
 The team tabs' unused `ring-offset` classes were removed (in v4 they draw an outline). Keyboard focus
 styling for the tabs is left for the redesign.

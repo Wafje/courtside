@@ -107,9 +107,11 @@ if (respEvents.data.value && respEvents.data.value.GebNis) {
     let team
     if (e.TofU === 'T') {
       team = home
-    } else if (e.TofU === 'U') {
+    }
+    else if (e.TofU === 'U') {
       team = away
-    } else {
+    }
+    else {
       continue
     }
 
@@ -118,8 +120,11 @@ if (respEvents.data.value && respEvents.data.value.GebNis) {
         const regex = /\d+/g
         const points = parseInt(e.Text.match(regex))
         team[e.RelGUID].score += points
-        if (points === 3) { team[e.RelGUID].p3 += 1 }
-      } else if (e.GebType === 30) {
+        if (points === 3) {
+          team[e.RelGUID].p3 += 1
+        }
+      }
+      else if (e.GebType === 30) {
         team[e.RelGUID].fouls += 1
       }
     }
@@ -130,7 +135,9 @@ const homePlayers = Object.values(home)
 const awayPlayers = Object.values(away)
 
 const getImageUrl = (guid) => {
-  if (!guid) { return }
+  if (!guid) {
+    return
+  }
   const regex = /BVBL\d+/g
   return `https://vblcb.wisseq.eu/vbldata/organisatie/${guid.match(regex)}_Small.jpg`
 }
@@ -141,13 +148,14 @@ const convertScore = (score) => {
 
   if (arr.length === 2) {
     return `${arr[0]} - ${arr[1]}`
-  } else if (score === '') {
+  }
+  else if (score === '') {
     return ''
-  } else {
+  }
+  else {
     return '? - ?'
   }
 }
-
 </script>
 
 <style>

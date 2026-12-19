@@ -2,6 +2,15 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
+  modules: [
+    '@nuxt/eslint',
+    '@nuxtjs/device',
+    '@vite-pwa/nuxt'
+  ],
+  ssr: false,
+  devtools: {
+    enabled: true,
+  },
   app: {
     head: {
       title: 'Koninklijke Basket Avelgem',
@@ -15,6 +24,20 @@ export default defineNuxtConfig({
       meta: [
         { name: 'theme-color', content: '#212529' }
       ],
+    },
+  },
+  css: ['~/assets/css/main.css'],
+  vite: {
+    plugins: [tailwindcss()],
+  },
+  eslint: {
+    config: {
+      // Same style as before: no semicolons, single quotes, 2-space indent.
+      stylistic: {
+        semi: false,
+        quotes: 'single',
+        indent: 2,
+      },
     },
   },
   pwa: {
@@ -43,17 +66,5 @@ export default defineNuxtConfig({
       // so there is no offline navigation fallback.
       navigateFallback: null,
     },
-  },
-  modules: [
-    '@nuxtjs/device',
-    '@vite-pwa/nuxt'
-  ],
-  css: ['~/assets/css/main.css'],
-  vite: {
-    plugins: [tailwindcss()],
-  },
-  ssr: false,
-  devtools: {
-    enabled: true,
   },
 })

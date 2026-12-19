@@ -13,7 +13,9 @@ const matchDateFormat = new Intl.DateTimeFormat('en-GB', {
  */
 export const formatMatchDate = (date?: string, time?: string): string => {
   const [day, month, year] = (date ?? '').split('-').map(Number)
-  if (!day || !month || !year) { return '' }
+  if (!day || !month || !year) {
+    return ''
+  }
 
   const [hours, minutes] = (time ?? '').split('.').map(Number)
   return matchDateFormat.format(new Date(year, month - 1, day, hours || 0, minutes || 0))
