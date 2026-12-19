@@ -331,5 +331,47 @@ export const buildBoxScore = (participants: RawParticipants | null, events: RawE
 
 export const normalizeSearchHit = (raw: RawSearchHit): SearchResult | null => {
   const type = raw.Type === 'Team' ? 'team' : raw.Type === 'Reeks' ? 'poule' : null
-  return type ? { id: raw.Guid, name: raw.Naam, type, category: raw.Cat?.trim() || null } : null
+  return type
+    ? {
+        id: raw.Guid,
+        name: raw.Naam,
+        type,
+        category: raw.Cat?.replace(/\s+/g, ' ').trim() || null,
+        clubId: type === 'team' ? clubIdFromGuid(raw.Guid) : null,
+      }
+    : null
+}
+
+/** Words all names start with: `["KB Avelgem HSE A", "KB Avelgem G08 A"]` -> `KB Avelgem`. */
+const commonWords = (names: string[]) => {
+  const [first = [], ...rest] = names.map(name => name.split(/\s+/))
+  let length = first.length
+  for (const words of rest) {
+    let i = 0
+    while (i < length && words[i] === first[i]) {
+      i++
+    }
+    length = i
+  }
+  return first.slice(0, length).join(' ')
+}
+
+/**
+ * Clubs from team hits: one per club ID. The club name is what the team names have in common;
+ * with a single team, its name without the team code (`... HSE A`).
+ */
+export const clubsFromTeamHits = (teams: SearchResult[]): SearchResult[] => {
+  const byClub = new Map<string, string[]>()
+  for (const team of teams) {
+    if (team.type === 'team' && team.clubId) {
+      byClub.set(team.clubId, [...(byClub.get(team.clubId) ?? []), team.name])
+    }
+  }
+  return [...byClub].map(([clubId, names]) => ({
+    id: clubId,
+    name: (names.length > 1 ? commonWords(names) : names[0]!.replace(/\s+\S+\s+[A-Z]$/, '')) || names[0]!,
+    type: 'club' as const,
+    category: null,
+    clubId,
+  }))
 }

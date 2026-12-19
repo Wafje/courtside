@@ -15,7 +15,7 @@ const vblToken = () => 'na'
  * changes shape, so cached responses in the old shape are not served after a deploy
  * (or from `.data/` in development).
  */
-const CACHE_VERSION = '3'
+const CACHE_VERSION = '4'
 export const vblCache = (name: string, maxAgeSeconds: number) => ({
   name: `vbl-${name}`,
   maxAge: maxAgeSeconds,
