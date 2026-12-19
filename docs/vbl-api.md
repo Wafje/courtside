@@ -78,6 +78,15 @@ Summing type-10 points per team reproduces the official result. Events are chron
 `MatchByWedGuid`'s live fields (`liveStand`, `liveStats`, `dwfStatus`) were empty for every match checked,
 including on match day; the app decides "live" from the start time instead.
 
+### Team calendar feed (iCalendar)
+`https://vblcal.wisseq.eu/vblcalsync/calsync.aspx?guid={teamGuid}` (or `webcal://`), public, no login.
+VBL's own site (`vblweb.wisseq.eu`, team page → "Exporteer wedstrijdprogramma") writes the team GUID
+with its spaces as zeros: `BVBL1441HSE001` (`%20%20` and `++` work too). Google: 
+`https://www.google.com/calendar/render?cid=webcal://...`. Served with `max-age=3600`; asks calendar
+apps to refresh every 8 hours. Per match: start and end in Europe/Amsterdam time, venue name (no
+address), teams, and a link to `vblweb.wisseq.eu/Home/MatchDetail?wedguid=`. No results. UIDs are
+built from the start time and an index, not the match GUID.
+
 ### `PUT WqSearch`: search
 Body: `{ "AuthHeader": "na", "WQVer": "ddc1.0", "CbBucket": "iss", "ZoekCode": "Avelgem", "ZoekMethode": "Team" }`
 Header `Authorization: na`. `ZoekMethode` `Team` and `Poule` return results
