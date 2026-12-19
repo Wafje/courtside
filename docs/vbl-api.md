@@ -6,6 +6,11 @@ changes without notice; when something breaks, check the response shape first.
 Base URL: `https://vblcb.wisseq.eu/VBLCB_WebService/data`
 CORS: `Access-Control-Allow-Origin: *`, so browser calls work.
 
+## In this app
+
+All calls go through `server/utils/vbl.ts`; the app uses the routes under `/api/vbl/` (see `server/api/vbl/`),
+which return the models in `shared/types/vbl.ts`. The sections below describe the raw VBL API.
+
 ## Identifiers
 
 | Kind | Example | Notes |
