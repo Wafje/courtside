@@ -309,6 +309,81 @@ export const normalizePoule = (raw: RawPoule): Poule => ({
  * Per-player points, fouls and three-pointers, from the participants and the event log.
  * Only players (`Functie` `S`) are listed; events of coaches and the bench are ignored.
  */
+const periodLength = (period: number) => (period <= 4 ? 10 : 5)
+const periodStart = (period: number) => {
+  let start = 0
+  for (let p = 1; p < period; p++) start += periodLength(p)
+  return start
+}
+
+/**
+ * Minutes on court per player from substitution events (`GebType` 50, `in`/`uit`).
+ *
+ * Times are whole minutes, and scorers log a line change in any order: sometimes all outs in one
+ * minute and the ins in the next, sometimes ins first. So substitutions are paired: a player who
+ * goes out stays on the clock until a replacement comes in, and an out while six are on the clock
+ * ends at once. Each period starts with its lineup (`in` at minute 1 before anything else happens)
+ * and closes everyone still on court at its end. Accurate to about a minute per stint.
+ */
+export const minutesPlayed = (events: RawEvent[], side: 'T' | 'U'): Map<string, number> => {
+  const minutes = new Map<string, number>()
+  const add = (id: string, value: number) => minutes.set(id, (minutes.get(id) ?? 0) + value)
+  const onCourt = new Map<string, number>()
+  let pendingOut: string[] = []
+  let period: number | null = null
+  let periodStarted = false
+
+  const closePeriod = (p: number) => {
+    const end = periodStart(p) + periodLength(p)
+    for (const [id, since] of onCourt) add(id, end - since)
+    onCourt.clear()
+    pendingOut = []
+  }
+
+  for (const event of events) {
+    const p = Number(event.Periode)
+    if (!(p >= 1 && p < 99)) continue
+    if (p !== period) {
+      if (period !== null) closePeriod(period)
+      period = p
+      periodStarted = false
+    }
+    if (event.GebType !== 50) {
+      if (event.GebType === 10 || event.GebType === 20 || event.GebType === 30) periodStarted = true
+      continue
+    }
+    if (event.TofU !== side || !event.RelGUID) continue
+    const id = event.RelGUID
+    const minute = Math.min(Math.max(Number(event.Minuut) || 1, 1), periodLength(p))
+    const time = periodStart(p) + minute - 0.5
+
+    if (event.Text?.trim() === 'in') {
+      if (onCourt.has(id)) continue
+      let since = time
+      if (!periodStarted && minute === 1) {
+        since = periodStart(p)
+      }
+      else if (pendingOut.length) {
+        const out = pendingOut.shift()!
+        add(out, time - onCourt.get(out)!)
+        onCourt.delete(out)
+      }
+      onCourt.set(id, since)
+    }
+    else if (event.Text?.trim() === 'uit' && onCourt.has(id) && !pendingOut.includes(id)) {
+      if (onCourt.size - pendingOut.length > 5) {
+        add(id, time - onCourt.get(id)!)
+        onCourt.delete(id)
+      }
+      else {
+        pendingOut.push(id)
+      }
+    }
+  }
+  if (period !== null) closePeriod(period)
+  return minutes
+}
+
 const emptyTotals = (): TeamTotals => ({ points: 0, freeThrows: 0, twos: 0, threes: 0, fouls: 0, timeouts: 0 })
 
 const sheet = (raw: RawParticipant[] | null | undefined) => {
@@ -324,6 +399,7 @@ const sheet = (raw: RawParticipant[] | null | undefined) => {
         fouls: 0,
         threes: 0,
         freeThrows: 0,
+        minutes: null,
         starter: p.Rol1e5 === 'Y',
         captain: p.RolAanv === 'Y',
       })
@@ -396,6 +472,19 @@ export const buildBoxScore = (participants: RawParticipants | null, events: RawE
       team.totals.fouls += 1
       if (player) {
         player.fouls += 1
+      }
+    }
+  }
+
+  // Minutes played, only when they add up to five players for the whole match (within 5 %).
+  const lastPeriod = Math.max(4, ...periods.keys())
+  const playerMinutes = periodStart(lastPeriod) * 5 + periodLength(lastPeriod) * 5
+  for (const [team, side] of [[home, 'T'], [away, 'U']] as const) {
+    const minutes = minutesPlayed(events?.GebNis ?? [], side)
+    const total = [...minutes.values()].reduce((sum, m) => sum + m, 0)
+    if (Math.abs(total - playerMinutes) <= playerMinutes * 0.05) {
+      for (const player of team.players.values()) {
+        player.minutes = Math.round(minutes.get(player.id) ?? 0)
       }
     }
   }
