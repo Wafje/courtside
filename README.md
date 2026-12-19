@@ -21,7 +21,9 @@ yarn typecheck    # vue-tsc
 ## Structure
 
 - `app/`: the Nuxt app (pages, components, composables). Client-only (`ssr: false`).
-- `server/api/vbl/`: the only code that talks to the VBL API; responses are normalized and cached.
+- `app/utils/vblApi.ts`: the only code that talks to the VBL API. The browser calls VBL directly,
+  so each visitor uses their own IP against VBL's per-IP rate limits; results are cached per tab.
+- `shared/utils/vbl-normalize.ts`: converts raw VBL responses to the app's models, dropping personal data.
 - `shared/types/`: the data types both sides use.
 - `i18n/locales/`: all interface texts (Dutch for now).
 - `docs/`: the roadmap per phase and the VBL API reference ([docs/README.md](docs/README.md)).

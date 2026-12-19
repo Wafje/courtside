@@ -129,7 +129,6 @@
 
 <script setup lang="ts">
 import { useClipboard } from '@vueuse/core'
-import type { Club, Poule, Team } from '#shared/types/vbl'
 import type { Bookmark } from '~/composables/useBookmarks'
 
 const { t } = useI18n()
@@ -153,15 +152,14 @@ const importDone = ref(false)
 
 /** The link only holds types and IDs: look up names (and logos) for each item. */
 const lookup = async (item: Pick<Bookmark, 'type' | 'id'>): Promise<Bookmark | null> => {
-  const url = `/api/vbl/${item.type === 'club' ? 'clubs' : item.type === 'team' ? 'teams' : 'poules'}/${encodeGuid(item.id)}`
   try {
     if (item.type === 'club') {
-      return clubBookmark(await $fetch<Club>(url))
+      return clubBookmark(await vbl.club(item.id))
     }
     if (item.type === 'team') {
-      return teamBookmark(await $fetch<Team>(url))
+      return teamBookmark(await vbl.team(item.id))
     }
-    return pouleBookmark(await $fetch<Poule>(url))
+    return pouleBookmark(await vbl.poule(item.id))
   }
   catch {
     return null

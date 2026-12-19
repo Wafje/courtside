@@ -139,7 +139,6 @@
 <script setup lang="ts">
 import { MapPinIcon } from '@heroicons/vue/24/outline'
 import { useDocumentVisibility, useIntervalFn } from '@vueuse/core'
-import type { Team } from '#shared/types/vbl'
 
 const route = useRoute()
 const matchId = computed(() => String(route.params.matchguid))
@@ -192,7 +191,7 @@ const names = computed(() => ({ home: match.value?.home.name ?? '', away: match.
 // Only for the breadcrumbs: not awaited, and a failure just leaves them shorter.
 const { data: fromTeam } = useAsyncData(
   () => `vbl-team-${fromTeamId.value ?? 'none'}`,
-  () => (fromTeamId.value ? $fetch<Team>(`/api/vbl/teams/${encodeGuid(fromTeamId.value)}`) : Promise.resolve(null))
+  () => (fromTeamId.value ? vbl.team(fromTeamId.value) : Promise.resolve(null))
 )
 
 /** Only a team that plays in this match can be the point of view. */

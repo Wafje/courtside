@@ -1,5 +1,3 @@
-import type { Match } from '#shared/types/vbl'
-
 /**
  * Open places in the platform's maps app: geo: on Android, Apple Maps on Safari,
  * Google Maps elsewhere. Call in setup; the returned functions work in click handlers.
@@ -31,7 +29,7 @@ export const useVenueMaps = () => {
 
   /** Open the venue of a match (the match list only knows the venue name, so this fetches the address). */
   const openMatchVenue = async (matchId: string) => {
-    const match = await $fetch<Match>(`/api/vbl/matches/${encodeGuid(matchId)}`)
+    const match = await vbl.match(matchId)
     openPlace(match.venue?.name, match.venue?.address)
   }
 
