@@ -111,7 +111,7 @@ const { data: teamMatches } = useAsyncData(
   () => `home-team-matches-${teamIds.value.join('|')}`,
   async () => Object.fromEntries(await Promise.all(teamIds.value.map(async id => [
     id,
-    await $fetch<MatchSummary[]>(`/api/vbl/teams/${encodeGuid(id)}/matches`).catch(() => null)
+    await vbl.teamMatches(id).catch(() => null)
   ] as const)))
 )
 

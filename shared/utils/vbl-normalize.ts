@@ -1,7 +1,8 @@
 /**
  * Raw VBL response shapes (only the fields we read) and their conversion to the app models
  * in `shared/types/vbl.ts`. Only listed fields are copied, so personal data in the raw
- * responses (`AccountInfo`, `GebDat`, ...) never reaches the client.
+ * responses (`AccountInfo`, `GebDat`, board members, ...) never reaches components,
+ * the cache or storage.
  */
 import type {
   BoxScore,

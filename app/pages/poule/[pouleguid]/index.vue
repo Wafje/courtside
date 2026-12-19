@@ -43,22 +43,7 @@
           </p>
         </template>
         <template #tab-1>
-          <ErrorState
-            v-if="matchesError"
-            :message="$t('match.listError')"
-            @retry="refreshMatches()"
-          />
-          <p
-            v-else-if="matchesStatus === 'pending'"
-            class="py-8 text-center font-thin"
-          >
-            {{ $t('match.loadingList') }}
-          </p>
-          <MatchList
-            v-else
-            :matches="matches ?? []"
-            auto-scroll
-          />
+          <PouleMatches :poule-id="poule.id" />
         </template>
       </AppTabs>
     </template>
@@ -70,14 +55,13 @@ const route = useRoute()
 const pouleId = computed(() => String(route.params.pouleguid))
 
 const { data: poule, error: pouleError, refresh: refreshPoule } = await usePoule(pouleId)
-// Combines the schedules of every team in the poule, so it can take a moment:
-// load it in the background and only show it on the Matches tab.
-const {
-  data: matches,
-  error: matchesError,
-  status: matchesStatus,
-  refresh: refreshMatches,
-} = usePouleMatches(pouleId)
+// To tell hidden standings (all zeros) from a season that hasn't started, one team's schedule
+// is enough: any played match in this poule means the zeros are hidden standings.
+const firstTeamId = computed(() => poule.value?.standings[0]?.team.id ?? null)
+const { data: matches } = useAsyncData(
+  () => `vbl-team-matches-${firstTeamId.value ?? 'none'}`,
+  () => (firstTeamId.value ? vbl.teamMatches(firstTeamId.value) : Promise.resolve(null))
+)
 
 usePageTitle(() => poule.value?.name)
 useRecordVisit(() => poule.value && pouleBookmark(poule.value))

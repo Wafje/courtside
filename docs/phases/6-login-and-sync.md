@@ -35,10 +35,16 @@ Possible for KBA-specific features, less so for a general app.
 
 ## Step 2: implement (once registered)
 
-- [ ] Server routes: `/auth/signin` (redirect to B2C), `/auth/callback` (exchange code with the client secret),
-  `/auth/signout`. Consider `nuxt-auth-utils` (check that its Azure B2C provider supports custom policies).
-- [ ] Encrypted session cookie; refresh tokens kept server-side.
-- [ ] The phase 2b API layer sends the user's token instead of `"na"` (`Authorization` header and `AuthHeader` body field).
+The app calls VBL from the browser (per-IP rate limits, see [../vbl-api.md](../vbl-api.md#in-this-app)),
+so login belongs in the browser too, as on VBL's own competition site (`vblweb.wisseq.eu`
+loads `msal-browser`, and the API allows an `ssoBearer` request header):
+- [ ] Ask VBL for a **single-page application** registration (auth code + PKCE, no client secret)
+  with our domain as redirect URI, and which header VBL expects the token in (`ssoBearer`?
+  `Authorization`/`AuthHeader` as now with `na`?).
+- [ ] `@azure/msal-browser` with the B2C policy; sign in by redirect; tokens in MSAL's cache
+  (session storage), never in our own storage.
+- [ ] `vblToken()` in `app/utils/vblApi.ts` returns the user's token instead of `"na"`.
+- [ ] Clear the in-memory VBL cache on sign-in and sign-out (logged-in answers differ).
 - [ ] UI: login button, logged-in state, features that need login shown as locked when logged out.
 - [ ] Secrets in Vercel environment variables, never in the repo.
 

@@ -106,7 +106,7 @@ watch(debounced, async (value) => {
   }
   status.value = 'pending'
   try {
-    const hits = await $fetch<SearchResult[]>('/api/vbl/search', { query: { q } })
+    const hits = await vbl.search(q)
     // Ignore answers to queries the user has typed past.
     if (debounced.value.trim() === q) {
       results.value = hits
