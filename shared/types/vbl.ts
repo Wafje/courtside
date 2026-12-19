@@ -95,6 +95,7 @@ export interface Club {
 export interface Team extends ClubTeam {
   clubId: string
   clubName: string
+  clubColour: string | null
 }
 
 export interface Standing {

@@ -9,4 +9,4 @@ export default defineCachedEventHandler(async (event) => {
     throw notFound('Club')
   }
   return normalizeClub(club)
-}, { name: 'vbl-club', maxAge: 60 * 60, swr: true })
+}, vblCache('club', 60 * 60))

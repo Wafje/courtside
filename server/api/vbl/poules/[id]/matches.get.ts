@@ -21,4 +21,4 @@ export default defineCachedEventHandler(async (event): Promise<MatchSummary[]> =
     }
   }
   return [...matches.values()].sort((a, b) => (a.timestamp ?? 0) - (b.timestamp ?? 0))
-}, { name: 'vbl-poule-matches', maxAge: 10 * 60, swr: true })
+}, vblCache('poule-matches', 10 * 60))

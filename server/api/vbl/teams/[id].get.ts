@@ -14,5 +14,6 @@ export default defineCachedEventHandler(async (event): Promise<Team> => {
   if (!club || !team) {
     throw notFound('Team')
   }
-  return { ...normalizeClubTeam(team, club.naam), clubId: club.guid, clubName: club.naam }
-}, { name: 'vbl-team', maxAge: 60 * 60, swr: true })
+  const { colour: clubColour } = normalizeClub({ ...club, teams: [] })
+  return { ...normalizeClubTeam(team, club.naam), clubId: club.guid, clubName: club.naam, clubColour }
+}, vblCache('team', 60 * 60))

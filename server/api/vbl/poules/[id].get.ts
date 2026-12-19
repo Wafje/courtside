@@ -9,4 +9,4 @@ export default defineCachedEventHandler(async (event) => {
     throw notFound('Poule')
   }
   return normalizePoule(poule)
-}, { name: 'vbl-poule', maxAge: 10 * 60, swr: true })
+}, vblCache('poule', 10 * 60))

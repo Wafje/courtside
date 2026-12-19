@@ -7,4 +7,4 @@ export default defineCachedEventHandler(async (event) => {
   return (raw ?? [])
     .map(normalizeTeamMatch)
     .sort((a, b) => (a.timestamp ?? 0) - (b.timestamp ?? 0))
-}, { name: 'vbl-team-matches', maxAge: 5 * 60, swr: true })
+}, vblCache('team-matches', 5 * 60))
