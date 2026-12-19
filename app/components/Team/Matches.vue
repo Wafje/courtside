@@ -1,30 +1,53 @@
 <template>
-  <ul role="list" class="divide-y divide-gray-100">
-    <li v-for="match in matches" :key="match.guid">
+  <ul
+    role="list"
+    class="divide-y divide-gray-100"
+  >
+    <li
+      v-for="match in matches"
+      :key="match.guid"
+    >
       <div class="flex flex-col items-center pt-4">
         <div class="font-thin">
-          {{ convertDate(match.datumString, match.beginTijd) }}
+          {{ formatMatchDate(match.datumString, match.beginTijd) }}
         </div>
         <div class="py-1 flex flex-row justify-between w-full">
           <div class="flex-1 flex items-center justify-start">
-            <img class="h-8 w-8 rounded-full bg-gray-50 ring-2 ring-white object-cover" :src="getImageUrl(match.tTGUID)">
+            <img
+              class="h-8 w-8 rounded-full bg-gray-50 ring-2 ring-white object-cover"
+              :src="getImageUrl(match.tTGUID)"
+            >
             <span class="px-2 text-xs font-thin">{{ match.tTNaam }}</span>
           </div>
-          <div class="px-1 flex-shrink font-semibold">
-            <NuxtLink v-if="match.uitslag" :to="`/match/${match.guid}`" class="inline-flex items-center gap-x-1.5 rounded-md bg-white text-yellow-700 shadow px-3 py-2 text-base font-semibold hover:bg-yellow-50">
+          <div class="px-1 shrink font-semibold">
+            <NuxtLink
+              v-if="match.uitslag"
+              :to="`/match/${match.guid}`"
+              class="inline-flex items-center gap-x-1.5 rounded-md bg-white text-yellow-700 shadow-sm px-3 py-2 text-base font-semibold hover:bg-yellow-50"
+            >
               {{ convertScore(match.uitslag) }}
             </NuxtLink>
           </div>
           <div class="flex-1 flex items-center justify-end text-right">
             <span class="px-2 text-xs font-thin">{{ match.tUNaam }}</span>
-            <img class="h-8 w-8 rounded-full bg-gray-50 ring-2 ring-white object-cover" :src="getImageUrl(match.tUGUID)">
+            <img
+              class="h-8 w-8 rounded-full bg-gray-50 ring-2 ring-white object-cover"
+              :src="getImageUrl(match.tUGUID)"
+            >
           </div>
         </div>
       </div>
       <div class="flex justify-end py-4">
-        <button type="button" class="inline-flex items-center gap-x-1.5 rounded-md bg-white text-yellow-700 shadow px-3 py-2 text-xs font-semibold hover:bg-yellow-50" @click="openMaps(match.guid)">
+        <button
+          type="button"
+          class="inline-flex items-center gap-x-1.5 rounded-md bg-white text-yellow-700 shadow-sm px-3 py-2 text-xs font-semibold hover:bg-yellow-50"
+          @click="openMaps(match.guid)"
+        >
           {{ match.accNaam }}
-          <MapPinIcon class="-mr-0.5 h-5 w-5" aria-hidden="true" />
+          <MapPinIcon
+            class="-mr-0.5 h-5 w-5"
+            aria-hidden="true"
+          />
         </button>
       </div>
     </li>
@@ -33,25 +56,32 @@
 
 <script setup lang="ts">
 import { MapPinIcon } from '@heroicons/vue/24/outline'
-import moment from 'moment'
 
 const props = defineProps<{ teamguid: string }>()
 
 const url = new URL('https://vblcb.wisseq.eu/VBLCB_WebService/data/TeamMatchesByGuid')
 url.searchParams.append('teamguid', props.teamguid)
 
-const resp = await useFetch(url.toString())
-const matches: Array<object> = resp.data.value
-matches.sort((a, b) => { return a.jsDTCode - b.jsDTCode })
+// Minimal shape of a TeamMatchesByGuid row; replaced by shared types in phase 2b.
+interface TeamMatch {
+  guid: string
+  tTGUID: string
+  tTNaam: string
+  tUGUID: string
+  tUNaam: string
+  datumString: string
+  beginTijd: string
+  jsDTCode: number
+  uitslag: string
+  accNaam: string
+}
+
+const resp = await useFetch<TeamMatch[]>(url.toString())
+const matches = [...(resp.data.value ?? [])].sort((a, b) => a.jsDTCode - b.jsDTCode)
 
 const getImageUrl = (guid: string) => {
   const regex = /BVBL\d+/g
   return `https://vblcb.wisseq.eu/vbldata/organisatie/${guid.match(regex)}_Small.jpg`
-}
-
-const convertDate = (date: string, time: string) => {
-  const dt = moment(date + ' ' + time, 'DD-MM-YYYY HH.mm')
-  return dt.format('dd DD MMM. HH:mm')
 }
 
 const convertScore = (score: string) => {
@@ -60,9 +90,11 @@ const convertScore = (score: string) => {
 
   if (arr.length === 2) {
     return `${arr[0]} - ${arr[1]}`
-  } else if (score === '') {
+  }
+  else if (score === '') {
     return ''
-  } else {
+  }
+  else {
     return '? - ?'
   }
 }
@@ -71,11 +103,15 @@ const { isAndroid, isSafari } = useDevice()
 
 const getAddress = async (matchGuid: string) => {
   // MatchByWedGuid returns the match object directly (it used to be wrapped in `doc`).
-  const resp: any = await $fetch('https://vblcb.wisseq.eu/VBLCB_WebService/data/MatchByWedGuid', {
+  // Typed fully in phase 2b; only the venue is needed here.
+  type Venue = { naam?: string, adres?: Record<string, string | undefined> }
+  const resp = await $fetch<Array<{ accommodatieDoc?: Venue }>>('https://vblcb.wisseq.eu/VBLCB_WebService/data/MatchByWedGuid', {
     query: { issguid: matchGuid },
   })
   const acc = resp?.[0]?.accommodatieDoc
-  if (!acc) { return '' }
+  if (!acc) {
+    return ''
+  }
   const adres = acc.adres || {}
 
   return [acc.naam, adres.straat, `${adres.huisNr || ''}${adres.huisNrToev || ''}`, adres.postcode, adres.plaats]
@@ -88,9 +124,11 @@ const getAddressURI = async (matchGuid: string) => {
 
   if (isAndroid) {
     return new URL('geo:0,0?q=' + query)
-  } else if (isSafari) {
+  }
+  else if (isSafari) {
     return new URL('https://maps.apple.com/?q=' + query)
-  } else {
+  }
+  else {
     return new URL('https://maps.google.com/?q=' + query)
   }
 }
@@ -99,7 +137,8 @@ const openMaps = (matchGuid: string) => {
   getAddressURI(matchGuid).then((url) => {
     if (isSafari) {
       window.location.assign(url)
-    } else {
+    }
+    else {
       window.open(url)
     }
   })

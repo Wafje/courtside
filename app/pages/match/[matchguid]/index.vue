@@ -2,7 +2,7 @@
   <div class="mx-auto max-w-2xl">
     <div class="flex flex-col items-center py-4">
       <div class="font-thin">
-        {{ convertDate(match.datumString, match.beginTijd) }}
+        {{ formatMatchDate(match.datumString, match.beginTijd) }}
       </div>
       <div class="py-1 flex flex-row justify-between w-full">
         <div class="flex-1 flex items-center justify-start">
@@ -12,11 +12,11 @@
           >
           <span class="px-2 text-xs font-thin">{{ match.teamThuisNaam }}</span>
         </div>
-        <div class="px-1 flex-shrink font-semibold">
+        <div class="px-1 shrink font-semibold">
           <button
             v-if="match.uitslag"
             type="button"
-            class="no_highlights inline-flex items-center gap-x-1.5 rounded-md bg-white text-yellow-700 shadow px-3 py-2 text-base font-semibold hover:bg-yellow-50"
+            class="no_highlights inline-flex items-center gap-x-1.5 rounded-md bg-white text-yellow-700 shadow-sm px-3 py-2 text-base font-semibold hover:bg-yellow-50"
           >
             {{ convertScore(match.uitslag) }}
           </button>
@@ -42,8 +42,6 @@
 </template>
 
 <script setup>
-import moment from 'moment'
-
 const route = useRoute()
 
 const url = new URL('https://vblcb.wisseq.eu/VBLCB_WebService/data/MatchByWedGuid')
@@ -109,9 +107,11 @@ if (respEvents.data.value && respEvents.data.value.GebNis) {
     let team
     if (e.TofU === 'T') {
       team = home
-    } else if (e.TofU === 'U') {
+    }
+    else if (e.TofU === 'U') {
       team = away
-    } else {
+    }
+    else {
       continue
     }
 
@@ -120,8 +120,11 @@ if (respEvents.data.value && respEvents.data.value.GebNis) {
         const regex = /\d+/g
         const points = parseInt(e.Text.match(regex))
         team[e.RelGUID].score += points
-        if (points === 3) { team[e.RelGUID].p3 += 1 }
-      } else if (e.GebType === 30) {
+        if (points === 3) {
+          team[e.RelGUID].p3 += 1
+        }
+      }
+      else if (e.GebType === 30) {
         team[e.RelGUID].fouls += 1
       }
     }
@@ -132,14 +135,11 @@ const homePlayers = Object.values(home)
 const awayPlayers = Object.values(away)
 
 const getImageUrl = (guid) => {
-  if (!guid) { return }
+  if (!guid) {
+    return
+  }
   const regex = /BVBL\d+/g
   return `https://vblcb.wisseq.eu/vbldata/organisatie/${guid.match(regex)}_Small.jpg`
-}
-
-const convertDate = (date, time) => {
-  const dt = moment(date + ' ' + time, 'DD-MM-YYYY HH.mm')
-  return dt.format('dd DD MMM. HH:mm')
 }
 
 const convertScore = (score) => {
@@ -148,13 +148,14 @@ const convertScore = (score) => {
 
   if (arr.length === 2) {
     return `${arr[0]} - ${arr[1]}`
-  } else if (score === '') {
+  }
+  else if (score === '') {
     return ''
-  } else {
+  }
+  else {
     return '? - ?'
   }
 }
-
 </script>
 
 <style>

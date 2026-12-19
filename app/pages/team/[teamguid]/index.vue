@@ -2,14 +2,19 @@
   <div class="mx-auto max-w-2xl">
     <TabGroup>
       <TabList class="flex space-x-1 rounded-xl bg-green-900/20 p-1">
-        <Tab v-for="category in categories" :key="category" v-slot="{ selected }" as="template">
+        <Tab
+          v-for="category in categories"
+          :key="category"
+          v-slot="{ selected }"
+          as="template"
+        >
           <button
             :class="[
               'no_highlights',
               'w-full rounded-lg py-2.5 text-sm font-medium leading-5',
-              'ring-white/60 ring-offset-2 ring-offset-green-700 outline-none',
+              'outline-hidden',
               selected
-                ? 'bg-white text-green-700 shadow'
+                ? 'bg-white text-green-700 shadow-sm'
                 : 'text-green-100 hover:bg-white/[0.12] hover:text-white',
             ]"
           >

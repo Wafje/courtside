@@ -9,7 +9,7 @@ unofficial app for Basketbal Vlaanderen (VBL) competitions.
 
 ## Where we are (2026-12-19)
 
-The app is a client-only Nuxt 3.8 SPA (`ssr: false`) on Vercel. It calls the VBL API straight from
+The app is a client-only Nuxt SPA (`ssr: false`) on Vercel (Nuxt 4.7 since phase 2a). It calls the VBL API straight from
 the browser and is hard-wired to one club (`BVBL1441`). There is no backend and no Supabase yet.
 
 | Page | State |
@@ -31,12 +31,14 @@ the browser and is hard-wired to one club (`BVBL1441`). There is no backend and 
 | # | Phase | Status | Depends on |
 |---|---|---|---|
 | 1 | [Hotfix](phases/1-hotfix.md) | Done (`phase-1-hotfix`) | – |
-| 2a | [Upgrade: Nuxt 4, Node, dependencies](phases/2a-upgrade.md) | Planned | 1 |
+| 2a | [Upgrade: Nuxt 4, Node, dependencies](phases/2a-upgrade.md) | Done (`phase-2a-upgrade`) | 1 |
 | 2b | [Foundation: API layer, types, components](phases/2b-foundation.md) | Planned | 2a |
 | 3 | [Click-through pages](phases/3-click-through.md) | Planned | 2b |
 | 4 | [Rebrand, favourites and search](phases/4-rebrand-favourites.md) | Planned | 3 |
 | 5 | [Match page and calendar](phases/5-match-and-calendar.md) | Planned | 2b |
 | 6 | [VBL login and sync](phases/6-login-and-sync.md) | Blocked on VBL | 2b |
+
+A visual redesign is planned after this work, so phases 1–2 don't aim for pixel-perfect styling.
 
 Phase 2a (upgrade) comes before 2b so the new code is written once, in the Nuxt 4 structure.
 Phase 5 only needs the API layer from phase 2b, so it can run alongside phases 3 and 4.
