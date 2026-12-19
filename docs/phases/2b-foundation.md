@@ -19,7 +19,8 @@ states. No new features.
 ### Components and utils
 - [ ] `app/utils/vbl.ts`: `parseScore`, `parseMatchDate`, `logoUrl`, `clubIdFromTeamId`, `encodeTeamId`.
   This replaces the duplicated `getImageUrl` / `convertDate` / `convertScore`.
-- [ ] Components: `MatchCard`, `MatchHeader`, `TeamLogo`, `TeamLink`, `StandingsTable`, `BoxScore`.
+- [ ] Components: `MatchCard`, `MatchHeader`, `TeamLogo`, `StandingsTable`, `BoxScore`
+  (`TeamLink` comes with phase 3, where names become links).
   The match header is built twice today; the `no_highlights` CSS exists twice.
 - [ ] Composables `useVbl*` on top of the server routes, with `pending`/`error` handled.
 - [ ] Shared `ErrorState` and `LoadingState` components; no more `data.value[0].x` without checks.
