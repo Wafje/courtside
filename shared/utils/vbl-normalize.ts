@@ -239,6 +239,35 @@ export const normalizeClubTeam = (raw: RawOrgTeam, clubName: string): ClubTeam =
   colour: colour(raw.shirtKleur),
 })
 
+/**
+ * Sort key of a team from its id, e.g. `BVBL1441HSE  1`: men's seniors (HSE) first, then women's
+ * seniors (DSE), then youth from old to young (J21, M19, J18, …). At the same age boys (J) come
+ * before girls (M) and mixed (G). Unknown codes (e.g. ROL, wheelchair basketball) go last.
+ * Within a code, teams follow their number: A, B, C, …
+ */
+const teamSortKey = (id: string): [number, number, number, string, number] => {
+  const match = /^[A-Z]+\d+([A-Z]{3}|[A-Z]\d{2})\s*(\d+)$/.exec(id.trim())
+  const code = match?.[1] ?? ''
+  const number = Number(match?.[2] ?? 0)
+  if (code === 'HSE') return [0, 0, 0, '', number]
+  if (code === 'DSE') return [1, 0, 0, '', number]
+  const youth = /^([JMG])(\d{2})$/.exec(code)
+  if (youth) return [2, -Number(youth[2]), 'JMG'.indexOf(youth[1]!), '', number]
+  return [3, 0, 0, code, number]
+}
+
+const compareKeys = (a: ReturnType<typeof teamSortKey>, b: ReturnType<typeof teamSortKey>): number => {
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i]!
+    const y = b[i]!
+    if (x !== y) return typeof x === 'string' ? x.localeCompare(y as string) : x - (y as number)
+  }
+  return 0
+}
+
+export const compareClubTeams = (a: { id: string }, b: { id: string }): number =>
+  compareKeys(teamSortKey(a.id), teamSortKey(b.id))
+
 export const normalizeClub = (raw: RawOrg): Club => ({
   id: raw.guid,
   name: raw.naam,
@@ -247,7 +276,7 @@ export const normalizeClub = (raw: RawOrg): Club => ({
   website: website(raw.website),
   colour: colour(raw.shirtKleur),
   venues: (raw.accomms ?? []).map(normalizeVenue),
-  teams: (raw.teams ?? []).map(team => normalizeClubTeam(team, raw.naam)),
+  teams: (raw.teams ?? []).map(team => normalizeClubTeam(team, raw.naam)).sort(compareClubTeams),
 })
 
 export const normalizeTeamMatch = (raw: RawTeamMatch): MatchSummary => {

@@ -122,7 +122,7 @@ const { openPlace } = useVenueMaps()
 
 const websiteLabel = computed(() => props.club.website?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))
 
-/** Teams grouped by category, in VBL's order (seniors first, then youth from old to young). */
+/** Teams grouped by category; `club.teams` is already sorted (seniors first, then youth from old to young). */
 const teamsByCategory = computed(() => {
   const groups = new Map<string, ClubTeam[]>()
   for (const team of props.club.teams) {
