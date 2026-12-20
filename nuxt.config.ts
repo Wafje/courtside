@@ -26,7 +26,20 @@ export default defineNuxtConfig({
       meta: [
         // Same as the page background (--c-bg in main.css), per colour scheme.
         { name: 'theme-color', content: '#F7F6F3', media: '(prefers-color-scheme: light)' },
-        { name: 'theme-color', content: '#121214', media: '(prefers-color-scheme: dark)' }
+        { name: 'theme-color', content: '#121214', media: '(prefers-color-scheme: dark)' },
+        // Link previews (WhatsApp, iMessage, ...). Bots don't run JavaScript, so every link
+        // gets this same generic preview; the image needs an absolute URL.
+        { name: 'description', content: 'Wedstrijden, uitslagen en klassementen van het Vlaamse basketbal' },
+        { property: 'og:site_name', content: 'Courtside' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:locale', content: 'nl_BE' },
+        { property: 'og:title', content: 'Courtside' },
+        { property: 'og:description', content: 'Wedstrijden, uitslagen en klassementen van het Vlaamse basketbal' },
+        { property: 'og:image', content: 'https://courtside.nead.be/pwa-512x512.png' },
+        { property: 'og:image:width', content: '512' },
+        { property: 'og:image:height', content: '512' },
+        { property: 'og:image:alt', content: 'Courtside' },
+        { name: 'twitter:card', content: 'summary' }
       ],
     },
   },
