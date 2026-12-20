@@ -491,15 +491,26 @@ export const buildBoxScore = (participants: RawParticipants | null, events: RawE
 
     if (event.GebType === 10) {
       const text = event.Text ?? ''
-      const points = Number(text.match(/\d+/)?.[0] ?? 0)
+      // "3 (8-4)" is a basket; "-3 (8-4)" corrects an earlier one (scorers fix a wrong value that way).
+      const points = Number(text.match(/^\s*(-?\d+)/)?.[1] ?? 0)
+      const value = Math.abs(points)
+      const count = Math.sign(points)
       team.totals.points += points
-      if (points === 1) team.totals.freeThrows += 1
-      else if (points === 2) team.totals.twos += 1
-      else if (points === 3) team.totals.threes += 1
+      if (value === 1) team.totals.freeThrows += count
+      else if (value === 2) team.totals.twos += count
+      else if (value === 3) team.totals.threes += count
       if (player) {
         player.points += points
-        if (points === 3) player.threes += 1
-        if (points === 1) player.freeThrows += 1
+        if (value === 3) player.threes += count
+        if (value === 1) player.freeThrows += count
+      }
+      if (period) {
+        periods.get(period)![side] += points
+      }
+      // A correction's text still shows the old score; the next basket's text has the right one.
+      if (points <= 0) {
+        running[side] += points
+        continue
       }
       // The running score in the text is authoritative; fall back to adding up.
       const score = text.match(/\((\d+)\s*-\s*(\d+)\)/)
@@ -509,7 +520,6 @@ export const buildBoxScore = (participants: RawParticipants | null, events: RawE
         running.away = Number(score[2])
       }
       if (period) {
-        periods.get(period)![side] += points
         flow.push({ period, minute: Number(event.Minuut) || 1, home: running.home, away: running.away, side, points })
       }
     }
