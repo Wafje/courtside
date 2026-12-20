@@ -19,6 +19,7 @@
     "@nuxt/eslint": "^1.17.0",
     "@nuxtjs/device": "^4.0.0",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/sortablejs": "^1.15.9",
     "@vite-pwa/nuxt": "^2.0.5",
     "@vueuse/core": "^15.1.0",
     "@vueuse/nuxt": "^15.1.0",
@@ -36,6 +37,8 @@
     "@heroicons/vue": "^2.2.0",
     "@nuxtjs/i18n": "^10.8.0",
     "@vercel/analytics": "^2.0.1",
+    "@vueuse/integrations": "15.1.0",
+    "sortablejs": "^1.15.6",
     "typescript": "^6.0.3"
   }
 }

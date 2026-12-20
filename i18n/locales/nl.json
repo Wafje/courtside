@@ -144,13 +144,18 @@
     "importCancel": "Annuleren",
     "importDone": "Favorieten toegevoegd.",
     "importInvalid": "Deze link bevat geen geldige favorieten.",
-    "shareTitle": "Ook op je andere toestel?"
+    "shareTitle": "Ook op je andere toestel?",
+    "sort": "Volgorde wijzigen",
+    "sortDone": "Klaar",
+    "drag": "Sleep om te verplaatsen",
+    "moveUp": "{name} omhoog",
+    "moveDown": "{name} omlaag"
   },
   "home": {
     "howToTitle": "Zo begin je",
     "howTo1": "Zoek je club, ploeg of reeks.",
     "howTo2": "Tik op de ster om ze aan je favorieten toe te voegen.",
-    "howTo3": "Je favorieten verschijnen hier, met de volgende wedstrijd en de laatste uitslag.",
+    "howTo3": "Je favorieten verschijnen hier, met de volgende wedstrijd en de laatste uitslag. De volgorde kies je bij Favorieten.",
     "recent": "Recent bekeken",
     "clearRecent": "Wissen",
     "manage": "Beheren"
