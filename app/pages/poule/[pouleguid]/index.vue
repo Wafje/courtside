@@ -1,43 +1,45 @@
 <template>
-  <div class="mx-auto max-w-2xl">
+  <div>
     <ErrorState
       v-if="pouleError"
       @retry="refreshPoule()"
     />
     <template v-else-if="poule">
-      <div class="mb-1 flex items-start gap-2">
-        <h1 class="flex-1 text-lg font-semibold">
-          {{ poule.name }}
-        </h1>
-        <FavouriteButton
-          class="text-gray-400"
-          :item="pouleBookmark(poule)"
-        />
-      </div>
+      <h1 class="px-1 font-display text-[26px] leading-[1.05] font-bold">
+        {{ poule.name }}
+      </h1>
+      <p
+        v-if="poule.standings.length"
+        class="mt-1 px-1 text-xs text-muted"
+      >
+        {{ $t('poule.teamCount', { n: poule.standings.length }) }}
+      </p>
       <div
         v-if="poule.related.length"
-        class="mb-3 flex flex-wrap items-center gap-2 text-xs"
+        class="-mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4"
       >
-        <span class="text-gray-500">{{ $t('poule.otherSeries') }}</span>
-        <NuxtLink
+        <AppChip
           v-for="related in poule.related"
           :key="related.id"
           :to="poulePath(related.id)"
-          class="rounded-full bg-white px-3 py-1 font-medium text-gray-700 shadow-sm hover:bg-gray-100"
         >
           {{ related.name }}
-        </NuxtLink>
+        </AppChip>
       </div>
-      <AppTabs :tabs="[$t('poule.ranking'), $t('poule.matches')]">
+      <AppTabs
+        class="mt-2"
+        :tabs="[$t('poule.ranking'), $t('poule.matches')]"
+      >
         <template #tab-0>
           <StandingsHidden v-if="standingsHidden(poule.standings, poule.id, matches)" />
           <StandingsTable
             v-else-if="poule.standings.length"
             :standings="poule.standings"
+            :highlight="favouriteTeamIds"
           />
           <p
             v-else
-            class="py-8 text-center font-thin"
+            class="card px-4 py-6 text-center text-sm text-muted"
           >
             {{ $t('standings.none') }}
           </p>
@@ -63,6 +65,10 @@ const { data: matches } = useAsyncData(
   () => (firstTeamId.value ? vbl.teamMatches(firstTeamId.value) : Promise.resolve(null))
 )
 
+const { favourites } = useFavourites()
+const favouriteTeamIds = computed(() => favourites.value.filter(item => item.type === 'team').map(item => item.id))
+
 usePageTitle(() => poule.value?.name)
+usePageHeader(() => ({ favourite: poule.value ? pouleBookmark(poule.value) : null }))
 useRecordVisit(() => poule.value && pouleBookmark(poule.value))
 </script>

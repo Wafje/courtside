@@ -51,7 +51,8 @@
     "liveHint": "Wordt elke 30 seconden bijgewerkt.",
     "played": "Gespeeld",
     "upcoming": "Komende wedstrijden",
-    "forfeit": "forfait"
+    "forfeit": "forfait",
+    "route": "Route"
   },
   "boxScore": {
     "number": "#",
@@ -78,15 +79,13 @@
     "team": "Ploeg",
     "won": "W",
     "wonLong": "Gewonnen",
-    "drawn": "G",
-    "drawnLong": "Gelijk",
     "lost": "V",
     "lostLong": "Verloren",
     "pointsFor": "+",
     "pointsForLong": "Punten voor",
     "pointsAgainst": "-",
     "pointsAgainstLong": "Punten tegen",
-    "points": "P",
+    "points": "Pt",
     "pointsLong": "Klassementspunten",
     "none": "Geen klassement beschikbaar.",
     "hidden": "Basketbal Vlaanderen deelt het klassement van deze reeks niet publiek.",
@@ -103,12 +102,17 @@
   },
   "club": {
     "teams": "Ploegen",
-    "venues": "Sporthallen"
+    "venues": "Sporthallen",
+    "seniors": "Senioren",
+    "youth": "Jeugd",
+    "venue": "Sporthal",
+    "colour": "Clubkleur"
   },
   "poule": {
     "otherSeries": "Andere reeksen:",
     "ranking": "Klassement",
-    "matches": "Wedstrijden"
+    "matches": "Wedstrijden",
+    "teamCount": "{n} ploegen"
   },
   "search": {
     "label": "Zoeken",

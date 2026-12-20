@@ -1,49 +1,37 @@
 <template>
-  <div
-    class="mb-4 flex items-center gap-3 rounded-md p-3"
-    :style="accentStyle(team.colour ?? team.clubColour)"
-  >
-    <TeamLogo
-      :club-id="team.clubId"
-      size="lg"
-      link
-    />
-    <div class="min-w-0 flex-1">
-      <h1 class="truncate text-lg font-semibold">
-        {{ team.shortName }}
-      </h1>
-      <p class="truncate text-sm">
-        <NuxtLink
-          :to="clubPath(team.clubId)"
-          class="underline-offset-2 hover:underline"
-        >
-          {{ team.clubName }}
-        </NuxtLink>
-        · {{ team.category }}
-      </p>
-      <div
-        v-if="form.length"
-        class="mt-1 flex items-center gap-1 text-xs"
-      >
-        <NuxtLink
-          v-for="entry in form"
-          :key="entry.match.id"
-          :to="matchPath(entry.match.id, team.id)"
-          :title="`${entry.match.home.name} ${formatScore(entry.match)} ${entry.match.away.name}`"
-        >
-          <ResultBadge :result="entry.result" />
-        </NuxtLink>
-        <span
-          v-if="streak && streak.length > 1"
-          class="ml-1"
-        >{{ streakText }}</span>
+  <section class="card flex flex-col gap-3 px-4 py-3.5">
+    <div class="flex items-start justify-between gap-3">
+      <div class="flex min-w-0 items-center gap-3">
+        <TeamLogo
+          :club-id="team.clubId"
+          size="md"
+          link
+        />
+        <div class="min-w-0">
+          <h1 class="font-display text-[32px] leading-none font-bold">
+            {{ team.shortName }}
+          </h1>
+          <p class="mt-1 truncate text-xs text-muted">
+            {{ team.category }}<template v-if="team.poules[0]">
+              ·
+              <NuxtLink
+                :to="poulePath(team.poules[0].id)"
+                class="hover:text-ink hover:underline"
+              >{{ team.poules[0].name }}</NuxtLink>
+            </template>
+          </p>
+        </div>
       </div>
+      <TeamRank
+        v-if="standing"
+        :standing="standing"
+      />
     </div>
-    <FavouriteButton
-      class="self-start"
-      :item="bookmark"
+    <TeamForm
+      :team="team"
+      :matches="matches"
     />
-  </div>
+  </section>
 </template>
 
 <script setup lang="ts">
@@ -51,16 +39,9 @@ import type { MatchSummary, Team } from '#shared/types/vbl'
 
 const props = defineProps<{ team: Team, matches: MatchSummary[] }>()
 
-const { t } = useI18n()
-
-const bookmark = computed(() => teamBookmark(props.team))
-
-const form = computed(() => recentForm(props.matches, props.team))
-const streak = computed(() => currentStreak(form.value.map(entry => entry.result)))
-const streakText = computed(() => {
-  if (!streak.value) {
-    return ''
-  }
-  return t(`result.streak.${streak.value.result}`, { n: streak.value.length })
+const { data: league } = usePoule(() => props.team.poules[0]?.id)
+const standing = computed(() => {
+  const row = standingOf(league.value?.standings, props.team.id)
+  return row && row.rank && row.played > 0 ? { ...row, rank: row.rank } : null
 })
 </script>

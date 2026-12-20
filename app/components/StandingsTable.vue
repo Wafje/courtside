@@ -1,100 +1,67 @@
 <template>
-  <table class="mt-4 w-full whitespace-nowrap text-left border-separate border-spacing-y-4">
-    <colgroup>
-      <col>
-      <col class="w-full sm:w-6/12">
-      <col>
-      <col>
-      <col>
-      <col>
-      <col>
-      <col>
-    </colgroup>
-    <thead class="border-b border-white/10 text-sm leading-6">
-      <tr>
-        <th
-          scope="col"
-          class="py-2 px-2 text-left font-semibold"
+  <div class="card overflow-hidden">
+    <table class="w-full table-fixed text-sm whitespace-nowrap">
+      <thead class="border-b border-line text-xs text-muted">
+        <tr>
+          <th
+            scope="col"
+            class="w-9 py-2 pl-3 text-left font-medium"
+          >
+            {{ $t('standings.rank') }}
+          </th>
+          <th
+            scope="col"
+            class="py-2 pl-1 text-left font-medium"
+          >
+            {{ $t('standings.team') }}
+          </th>
+          <th
+            v-for="column in columns"
+            :key="column.key"
+            scope="col"
+            class="py-2 text-center font-medium"
+            :class="[column.wide ? 'hidden w-11 sm:table-cell' : 'w-8', column.key === 'points' ? 'w-10 pr-2' : '']"
+          >
+            <abbr
+              :title="$t(`standings.${column.key}Long`)"
+              class="no-underline"
+            >{{ $t(`standings.${column.key}`) }}</abbr>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          v-for="row in standings"
+          :key="row.team.id"
+          class="border-b border-line last:border-0"
+          :class="highlight?.includes(row.team.id) ? 'bg-soft text-soft-ink' : ''"
         >
-          {{ $t('standings.rank') }}
-        </th>
-        <th
-          scope="col"
-          class="py-2 px-2 font-semibold"
-        >
-          {{ $t('standings.team') }}
-        </th>
-        <th
-          scope="col"
-          class="hidden py-2 px-2 text-center font-semibold sm:table-cell"
-        >
-          <abbr :title="$t('standings.wonLong')">{{ $t('standings.won') }}</abbr>
-        </th>
-        <th
-          scope="col"
-          class="hidden py-2 px-2 text-center font-semibold sm:table-cell"
-        >
-          <abbr :title="$t('standings.drawnLong')">{{ $t('standings.drawn') }}</abbr>
-        </th>
-        <th
-          scope="col"
-          class="hidden py-2 px-2 text-center font-semibold sm:table-cell"
-        >
-          <abbr :title="$t('standings.lostLong')">{{ $t('standings.lost') }}</abbr>
-        </th>
-        <th
-          scope="col"
-          class="hidden py-2 px-2 text-center font-semibold sm:table-cell"
-        >
-          <abbr :title="$t('standings.pointsForLong')">{{ $t('standings.pointsFor') }}</abbr>
-        </th>
-        <th
-          scope="col"
-          class="hidden py-2 px-2 text-center font-semibold sm:table-cell"
-        >
-          <abbr :title="$t('standings.pointsAgainstLong')">{{ $t('standings.pointsAgainst') }}</abbr>
-        </th>
-        <th
-          scope="col"
-          class="py-2 px-2 text-center font-semibold"
-        >
-          <abbr :title="$t('standings.pointsLong')">{{ $t('standings.points') }}</abbr>
-        </th>
-      </tr>
-    </thead>
-    <tbody class="divide-y divide-white/5">
-      <tr
-        v-for="row in standings"
-        :key="row.team.id"
-        :class="row.team.id === highlight ? 'bg-yellow-100 font-semibold' : ''"
-      >
-        <td class="text-yellow-600 px-2 text-left">
-          {{ row.rank ?? '-' }}
-        </td>
-        <td class="px-2 text-left">
-          <TeamLink :team="row.team" />
-        </td>
-        <td class="hidden px-2 text-center sm:table-cell font-thin">
-          {{ row.won }}
-        </td>
-        <td class="hidden px-2 text-center sm:table-cell font-thin">
-          {{ row.drawn }}
-        </td>
-        <td class="hidden px-2 text-center sm:table-cell font-thin">
-          {{ row.lost }}
-        </td>
-        <td class="hidden px-2 text-center sm:table-cell font-thin">
-          {{ row.pointsFor }}
-        </td>
-        <td class="hidden px-2 text-center sm:table-cell font-thin">
-          {{ row.pointsAgainst }}
-        </td>
-        <td class="px-2 text-center">
-          {{ row.points }}
-        </td>
-      </tr>
-    </tbody>
-  </table>
+          <td class="py-2.5 pl-3 font-display text-base font-bold">
+            {{ row.rank ?? '–' }}
+          </td>
+          <td class="truncate py-2.5 pl-1">
+            <NuxtLink
+              :to="teamPath(row.team.id)"
+              class="font-semibold hover:underline"
+            >
+              {{ row.team.name }}
+            </NuxtLink>
+          </td>
+          <td
+            v-for="column in columns"
+            :key="column.key"
+            class="py-2.5 text-center tabular-nums"
+            :class="[
+              column.wide ? 'hidden sm:table-cell' : '',
+              column.key === 'points' ? 'pr-2 font-display text-base font-bold' : (highlight?.includes(row.team.id) ? '' : 'text-muted'),
+            ]"
+          >
+            {{ row[column.key] }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -102,7 +69,17 @@ import type { Standing } from '#shared/types/vbl'
 
 defineProps<{
   standings: Standing[]
-  /** Team id whose row stands out. */
-  highlight?: string
+  /** Team ids whose rows stand out (the team itself, or favourites). */
+  highlight?: string[]
 }>()
+
+// Basketball has no draws, so there is no draw column. Points for/against only on wider screens.
+const columns: Array<{ key: 'played' | 'won' | 'lost' | 'pointsFor' | 'pointsAgainst' | 'points', wide?: boolean }> = [
+  { key: 'played' },
+  { key: 'won' },
+  { key: 'lost' },
+  { key: 'pointsFor', wide: true },
+  { key: 'pointsAgainst', wide: true },
+  { key: 'points' }
+]
 </script>
