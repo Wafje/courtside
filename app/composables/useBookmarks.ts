@@ -78,19 +78,7 @@ export const useFavourites = () => {
     list.value = list.value.map(item => (item.type === type ? ordered[next++]! : item))
   }
 
-  /** Move a favourite one place up (-1) or down (+1) among the favourites of its type. */
-  const move = (item: Pick<Bookmark, 'type' | 'id'>, delta: -1 | 1) => {
-    const ids = list.value.filter(other => other.type === item.type).map(other => other.id)
-    const from = ids.indexOf(item.id)
-    const to = from + delta
-    if (from === -1 || to < 0 || to >= ids.length) {
-      return
-    }
-    ids.splice(to, 0, ...ids.splice(from, 1))
-    reorder(item.type, ids)
-  }
-
-  return { favourites: readonly(list), isFavourite, toggle, addAll, remove, reorder, move }
+  return { favourites: readonly(list), isFavourite, toggle, addAll, remove, reorder }
 }
 
 export const useRecent = () => {

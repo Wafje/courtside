@@ -5,9 +5,9 @@
     class="card divide-y divide-line overflow-hidden"
   >
     <li
-      v-for="(item, index) in items"
+      v-for="item in items"
       :key="`${item.type}-${item.id}`"
-      class="flex items-center gap-2 bg-card pr-1"
+      class="flex items-center gap-2 bg-card pr-3.5"
     >
       <span
         data-handle
@@ -28,44 +28,20 @@
           class="block truncate text-xs text-muted"
         >{{ item.detail }}</span>
       </div>
-      <button
-        type="button"
-        class="flex size-10 shrink-0 items-center justify-center rounded-full text-muted hover:bg-neutral disabled:opacity-30"
-        :disabled="index === 0"
-        :aria-label="$t('favourites.moveUp', { name: item.name })"
-        @click="move(item, -1)"
-      >
-        <ChevronUpIcon
-          class="size-5"
-          aria-hidden="true"
-        />
-      </button>
-      <button
-        type="button"
-        class="flex size-10 shrink-0 items-center justify-center rounded-full text-muted hover:bg-neutral disabled:opacity-30"
-        :disabled="index === items.length - 1"
-        :aria-label="$t('favourites.moveDown', { name: item.name })"
-        @click="move(item, 1)"
-      >
-        <ChevronDownIcon
-          class="size-5"
-          aria-hidden="true"
-        />
-      </button>
     </li>
   </ul>
 </template>
 
 <script setup lang="ts">
-import { Bars3Icon, ChevronDownIcon, ChevronUpIcon } from '@heroicons/vue/24/outline'
+import { Bars3Icon } from '@heroicons/vue/24/outline'
 import { insertNodeAt, removeNode, useSortable } from '@vueuse/integrations/useSortable'
 import type { SortableEvent } from 'sortablejs'
 import type { Bookmark } from '~/composables/useBookmarks'
 
-/** Favourites of one type, reorderable by dragging the handle or with the arrow buttons. */
+/** Favourites of one type, reorderable by dragging the handle. */
 const props = defineProps<{ items: readonly Bookmark[] }>()
 
-const { reorder, move } = useFavourites()
+const { reorder } = useFavourites()
 
 const list = useTemplateRef<HTMLElement>('list')
 useSortable(list, [], {

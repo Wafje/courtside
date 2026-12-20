@@ -56,7 +56,8 @@
     "flowTab": "Verloop",
     "boxScoreTab": "Box score",
     "infoTab": "Info",
-    "noResult": "Geen uitslag"
+    "noResult": "Geen uitslag",
+    "tomorrow": "Morgen"
   },
   "boxScore": {
     "number": "#",
@@ -147,9 +148,7 @@
     "shareTitle": "Ook op je andere toestel?",
     "sort": "Volgorde wijzigen",
     "sortDone": "Klaar",
-    "drag": "Sleep om te verplaatsen",
-    "moveUp": "{name} omhoog",
-    "moveDown": "{name} omlaag"
+    "drag": "Sleep om te verplaatsen"
   },
   "home": {
     "howToTitle": "Zo begin je",
