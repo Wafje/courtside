@@ -24,9 +24,9 @@
       "L": "Verloren"
     },
     "streak": {
-      "W": "{n} keer op rij gewonnen",
-      "D": "{n} keer op rij gelijk",
-      "L": "{n} keer op rij verloren"
+      "W": "{n} zeges op rij",
+      "D": "{n} keer gelijk op rij",
+      "L": "{n} nederlagen op rij"
     }
   },
   "match": {
@@ -45,10 +45,13 @@
     "listError": "Kon de wedstrijden niet laden.",
     "loadingList": "Wedstrijden laden…",
     "today": "Vandaag",
-    "next": "Volgende wedstrijd",
-    "last": "Laatste uitslag",
+    "next": "Volgende",
+    "last": "Laatste",
     "live": "Live",
-    "liveHint": "Wordt elke 30 seconden bijgewerkt."
+    "liveHint": "Wordt elke 30 seconden bijgewerkt.",
+    "played": "Gespeeld",
+    "upcoming": "Komende wedstrijden",
+    "forfeit": "forfait"
   },
   "boxScore": {
     "number": "#",
@@ -87,7 +90,11 @@
     "pointsLong": "Klassementspunten",
     "none": "Geen klassement beschikbaar.",
     "hidden": "Basketbal Vlaanderen deelt het klassement van deze reeks niet publiek.",
-    "hiddenWhy": "Jeugdklassementen zijn alleen zichtbaar voor aangemelde leden van de clubs."
+    "hiddenWhy": "Jeugdklassementen zijn alleen zichtbaar voor aangemelde leden van de clubs.",
+    "rankSuffix": "e",
+    "summary": "{points} pt · {won}–{lost}",
+    "played": "G",
+    "playedLong": "Gespeeld"
   },
   "team": {
     "matches": "Wedstrijden",
@@ -134,7 +141,8 @@
     "howTo2": "Tik op de ster om ze aan je favorieten toe te voegen.",
     "howTo3": "Je favorieten verschijnen hier, met de volgende wedstrijd en de laatste uitslag.",
     "recent": "Recent bekeken",
-    "clearRecent": "Wissen"
+    "clearRecent": "Wissen",
+    "manage": "Beheren"
   },
   "type": {
     "club": "Club",

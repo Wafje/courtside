@@ -1,39 +1,29 @@
 <template>
-  <div class="mx-auto max-w-2xl space-y-8">
-    <AppSearch />
-
+  <div class="space-y-6">
     <section v-if="todayMatches.length">
-      <h2 class="mb-2 text-sm font-medium text-gray-500">
+      <h2 class="section-title">
         {{ $t('match.today') }}
       </h2>
-      <ul
-        role="list"
-        class="divide-y divide-gray-100 rounded-md bg-white px-3 shadow-xs"
-      >
-        <li
+      <div class="space-y-2">
+        <MatchTodayCard
           v-for="{ match, perspective } in todayMatches"
           :key="match.id"
-          class="py-2"
-        >
-          <MatchHeader
-            :match="match"
-            :perspective="perspective"
-            link
-          />
-        </li>
-      </ul>
+          :match="match"
+          :perspective="perspective"
+        />
+      </div>
     </section>
 
     <section v-if="favourites.length">
-      <div class="mb-2 flex items-baseline justify-between">
-        <h2 class="text-sm font-medium text-gray-500">
+      <div class="flex items-baseline justify-between">
+        <h2 class="section-title">
           {{ $t('favourites.title') }}
         </h2>
         <NuxtLink
           to="/favourites"
-          class="text-sm text-orange-700 hover:underline"
+          class="mr-1 mb-2 text-[13px] font-medium text-accent hover:underline"
         >
-          {{ $t('favourites.share') }}
+          {{ $t('home.manage') }}
         </NuxtLink>
       </div>
       <div class="space-y-3">
@@ -48,37 +38,37 @@
           :items="otherFavourites"
         >
           <template #action="{ item }">
-            <FavouriteButton
-              class="text-gray-400"
-              :item="item"
-            />
+            <FavouriteButton :item="item" />
           </template>
         </BookmarkList>
       </div>
     </section>
 
-    <section
-      v-else-if="!recent.length"
-      class="rounded-md bg-white px-4 py-3 text-sm shadow-xs"
-    >
-      <h2 class="mb-2 font-medium text-gray-900">
-        {{ $t('home.howToTitle') }}
-      </h2>
-      <ol class="list-decimal space-y-1 pl-5 text-gray-600">
-        <li>{{ $t('home.howTo1') }}</li>
-        <li>{{ $t('home.howTo2') }}</li>
-        <li>{{ $t('home.howTo3') }}</li>
-      </ol>
-    </section>
+    <template v-else>
+      <AppSearch />
+      <section
+        v-if="!recent.length"
+        class="card px-4 py-3.5 text-sm"
+      >
+        <h2 class="mb-2 font-semibold">
+          {{ $t('home.howToTitle') }}
+        </h2>
+        <ol class="list-decimal space-y-1 pl-5 text-muted">
+          <li>{{ $t('home.howTo1') }}</li>
+          <li>{{ $t('home.howTo2') }}</li>
+          <li>{{ $t('home.howTo3') }}</li>
+        </ol>
+      </section>
+    </template>
 
     <section v-if="recent.length">
-      <div class="mb-2 flex items-baseline justify-between">
-        <h2 class="text-sm font-medium text-gray-500">
+      <div class="flex items-baseline justify-between">
+        <h2 class="section-title">
           {{ $t('home.recent') }}
         </h2>
         <button
           type="button"
-          class="text-sm text-gray-500 hover:underline"
+          class="mr-1 mb-2 text-[13px] text-muted hover:underline"
           @click="clear"
         >
           {{ $t('home.clearRecent') }}
@@ -86,10 +76,7 @@
       </div>
       <BookmarkList :items="recent">
         <template #action="{ item }">
-          <FavouriteButton
-            class="text-gray-400"
-            :item="item"
-          />
+          <FavouriteButton :item="item" />
         </template>
       </BookmarkList>
     </section>

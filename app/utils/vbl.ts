@@ -4,12 +4,25 @@ import type { ClubTeam, MatchSummary, Standing } from '#shared/types/vbl'
 export const logoUrl = (clubId: string | null | undefined): string | undefined =>
   clubId ? `https://vblcb.wisseq.eu/vbldata/organisatie/${clubId}_Small.jpg` : undefined
 
-/** `58 - 70`; `? - ?` for a played match without a readable result; empty when not played. */
+/** `58–70`; `?–?` for a played match without a readable result; empty when not played. */
 export const formatScore = (match: Pick<MatchSummary, 'score' | 'played'>): string => {
   if (match.score) {
-    return `${match.score.home} - ${match.score.away}`
+    return `${match.score.home}–${match.score.away}`
   }
-  return match.played ? '? - ?' : ''
+  return match.played ? '?–?' : ''
+}
+
+/** The other team of a match, seen from `teamId`. */
+export const opponentOf = (match: MatchSummary, teamId: string) =>
+  (match.home.id === teamId ? match.away : match.home)
+
+/** The winning side of a played match with a score; `null` for a draw or no score. */
+export const winnerOf = (match: Pick<MatchSummary, 'score'>): 'home' | 'away' | null => {
+  const { score } = match
+  if (!score || score.home === score.away) {
+    return null
+  }
+  return score.home > score.away ? 'home' : 'away'
 }
 
 /** Path segment for a VBL GUID. Team GUIDs contain spaces, so always encode. */
@@ -68,6 +81,10 @@ export const currentStreak = (results: Result[]): { result: Result, length: numb
   }
   return { result: last, length }
 }
+
+/** The team's row in a standings table. */
+export const standingOf = (standings: Standing[] | null | undefined, teamId: string) =>
+  standings?.find(s => s.team.id === teamId) ?? null
 
 /** Index of the most recent played match in a chronological list, or -1. */
 export const lastPlayedIndex = (matches: MatchSummary[]) => matches.findLastIndex(m => m.played)
