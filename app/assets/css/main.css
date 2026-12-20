@@ -1,22 +1,106 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
 
-@theme {
-  --font-anton: "Anton", sans-serif;
+/*
+ * Design tokens ("A2 · Scorebord, zachter"). Colours are CSS variables so that dark mode
+ * only swaps the variables; components use the Tailwind names below (bg-card, text-muted, …).
+ */
+:root {
+  color-scheme: light;
+  --c-bg: #f7f6f3;
+  --c-card: #ffffff;
+  --c-ink: #1c1c1e;
+  --c-muted: #66625c;
+  --c-faint: #8a857e;
+  --c-line: #efede9;
+  --c-neutral: #f1efeb;
+  --c-accent: #c2410c;
+  --c-accent-fill: #ea580c;
+  --c-soft: #ffedd5;
+  --c-soft-ink: #9a3412;
+  --c-live: #b91c1c;
+  --c-series-away: #78716c;
+  --shadow-card-value: 0 1px 2px rgb(28 25 23 / 0.05), 0 2px 6px rgb(28 25 23 / 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --c-bg: #121214;
+    --c-card: #1c1c1f;
+    --c-ink: #ececec;
+    --c-muted: #a1a1a6;
+    --c-faint: #7c7c82;
+    --c-line: #29292d;
+    --c-neutral: #26262a;
+    --c-accent: #fdba74;
+    --c-accent-fill: #fb923c;
+    --c-soft: #3a2618;
+    --c-soft-ink: #fdba74;
+    --c-live: #f87171;
+    --c-series-away: #71717a;
+    --shadow-card-value: none;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-card: var(--c-card);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-faint: var(--c-faint);
+  --color-line: var(--c-line);
+  --color-neutral: var(--c-neutral);
+  --color-accent: var(--c-accent);
+  --color-accent-fill: var(--c-accent-fill);
+  --color-soft: var(--c-soft);
+  --color-soft-ink: var(--c-soft-ink);
+  --color-live: var(--c-live);
+  --shadow-card: var(--shadow-card-value);
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
 
 @layer base {
+  html {
+    background: var(--c-bg);
+    color: var(--c-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
   /* Tailwind 4 no longer gives buttons a pointer cursor; keep the v3 behaviour. */
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent-fill);
+    outline-offset: 2px;
+  }
 }
 
-@layer components {
-  /* No tap highlight or text selection on tappable badges and tabs (mobile). */
-  .no-highlights {
-    -webkit-tap-highlight-color: transparent;
-    -webkit-touch-callout: none;
-    user-select: none;
-  }
+/* A white (dark: grey) rounded surface. */
+@utility card {
+  background-color: var(--c-card);
+  border-radius: 0.875rem;
+  box-shadow: var(--shadow-card-value);
+}
+
+/* Small grey heading above a card or list. */
+@utility section-title {
+  margin: 0 0.25rem 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--c-muted);
+}
+
+/* No tap highlight or text selection on tappable badges and tabs (mobile). */
+@utility no-highlights {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
 }

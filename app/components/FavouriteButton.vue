@@ -1,20 +1,21 @@
 <template>
   <button
     type="button"
-    class="no-highlights shrink-0 rounded-full p-1.5 hover:bg-black/10"
+    class="no-highlights flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-neutral"
+    :class="active ? 'text-accent-fill' : 'text-muted'"
     :aria-pressed="active"
     :aria-label="active ? $t('favourites.remove') : $t('favourites.add')"
     :title="active ? $t('favourites.remove') : $t('favourites.add')"
-    @click="toggle(item)"
+    @click.prevent.stop="toggle(item)"
   >
     <StarSolid
       v-if="active"
-      class="h-6 w-6 text-amber-400 drop-shadow-sm"
+      class="size-[22px]"
       aria-hidden="true"
     />
     <StarOutline
       v-else
-      class="h-6 w-6"
+      class="size-[22px]"
       aria-hidden="true"
     />
   </button>

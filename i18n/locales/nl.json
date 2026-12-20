@@ -3,7 +3,8 @@
     "tagline": "Wedstrijden, uitslagen en klassementen van het Vlaamse basketbal",
     "unofficial": "Onofficiële app · gegevens van Basketbal Vlaanderen",
     "back": "Terug",
-    "home": "Start"
+    "home": "Start",
+    "mainMenu": "Hoofdmenu"
   },
   "common": {
     "loadError": "Kon de gegevens van Basketbal Vlaanderen niet laden.",
@@ -174,5 +175,8 @@
     "hint": "Alle wedstrijden in je agenda, via de agenda van Basketbal Vlaanderen. Uitgestelde wedstrijden worden automatisch bijgewerkt.",
     "favouritesTitle": "Agenda's van je ploegen",
     "favouritesHint": "Abonneer je per ploeg op de agenda van Basketbal Vlaanderen."
+  },
+  "nav": {
+    "home": "Home"
   }
 }
