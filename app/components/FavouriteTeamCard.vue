@@ -45,7 +45,7 @@
         v-if="next"
         :match="next"
         :perspective="team.id"
-        :label="$t(next.date === todayInBelgium() ? 'match.today' : 'match.next')"
+        :label="$t(next.date === todayInBelgium() ? 'match.today' : next.date === tomorrowInBelgium() ? 'match.tomorrow' : 'match.next')"
         :tag="tagFor(next)"
       />
     </div>

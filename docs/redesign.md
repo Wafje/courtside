@@ -35,5 +35,5 @@ Fonts are bundled (no Google Fonts request): Inter for text, Barlow Condensed fo
 
 `AppChip` (filter chip or link), `AppTabs` (underline tabs), `ResultBadge`, `TeamForm` (last five and
 streak), `TeamRank` ("1e · 35 pt · 11–2"), `MatchRow` (date column, result, score or time),
-`MatchBrief` (one labelled match row on a favourite card), `MatchTodayCard`, `MatchStatus`, `MatchHero`,
+`MatchBrief` (one labelled match row on a favourite card), `MatchDayCard`, `MatchStatus`, `MatchHero`,
 `StandingsTable`, `RouteButton`.

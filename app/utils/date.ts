@@ -52,3 +52,12 @@ export const formatShortDate = (date?: string | null) => {
   const d = parseDate(date)
   return d ? shortDateFormat.format(d).replace(/\./g, '') : ''
 }
+
+/** A `YYYY-MM-DD` date plus `days` (calendar days, so no daylight saving surprises). */
+export const addDays = (date: string, days: number) => {
+  const [year, month, day] = date.split('-').map(Number)
+  return new Date(Date.UTC(year!, month! - 1, day! + days)).toISOString().slice(0, 10)
+}
+
+/** Tomorrow's date in Belgium, `YYYY-MM-DD`. */
+export const tomorrowInBelgium = (now = new Date()) => addDays(todayInBelgium(now), 1)

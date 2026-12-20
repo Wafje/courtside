@@ -16,13 +16,16 @@
         </ol>
       </section>
     </template>
-    <section v-if="todayMatches.length">
+    <section
+      v-for="day in days"
+      :key="day.key"
+    >
       <h2 class="section-title">
-        {{ $t('match.today') }}
+        {{ $t(`match.${day.key}`) }}
       </h2>
       <div class="space-y-2">
-        <MatchTodayCard
-          v-for="{ match, perspective } in todayMatches"
+        <MatchDayCard
+          v-for="{ match, perspective } in day.matches"
           :key="match.id"
           :match="match"
           :perspective="perspective"
@@ -105,17 +108,22 @@ const { data: teamMatches } = useAsyncData(
   ] as const)))
 )
 
-/** Today's matches of favourite teams, each once, seen from the (first) favourite team. */
-const todayMatches = computed(() => {
-  const today = todayInBelgium()
+/** The matches of favourite teams on one day, each once, seen from the (first) favourite team. */
+const matchesOn = (date: string) => {
   const seen = new Map<string, { match: MatchSummary, perspective: string }>()
   for (const id of teamIds.value) {
     for (const match of teamMatches.value?.[id] ?? []) {
-      if (match.date === today && !seen.has(match.id)) {
+      if (match.date === date && !seen.has(match.id)) {
         seen.set(match.id, { match, perspective: id })
       }
     }
   }
   return [...seen.values()].sort((a, b) => (a.match.timestamp ?? 0) - (b.match.timestamp ?? 0))
-})
+}
+
+/** "Vandaag" and "Morgen", each only when there are matches. */
+const days = computed(() => [
+  { key: 'today', matches: matchesOn(todayInBelgium()) },
+  { key: 'tomorrow', matches: matchesOn(tomorrowInBelgium()) }
+].filter(day => day.matches.length))
 </script>

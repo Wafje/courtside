@@ -25,7 +25,7 @@
 <script setup lang="ts">
 import type { MatchSummary } from '#shared/types/vbl'
 
-/** A match of today, seen from a favourite team, with a large time (or score) column. */
+/** A match of today or tomorrow, seen from a favourite team, with a large time (or score) column. */
 const props = defineProps<{ match: MatchSummary, perspective: string }>()
 
 const own = computed(() => (isHomeTeam(props.match, props.perspective) ? props.match.home : props.match.away))

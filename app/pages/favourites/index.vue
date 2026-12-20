@@ -59,10 +59,28 @@
       v-for="group in groups"
       :key="group.type"
     >
-      <h2 class="section-title">
-        {{ $t(`search.${group.label}`) }}
-      </h2>
-      <BookmarkList :items="group.items">
+      <div class="flex items-baseline justify-between">
+        <h2 class="section-title">
+          {{ $t(`search.${group.label}`) }}
+        </h2>
+        <button
+          v-if="group.items.length > 1"
+          type="button"
+          class="mr-1 mb-2 text-[13px] font-medium text-accent hover:underline"
+          :aria-pressed="sorting === group.type"
+          @click="sorting = sorting === group.type ? null : group.type"
+        >
+          {{ sorting === group.type ? $t('favourites.sortDone') : $t('favourites.sort') }}
+        </button>
+      </div>
+      <SortableBookmarkList
+        v-if="sorting === group.type"
+        :items="group.items"
+      />
+      <BookmarkList
+        v-else
+        :items="group.items"
+      >
         <template #action="{ item }">
           <a
             v-if="item.type === 'team'"
@@ -80,7 +98,7 @@
         </template>
       </BookmarkList>
       <p
-        v-if="group.type === 'team'"
+        v-if="group.type === 'team' && sorting !== 'team'"
         class="mt-2 px-1 text-xs text-muted"
       >
         {{ $t('calendar.favouritesHint') }}
@@ -142,6 +160,9 @@ const groups = computed(() => ([
   .map(group => ({ ...group, items: favourites.value.filter(item => item.type === group.type) }))
   .filter(group => group.items.length))
 const { copy, copied } = useClipboard({ legacy: true })
+
+/** The group being reordered, if any. */
+const sorting = ref<Bookmark['type'] | null>(null)
 
 const shareUrl = computed(() =>
   `${window.location.origin}/favourites?import=${encodeURIComponent(encodeFavourites(favourites.value))}`)

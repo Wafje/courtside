@@ -64,7 +64,21 @@ export const useFavourites = () => {
     list.value = list.value.filter(other => !sameItem(item)(other))
   }
 
-  return { favourites: readonly(list), isFavourite, toggle, addAll, remove }
+  /**
+   * Put the favourites of one type in the given order (ids). The places of the other
+   * types in the list stay the same; ids that are not favourites are ignored.
+   */
+  const reorder = (type: BookmarkType, ids: string[]) => {
+    const ofType = list.value.filter(item => item.type === type)
+    const ordered = [
+      ...ids.map(id => ofType.find(item => item.id === id)).filter((item): item is Bookmark => Boolean(item)),
+      ...ofType.filter(item => !ids.includes(item.id))
+    ]
+    let next = 0
+    list.value = list.value.map(item => (item.type === type ? ordered[next++]! : item))
+  }
+
+  return { favourites: readonly(list), isFavourite, toggle, addAll, remove, reorder }
 }
 
 export const useRecent = () => {

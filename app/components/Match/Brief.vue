@@ -47,8 +47,8 @@ const { t } = useI18n()
 const result = computed(() => resultFor(props.match, props.perspective))
 const meta = computed(() => [
   props.label,
-  // "Vandaag" already says the date.
-  props.match.date === todayInBelgium() ? null : formatShortDate(props.match.date),
+  // "Vandaag" and "Morgen" already say the date.
+  props.match.date === todayInBelgium() || props.match.date === tomorrowInBelgium() ? null : formatShortDate(props.match.date),
   t(isHomeTeam(props.match, props.perspective) ? 'match.home' : 'match.away').toLowerCase(),
   props.tag?.toLowerCase()
 ].filter(Boolean).join(' · '))
