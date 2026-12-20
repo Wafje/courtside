@@ -9,6 +9,8 @@
  * only swaps the variables; components use the Tailwind names below (bg-card, text-muted, …).
  */
 :root {
+  /* Height of the sticky app header (AppHeader: h-14 plus the iPhone notch). */
+  --app-header-h: calc(3.5rem + env(safe-area-inset-top));
   color-scheme: light;
   --c-bg: #f7f6f3;
   --c-card: #ffffff;

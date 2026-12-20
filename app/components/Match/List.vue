@@ -94,7 +94,9 @@ onMounted(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
     return
   }
+  // Below the app header and, on pages with sticky tabs, below the page header and tab bar.
   const headerHeight = document.querySelector('header')?.offsetHeight ?? 56
-  window.scrollTo({ top: row.getBoundingClientRect().top + window.scrollY - headerHeight - 8, behavior: 'instant' })
+  const stickyHeight = document.querySelector<HTMLElement>('[data-sticky-top]')?.offsetHeight ?? 0
+  window.scrollTo({ top: row.getBoundingClientRect().top + window.scrollY - headerHeight - stickyHeight - 8, behavior: 'instant' })
 })
 </script>

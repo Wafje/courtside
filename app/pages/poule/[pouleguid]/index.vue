@@ -5,31 +5,33 @@
       @retry="refreshPoule()"
     />
     <template v-else-if="poule">
-      <h1 class="px-1 font-display text-[26px] leading-[1.05] font-bold">
-        {{ poule.name }}
-      </h1>
-      <p
-        v-if="poule.standings.length"
-        class="mt-1 px-1 text-xs text-muted"
-      >
-        {{ $t('poule.teamCount', { n: poule.standings.length }) }}
-      </p>
-      <div
-        v-if="poule.related.length"
-        class="-mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4"
-      >
-        <AppChip
-          v-for="related in poule.related"
-          :key="related.id"
-          :to="poulePath(related.id)"
-        >
-          {{ related.name }}
-        </AppChip>
-      </div>
       <AppTabs
-        class="mt-2"
         :tabs="[$t('poule.ranking'), $t('poule.matches')]"
+        sticky
       >
+        <template #header>
+          <h1 class="px-1 font-display text-[26px] leading-[1.05] font-bold">
+            {{ poule.name }}
+          </h1>
+          <p
+            v-if="poule.standings.length"
+            class="mt-1 px-1 text-xs text-muted"
+          >
+            {{ $t('poule.teamCount', { n: poule.standings.length }) }}
+          </p>
+          <div
+            v-if="poule.related.length"
+            class="-mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4"
+          >
+            <AppChip
+              v-for="related in poule.related"
+              :key="related.id"
+              :to="poulePath(related.id)"
+            >
+              {{ related.name }}
+            </AppChip>
+          </div>
+        </template>
         <template #tab-0>
           <StandingsHidden v-if="standingsHidden(poule.standings, poule.id, matches)" />
           <StandingsTable

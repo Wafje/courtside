@@ -5,14 +5,16 @@
       @retry="refreshAll"
     />
     <template v-else-if="team">
-      <TeamHeader
-        :team="team"
-        :matches="matches ?? []"
-      />
       <AppTabs
-        class="mt-3"
         :tabs="[$t('team.matches'), $t('team.ranking'), $t('calendar.title')]"
+        sticky
       >
+        <template #header>
+          <TeamHeader
+            :team="team"
+            :matches="matches ?? []"
+          />
+        </template>
         <template #tab-0>
           <ErrorState
             v-if="matchesError"

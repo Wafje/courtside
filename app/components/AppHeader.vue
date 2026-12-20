@@ -1,5 +1,5 @@
 <template>
-  <header class="sticky top-0 z-20 bg-bg/90 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+  <header class="sticky top-0 z-20 bg-bg pt-[env(safe-area-inset-top)]">
     <div class="mx-auto flex h-14 max-w-2xl items-center gap-1 px-1.5">
       <!-- Home, Zoeken and Favorieten are top-level (bottom navigation): logo or title, no back button. -->
       <template v-if="topLevel">
