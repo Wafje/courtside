@@ -1,5 +1,21 @@
 <template>
   <div class="space-y-6">
+    <template v-if="startEmpty">
+      <AppSearch />
+      <section
+        v-if="!favourites.length && !recent.length"
+        class="card px-4 py-3.5 text-sm"
+      >
+        <h2 class="mb-2 font-semibold">
+          {{ $t('home.howToTitle') }}
+        </h2>
+        <ol class="list-decimal space-y-1 pl-5 text-muted">
+          <li>{{ $t('home.howTo1') }}</li>
+          <li>{{ $t('home.howTo2') }}</li>
+          <li>{{ $t('home.howTo3') }}</li>
+        </ol>
+      </section>
+    </template>
     <section v-if="todayMatches.length">
       <h2 class="section-title">
         {{ $t('match.today') }}
@@ -44,23 +60,6 @@
       </div>
     </section>
 
-    <template v-else>
-      <AppSearch />
-      <section
-        v-if="!recent.length"
-        class="card px-4 py-3.5 text-sm"
-      >
-        <h2 class="mb-2 font-semibold">
-          {{ $t('home.howToTitle') }}
-        </h2>
-        <ol class="list-decimal space-y-1 pl-5 text-muted">
-          <li>{{ $t('home.howTo1') }}</li>
-          <li>{{ $t('home.howTo2') }}</li>
-          <li>{{ $t('home.howTo3') }}</li>
-        </ol>
-      </section>
-    </template>
-
     <section v-if="recent.length">
       <div class="flex items-baseline justify-between">
         <h2 class="section-title">
@@ -88,6 +87,10 @@ import type { MatchSummary } from '#shared/types/vbl'
 
 const { favourites } = useFavourites()
 const { recent, clear } = useRecent()
+
+// Without favourites the home page starts with a search box. It stays for this visit, so
+// starring a search result doesn't make the box (and the results) disappear.
+const startEmpty = !favourites.value.length
 
 const favouriteTeams = computed(() => favourites.value.filter(item => item.type === 'team'))
 const otherFavourites = computed(() => favourites.value.filter(item => item.type !== 'team'))

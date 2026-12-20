@@ -13,7 +13,7 @@
       >
         <button
           :class="[
-            'no-highlights h-11 flex-1 text-sm outline-hidden focus-visible:bg-neutral',
+            'no-highlights h-11 flex-1 text-sm underline-offset-4 outline-hidden focus-visible:underline',
             selected ? 'font-semibold text-ink shadow-[inset_0_-2px_0_var(--c-accent-fill)]' : 'font-medium text-muted hover:text-ink',
           ]"
         >

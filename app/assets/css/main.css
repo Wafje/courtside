@@ -22,7 +22,9 @@
   --c-soft: #ffedd5;
   --c-soft-ink: #9a3412;
   --c-live: #b91c1c;
-  --c-series-away: #78716c;
+  /* Score-flow chart: home and away lines (checked with the dataviz palette validator). */
+  --c-series-home: #ea580c;
+  --c-series-away: #4f6bd8;
   --shadow-card-value: 0 1px 2px rgb(28 25 23 / 0.05), 0 2px 6px rgb(28 25 23 / 0.05);
 }
 
@@ -41,7 +43,8 @@
     --c-soft: #3a2618;
     --c-soft-ink: #fdba74;
     --c-live: #f87171;
-    --c-series-away: #71717a;
+    --c-series-home: #ea7a2e;
+    --c-series-away: #5b8def;
     --shadow-card-value: none;
   }
 }

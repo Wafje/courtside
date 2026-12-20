@@ -89,20 +89,6 @@ export const standingOf = (standings: Standing[] | null | undefined, teamId: str
 /** Index of the most recent played match in a chronological list, or -1. */
 export const lastPlayedIndex = (matches: MatchSummary[]) => matches.findLastIndex(m => m.played)
 
-// --- Colours ----------------------------------------------------------------------------
-
-const NEUTRAL = '#374151'
-
-/** Background and readable text colour for a club or team colour (`#rrggbb`), with a neutral fallback. */
-export const accentStyle = (colour: string | null | undefined) => {
-  const background = colour ?? NEUTRAL
-  const [r, g, b] = [1, 3, 5].map(i => Number.parseInt(background.slice(i, i + 2), 16) / 255) as [number, number, number]
-  // Relative luminance (WCAG); light colours get dark text.
-  const linear = (c: number) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
-  const luminance = 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
-  return { backgroundColor: background, color: luminance > 0.4 ? '#111827' : '#ffffff' }
-}
-
 /**
  * VBL hides the standings of (youth) poules from anonymous users: the teams are listed with
  * all zeros although matches have been played. Seen when the poule has a played match.

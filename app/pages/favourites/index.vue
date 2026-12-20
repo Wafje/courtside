@@ -1,31 +1,31 @@
 <template>
-  <div class="mx-auto max-w-2xl space-y-6">
+  <div class="space-y-6">
     <section
       v-if="importItems.length || importInvalid || importDone"
-      class="rounded-md bg-white px-4 py-3 text-sm shadow-xs"
+      class="card px-4 py-3.5 text-sm"
     >
-      <h2 class="mb-2 font-medium text-gray-900">
+      <h2 class="mb-2 font-semibold">
         {{ $t('favourites.importTitle') }}
       </h2>
       <p
         v-if="importInvalid"
-        class="text-gray-600"
+        class="text-muted"
       >
         {{ $t('favourites.importInvalid') }}
       </p>
       <p
         v-else-if="importDone"
-        class="text-gray-600"
+        class="text-muted"
       >
         {{ $t('favourites.importDone') }}
       </p>
       <template v-else>
-        <p class="mb-3 text-gray-600">
+        <p class="mb-3 text-muted">
           {{ $t('favourites.importText', { n: importItems.length }, importItems.length) }}
         </p>
         <p
           v-if="importStatus === 'pending'"
-          class="text-gray-500"
+          class="text-muted"
         >
           {{ $t('common.loading') }}
         </p>
@@ -34,14 +34,14 @@
           <div class="mt-3 flex gap-2">
             <button
               type="button"
-              class="rounded-md bg-orange-600 px-3 py-2 font-semibold text-white hover:bg-orange-500"
+              class="h-9 rounded-full bg-ink px-4 font-semibold text-bg hover:opacity-90"
               @click="confirmImport"
             >
               {{ $t('favourites.importConfirm') }}
             </button>
             <button
               type="button"
-              class="rounded-md bg-white px-3 py-2 font-semibold text-gray-700 ring-1 ring-gray-200 hover:bg-gray-50"
+              class="h-9 rounded-full border border-line bg-card px-4 font-semibold hover:bg-neutral"
               @click="cancelImport"
             >
               {{ $t('favourites.importCancel') }}
@@ -55,56 +55,52 @@
       </template>
     </section>
 
-    <section v-if="favourites.length">
-      <BookmarkList :items="favourites">
+    <section
+      v-for="group in groups"
+      :key="group.type"
+    >
+      <h2 class="section-title">
+        {{ $t(`search.${group.label}`) }}
+      </h2>
+      <BookmarkList :items="group.items">
         <template #action="{ item }">
-          <FavouriteButton
-            class="text-gray-400"
-            :item="item"
-          />
+          <a
+            v-if="item.type === 'team'"
+            :href="vblCalendarUrl(item.id)"
+            class="flex size-9 shrink-0 items-center justify-center rounded-full border border-line hover:bg-neutral"
+            :title="$t('calendar.subscribeTo', { name: item.name })"
+            :aria-label="$t('calendar.subscribeTo', { name: item.name })"
+          >
+            <CalendarDaysIcon
+              class="size-[18px]"
+              aria-hidden="true"
+            />
+          </a>
+          <FavouriteButton :item="item" />
         </template>
       </BookmarkList>
+      <p
+        v-if="group.type === 'team'"
+        class="mt-2 px-1 text-xs text-muted"
+      >
+        {{ $t('calendar.favouritesHint') }}
+      </p>
     </section>
     <p
-      v-else
-      class="text-sm text-gray-500"
+      v-if="!favourites.length"
+      class="card px-4 py-6 text-center text-sm text-muted"
     >
       {{ $t('home.howTo2') }}
     </p>
 
     <section
-      v-if="favouriteTeams.length"
-      class="rounded-md bg-white px-4 py-3 text-sm shadow-xs"
-    >
-      <h2 class="mb-1 font-medium text-gray-900">
-        {{ $t('calendar.favouritesTitle') }}
-      </h2>
-      <p class="mb-3 text-gray-600">
-        {{ $t('calendar.favouritesHint') }}
-      </p>
-      <ul
-        role="list"
-        class="divide-y divide-gray-100"
-      >
-        <li
-          v-for="team in favouriteTeams"
-          :key="team.id"
-          class="flex flex-wrap items-center justify-between gap-2 py-2"
-        >
-          <span class="min-w-0 truncate">{{ team.name }}</span>
-          <CalendarLinks :team-id="team.id" />
-        </li>
-      </ul>
-    </section>
-
-    <section
       v-if="favourites.length"
-      class="rounded-md bg-white px-4 py-3 text-sm shadow-xs"
+      class="rounded-[14px] bg-soft px-4 py-3.5 text-sm text-soft-ink"
     >
-      <h2 class="mb-1 font-medium text-gray-900">
-        {{ $t('favourites.share') }}
+      <h2 class="mb-1 font-semibold">
+        {{ $t('favourites.shareTitle') }}
       </h2>
-      <p class="mb-3 text-gray-600">
+      <p class="mb-3">
         {{ $t('favourites.shareHint') }}
       </p>
       <div class="flex gap-2">
@@ -112,12 +108,12 @@
           :value="shareUrl"
           readonly
           :aria-label="$t('favourites.share')"
-          class="min-w-0 flex-1 rounded-md border-0 bg-gray-50 px-3 py-2 text-xs text-gray-700 ring-1 ring-gray-200"
+          class="h-9 min-w-0 flex-1 rounded-full border-0 bg-card px-3.5 text-xs text-ink"
           @focus="($event.target as HTMLInputElement).select()"
         >
         <button
           type="button"
-          class="shrink-0 rounded-md bg-orange-600 px-3 py-2 font-semibold text-white hover:bg-orange-500"
+          class="h-9 shrink-0 rounded-full bg-ink px-4 font-semibold text-bg hover:opacity-90"
           @click="copy(shareUrl)"
         >
           {{ copied ? $t('favourites.copied') : $t('favourites.copy') }}
@@ -128,6 +124,7 @@
 </template>
 
 <script setup lang="ts">
+import { CalendarDaysIcon } from '@heroicons/vue/24/outline'
 import { useClipboard } from '@vueuse/core'
 import type { Bookmark } from '~/composables/useBookmarks'
 
@@ -137,7 +134,13 @@ usePageTitle(() => t('favourites.title'))
 const route = useRoute()
 const router = useRouter()
 const { favourites, addAll } = useFavourites()
-const favouriteTeams = computed(() => favourites.value.filter(item => item.type === 'team'))
+const groups = computed(() => ([
+  { type: 'team', label: 'teams' },
+  { type: 'club', label: 'clubs' },
+  { type: 'poule', label: 'poules' }
+] as const)
+  .map(group => ({ ...group, items: favourites.value.filter(item => item.type === group.type) }))
+  .filter(group => group.items.length))
 const { copy, copied } = useClipboard({ legacy: true })
 
 const shareUrl = computed(() =>
