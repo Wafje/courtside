@@ -1,20 +1,20 @@
 <template>
-  <details class="mb-4 rounded-md bg-white px-4 py-2 text-sm shadow-xs">
-    <summary class="flex cursor-pointer items-center gap-2 py-1 font-medium text-gray-700">
+  <section class="card px-4 py-4 text-sm">
+    <div class="flex items-center gap-2 font-semibold">
       <CalendarDaysIcon
-        class="h-5 w-5 text-gray-400"
+        class="size-5 text-muted"
         aria-hidden="true"
       />
       {{ $t('calendar.title') }}
-    </summary>
-    <p class="mt-1 text-gray-500">
+    </div>
+    <p class="mt-1.5 text-muted">
       {{ $t('calendar.hint') }}
     </p>
     <CalendarLinks
-      class="mt-2 pb-1"
+      class="mt-3"
       :team-id="teamId"
     />
-  </details>
+  </section>
 </template>
 
 <script setup lang="ts">

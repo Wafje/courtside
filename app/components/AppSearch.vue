@@ -6,7 +6,7 @@
     >{{ $t('search.label') }}</label>
     <div class="relative">
       <MagnifyingGlassIcon
-        class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400"
+        class="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted"
         aria-hidden="true"
       />
       <input
@@ -17,7 +17,7 @@
         enterkeyhint="search"
         autocomplete="off"
         :placeholder="$t('search.placeholder')"
-        class="block w-full rounded-md border-0 bg-white py-2.5 pl-10 pr-3 text-base text-gray-900 shadow-xs ring-1 ring-gray-200 placeholder:text-gray-400 focus:ring-2 focus:ring-orange-500 focus:outline-hidden"
+        class="card block h-12 w-full rounded-full! border-0 pr-4 pl-11 text-base text-ink placeholder:text-faint focus:outline-2 focus:outline-offset-0 focus:outline-accent-fill"
       >
     </div>
 
@@ -28,48 +28,68 @@
     >
       <p
         v-if="trimmed.length < MIN_LENGTH"
-        class="text-sm text-gray-500"
+        class="px-1 text-sm text-muted"
       >
         {{ $t('search.minLength') }}
       </p>
       <p
         v-else-if="status === 'error'"
-        class="text-sm text-gray-500"
+        class="px-1 text-sm text-muted"
       >
         {{ $t('search.error') }}
       </p>
       <p
         v-else-if="status === 'pending' && !results.length"
-        class="text-sm text-gray-500"
+        class="px-1 text-sm text-muted"
       >
         {{ $t('common.loading') }}
       </p>
       <p
         v-else-if="status === 'success' && !results.length"
-        class="text-sm text-gray-500"
+        class="px-1 text-sm text-muted"
       >
         {{ $t('search.noResults', { q: debounced.trim() }) }}
       </p>
-      <section
-        v-for="group in groups"
-        :key="group.type"
-        class="mb-4"
-      >
-        <h2 class="mb-2 text-sm font-medium text-gray-500">
-          {{ group.label }}
-        </h2>
-        <BookmarkList
-          :items="group.items"
-          @select="emit('select')"
+
+      <template v-if="results.length">
+        <div class="-mx-4 mb-3 flex gap-1.5 overflow-x-auto px-4 pb-1">
+          <AppChip
+            :active="filter === 'all'"
+            @click="filter = 'all'"
+          >
+            {{ $t('competition.all') }} · {{ results.length }}
+          </AppChip>
+          <AppChip
+            v-for="group in allGroups"
+            :key="group.type"
+            :active="filter === group.type"
+            @click="filter = group.type"
+          >
+            {{ group.label }} · {{ group.count }}
+          </AppChip>
+        </div>
+        <section
+          v-for="group in shownGroups"
+          :key="group.type"
+          class="mb-4"
         >
-          <template #action="{ item }">
-            <FavouriteButton
-              class="text-gray-400"
-              :item="item"
-            />
-          </template>
-        </BookmarkList>
-      </section>
+          <h2
+            v-if="filter === 'all'"
+            class="section-title"
+          >
+            {{ group.label }}
+          </h2>
+          <BookmarkList
+            :items="group.items"
+            :highlight="debounced"
+            @select="emit('select')"
+          >
+            <template #action="{ item }">
+              <FavouriteButton :item="item" />
+            </template>
+          </BookmarkList>
+        </section>
+      </template>
     </div>
   </div>
 </template>
@@ -95,6 +115,7 @@ const debounced = refDebounced(query, 300)
 const trimmed = computed(() => query.value.trim())
 
 const results = ref<SearchResult[]>([])
+const filter = ref<'all' | SearchResult['type']>('all')
 const status = ref<'idle' | 'pending' | 'success' | 'error'>('idle')
 
 watch(debounced, async (value) => {
@@ -129,13 +150,25 @@ const toBookmark = (hit: SearchResult): Bookmark => ({
   detail: hit.category,
 })
 
-const groups = computed(() => (['club', 'team', 'poule'] as const)
-  .map(type => ({
-    type,
-    label: t(`search.${type === 'club' ? 'clubs' : type === 'team' ? 'teams' : 'poules'}`),
-    items: results.value.filter(hit => hit.type === type).slice(0, MAX_PER_GROUP).map(toBookmark),
-  }))
-  .filter(group => group.items.length))
+const allGroups = computed(() => (['club', 'team', 'poule'] as const)
+  .map((type) => {
+    const hits = results.value.filter(hit => hit.type === type)
+    return {
+      type,
+      label: t(`search.${type === 'club' ? 'clubs' : type === 'team' ? 'teams' : 'poules'}`),
+      count: hits.length,
+      items: hits.slice(0, MAX_PER_GROUP).map(toBookmark),
+    }
+  })
+  .filter(group => group.count))
+
+const shownGroups = computed(() =>
+  allGroups.value.filter(group => filter.value === 'all' || group.type === filter.value))
+
+// A new search shows everything again.
+watch(results, () => {
+  filter.value = 'all'
+})
 
 onMounted(() => {
   if (props.autofocus) {

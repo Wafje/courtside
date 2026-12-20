@@ -1,6 +1,10 @@
 <template>
-  <TabGroup as="div">
-    <TabList class="flex space-x-1 rounded-xl bg-green-900/20 p-1">
+  <TabGroup
+    as="div"
+    :selected-index="selectedIndex"
+    @change="onChange"
+  >
+    <TabList class="flex border-b border-line">
       <Tab
         v-for="tab in tabs"
         :key="tab"
@@ -9,20 +13,19 @@
       >
         <button
           :class="[
-            'no-highlights w-full rounded-lg py-2.5 text-sm font-medium leading-5 outline-hidden',
-            selected
-              ? 'bg-white text-green-700 shadow-sm'
-              : 'text-green-100 hover:bg-white/[0.12] hover:text-white',
+            'no-highlights h-11 flex-1 text-sm underline-offset-4 outline-hidden focus-visible:underline',
+            selected ? 'font-semibold text-ink shadow-[inset_0_-2px_0_var(--c-accent-fill)]' : 'font-medium text-muted hover:text-ink',
           ]"
         >
           {{ tab }}
         </button>
       </Tab>
     </TabList>
-    <TabPanels class="mt-2">
+    <TabPanels class="mt-3">
       <TabPanel
         v-for="(tab, index) in tabs"
         :key="tab"
+        class="outline-hidden"
       >
         <slot :name="`tab-${index}`" />
       </TabPanel>
@@ -35,4 +38,10 @@ import { TabGroup, TabList, Tab, TabPanels, TabPanel } from '@headlessui/vue'
 
 /** Tab labels; the content of tab N goes in slot `tab-N`. */
 defineProps<{ tabs: string[] }>()
+
+/** Optional `v-model`: the selected tab index. */
+const selectedIndex = defineModel<number>({ default: 0 })
+const onChange = (index: number) => {
+  selectedIndex.value = index
+}
 </script>

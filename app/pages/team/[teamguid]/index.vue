@@ -1,24 +1,17 @@
 <template>
-  <div class="mx-auto max-w-2xl">
+  <div>
     <ErrorState
       v-if="teamError"
       @retry="refreshAll"
     />
     <template v-else-if="team">
-      <AppBreadcrumbs
-        :items="[
-          { label: team.clubName, to: clubPath(team.clubId) },
-          { label: team.shortName },
-        ]"
-      />
       <TeamHeader
         :team="team"
         :matches="matches ?? []"
       />
-      <TeamCalendar :team-id="team.id" />
       <AppTabs
-        class="mt-4"
-        :tabs="[$t('team.matches'), $t('team.ranking')]"
+        class="mt-3"
+        :tabs="[$t('team.matches'), $t('team.ranking'), $t('calendar.title')]"
       >
         <template #tab-0>
           <ErrorState
@@ -37,6 +30,9 @@
             :team="team"
             :matches="matches"
           />
+        </template>
+        <template #tab-2>
+          <TeamCalendar :team-id="team.id" />
         </template>
       </AppTabs>
     </template>
@@ -62,5 +58,9 @@ const [
 const refreshAll = () => Promise.all([refreshTeam(), refreshMatches()])
 
 usePageTitle(() => team.value?.name)
+usePageHeader(() => ({
+  context: team.value ? { label: team.value.clubName, to: clubPath(team.value.clubId) } : null,
+  favourite: team.value ? teamBookmark(team.value) : null,
+}))
 useRecordVisit(() => team.value && teamBookmark(team.value))
 </script>

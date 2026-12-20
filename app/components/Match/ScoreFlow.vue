@@ -5,7 +5,7 @@
     </figcaption>
 
     <!-- Legend: identity never by colour alone -->
-    <ul class="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-700">
+    <ul class="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
       <li
         v-for="side in SIDES"
         :key="side"
@@ -141,16 +141,16 @@
       <!-- Tooltip -->
       <div
         v-if="hover"
-        class="pointer-events-none absolute top-0 z-10 rounded-md bg-white px-2 py-1 text-xs shadow-md ring-1 ring-gray-200"
+        class="pointer-events-none absolute top-0 z-10 rounded-md bg-card px-2 py-1 text-xs shadow-md ring-1 ring-line"
         :style="tooltipStyle"
       >
-        <p class="text-gray-500">
+        <p class="text-muted">
           {{ $t('sheet.flowAt', { period: hover.periodLabel, minute: hover.minute }) }}
         </p>
         <p
           v-for="side in SIDES"
           :key="`tip-${side}`"
-          class="flex items-center gap-1.5 whitespace-nowrap text-gray-900"
+          class="flex items-center gap-1.5 whitespace-nowrap text-ink"
         >
           <span
             class="inline-block h-0.5 w-3 rounded-full"
@@ -165,11 +165,11 @@
 
     <!-- Table view -->
     <details class="mt-2 text-sm">
-      <summary class="cursor-pointer text-gray-500 hover:text-gray-700">
+      <summary class="cursor-pointer text-muted hover:text-ink">
         {{ $t('sheet.showTable') }}
       </summary>
       <table class="mt-2 w-full">
-        <thead class="text-left text-gray-500">
+        <thead class="text-left text-muted">
           <tr>
             <th
               scope="col"
@@ -207,7 +207,7 @@
           <tr
             v-for="(point, index) in flow"
             :key="index"
-            class="border-t border-gray-100"
+            class="border-t border-line"
           >
             <td class="py-1">
               {{ periodLabel(point.period) }}
@@ -347,13 +347,13 @@ const tooltipStyle = computed(() => {
 </script>
 
 <style scoped>
-/* Validated categorical slots 1 and 2 (dataviz reference palette, light surface). */
+/* Home and away colours from main.css (validated pair, light and dark). */
 .score-flow {
-  --series-home: #257de0;
-  --series-away: #f47230;
-  --surface: #ffffff;
-  --grid: #e5e7eb;
-  --text-primary: #191919;
-  --text-secondary: #666666;
+  --series-home: var(--c-series-home);
+  --series-away: var(--c-series-away);
+  --surface: var(--c-card);
+  --grid: var(--c-line);
+  --text-primary: var(--c-ink);
+  --text-secondary: var(--c-muted);
 }
 </style>

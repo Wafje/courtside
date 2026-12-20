@@ -3,13 +3,12 @@
     "tagline": "Wedstrijden, uitslagen en klassementen van het Vlaamse basketbal",
     "unofficial": "Onofficiële app · gegevens van Basketbal Vlaanderen",
     "back": "Terug",
-    "home": "Start"
+    "mainMenu": "Hoofdmenu"
   },
   "common": {
     "loadError": "Kon de gegevens van Basketbal Vlaanderen niet laden.",
     "retry": "Opnieuw proberen",
-    "loading": "Laden…",
-    "breadcrumb": "Kruimelpad"
+    "loading": "Laden…"
   },
   "result": {
     "short": {
@@ -23,9 +22,9 @@
       "L": "Verloren"
     },
     "streak": {
-      "W": "{n} keer op rij gewonnen",
-      "D": "{n} keer op rij gelijk",
-      "L": "{n} keer op rij verloren"
+      "W": "{n} zeges op rij",
+      "D": "{n} keer gelijk op rij",
+      "L": "{n} nederlagen op rij"
     }
   },
   "match": {
@@ -44,24 +43,36 @@
     "listError": "Kon de wedstrijden niet laden.",
     "loadingList": "Wedstrijden laden…",
     "today": "Vandaag",
-    "next": "Volgende wedstrijd",
-    "last": "Laatste uitslag",
+    "next": "Volgende",
+    "last": "Laatste",
     "live": "Live",
-    "liveHint": "Wordt elke 30 seconden bijgewerkt."
+    "liveHint": "Wordt elke 30 seconden bijgewerkt.",
+    "played": "Gespeeld",
+    "upcoming": "Komende wedstrijden",
+    "forfeit": "forfait",
+    "route": "Route",
+    "final": "Einde",
+    "when": "Datum",
+    "flowTab": "Verloop",
+    "boxScoreTab": "Box score",
+    "infoTab": "Info",
+    "noResult": "Geen uitslag"
   },
   "boxScore": {
     "number": "#",
     "name": "Naam",
     "fouls": "F",
     "foulsLong": "Fouten",
-    "threes": "3",
+    "threes": "3P",
     "threesLong": "Driepunters",
-    "points": "P",
+    "points": "Pt",
     "pointsLong": "Punten",
-    "freeThrows": "1",
+    "freeThrows": "VW",
     "freeThrowsLong": "Vrije worpen",
     "minutes": "Min",
-    "minutesLong": "Speelminuten (benadering)"
+    "minutesLong": "Speelminuten (benadering)",
+    "twos": "2P",
+    "twosLong": "Tweepunters"
   },
   "competition": {
     "all": "Alles",
@@ -74,19 +85,21 @@
     "team": "Ploeg",
     "won": "W",
     "wonLong": "Gewonnen",
-    "drawn": "G",
-    "drawnLong": "Gelijk",
     "lost": "V",
     "lostLong": "Verloren",
     "pointsFor": "+",
     "pointsForLong": "Punten voor",
     "pointsAgainst": "-",
     "pointsAgainstLong": "Punten tegen",
-    "points": "P",
+    "points": "Pt",
     "pointsLong": "Klassementspunten",
     "none": "Geen klassement beschikbaar.",
     "hidden": "Basketbal Vlaanderen deelt het klassement van deze reeks niet publiek.",
-    "hiddenWhy": "Jeugdklassementen zijn alleen zichtbaar voor aangemelde leden van de clubs."
+    "hiddenWhy": "Jeugdklassementen zijn alleen zichtbaar voor aangemelde leden van de clubs.",
+    "rankSuffix": "e",
+    "summary": "{points} pt · {won}–{lost}",
+    "played": "G",
+    "playedLong": "Gespeeld"
   },
   "team": {
     "matches": "Wedstrijden",
@@ -95,12 +108,17 @@
   },
   "club": {
     "teams": "Ploegen",
-    "venues": "Sporthallen"
+    "venues": "Sporthallen",
+    "seniors": "Senioren",
+    "youth": "Jeugd",
+    "venue": "Sporthal",
+    "colour": "Clubkleur"
   },
   "poule": {
     "otherSeries": "Andere reeksen:",
     "ranking": "Klassement",
-    "matches": "Wedstrijden"
+    "matches": "Wedstrijden",
+    "teamCount": "{n} ploegen"
   },
   "search": {
     "label": "Zoeken",
@@ -118,14 +136,15 @@
     "remove": "Uit favorieten verwijderen",
     "share": "Favorieten delen",
     "shareHint": "Open deze link op een ander toestel om je favorieten mee te nemen.",
-    "copy": "Link kopiëren",
+    "copy": "Kopieer link",
     "copied": "Gekopieerd",
     "importTitle": "Favorieten importeren",
     "importText": "Deze link bevat {n} favoriet. Toevoegen aan je favorieten op dit toestel? | Deze link bevat {n} favorieten. Toevoegen aan je favorieten op dit toestel?",
     "importConfirm": "Toevoegen",
     "importCancel": "Annuleren",
     "importDone": "Favorieten toegevoegd.",
-    "importInvalid": "Deze link bevat geen geldige favorieten."
+    "importInvalid": "Deze link bevat geen geldige favorieten.",
+    "shareTitle": "Ook op je andere toestel?"
   },
   "home": {
     "howToTitle": "Zo begin je",
@@ -133,7 +152,8 @@
     "howTo2": "Tik op de ster om ze aan je favorieten toe te voegen.",
     "howTo3": "Je favorieten verschijnen hier, met de volgende wedstrijd en de laatste uitslag.",
     "recent": "Recent bekeken",
-    "clearRecent": "Wissen"
+    "clearRecent": "Wissen",
+    "manage": "Beheren"
   },
   "type": {
     "club": "Club",
@@ -165,14 +185,19 @@
     "starters": "Vetgedrukt: basisvijf · (K): kapitein",
     "captain": "kapitein",
     "period": "Periode",
-    "minutesNote": "Min: benadering op basis van de wissels, die per minuut genoteerd worden."
+    "minutesNote": "Min: benadering op basis van de wissels, die per minuut genoteerd worden.",
+    "topScorers": "Topscorers",
+    "totalShort": "Tot"
   },
   "calendar": {
     "title": "Agenda",
     "subscribe": "Abonneren",
     "google": "Google Agenda",
     "hint": "Alle wedstrijden in je agenda, via de agenda van Basketbal Vlaanderen. Uitgestelde wedstrijden worden automatisch bijgewerkt.",
-    "favouritesTitle": "Agenda's van je ploegen",
-    "favouritesHint": "Abonneer je per ploeg op de agenda van Basketbal Vlaanderen."
+    "favouritesHint": "Tik op het agenda-icoon om je te abonneren op de wedstrijdkalender van Basketbal Vlaanderen.",
+    "subscribeTo": "Agenda van {name} abonneren"
+  },
+  "nav": {
+    "home": "Home"
   }
 }

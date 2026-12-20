@@ -1,12 +1,12 @@
 <template>
   <ul
     role="list"
-    class="divide-y divide-gray-100 overflow-hidden rounded-md bg-white shadow-xs"
+    class="card divide-y divide-line overflow-hidden"
   >
     <li
       v-for="item in items"
       :key="`${item.type}-${item.id}`"
-      class="flex items-center gap-3 px-3 py-2"
+      class="flex items-center gap-3 pr-1 pl-3.5"
     >
       <TeamLogo
         v-if="item.clubId"
@@ -14,20 +14,31 @@
       />
       <span
         v-else
-        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500"
+        class="flex size-8 shrink-0 items-center justify-center rounded-full bg-neutral text-muted"
       >
         <TrophyIcon
-          class="h-4 w-4"
+          class="size-4"
           aria-hidden="true"
         />
       </span>
       <NuxtLink
         :to="bookmarkPath(item)"
-        class="min-w-0 flex-1 text-sm"
+        class="min-w-0 flex-1 py-2.5"
         @click="emit('select')"
       >
-        <span class="block truncate font-medium text-gray-900">{{ item.name }}</span>
-        <span class="block truncate text-gray-500">
+        <span class="block truncate text-sm font-semibold">
+          <template
+            v-for="(part, index) in highlightParts(item.name)"
+            :key="index"
+          >
+            <mark
+              v-if="part.match"
+              class="rounded-sm bg-soft text-soft-ink"
+            >{{ part.text }}</mark>
+            <template v-else>{{ part.text }}</template>
+          </template>
+        </span>
+        <span class="block truncate text-xs text-muted">
           {{ $t(`type.${item.type}`) }}<template v-if="item.detail"> · {{ item.detail }}</template>
         </span>
       </NuxtLink>
@@ -43,6 +54,32 @@
 import { TrophyIcon } from '@heroicons/vue/24/outline'
 import type { Bookmark } from '~/composables/useBookmarks'
 
-defineProps<{ items: readonly Bookmark[] }>()
+const props = defineProps<{
+  items: readonly Bookmark[]
+  /** Text to mark in the names (the search query). */
+  highlight?: string
+}>()
 const emit = defineEmits<{ select: [] }>()
+
+/** The name split around case-insensitive occurrences of `highlight`. */
+const highlightParts = (name: string) => {
+  const needle = props.highlight?.trim().toLowerCase()
+  if (!needle) {
+    return [{ text: name, match: false }]
+  }
+  const parts: Array<{ text: string, match: boolean }> = []
+  const lower = name.toLowerCase()
+  let start = 0
+  for (let at = lower.indexOf(needle); at !== -1; at = lower.indexOf(needle, start)) {
+    if (at > start) {
+      parts.push({ text: name.slice(start, at), match: false })
+    }
+    parts.push({ text: name.slice(at, at + needle.length), match: true })
+    start = at + needle.length
+  }
+  if (start < name.length) {
+    parts.push({ text: name.slice(start), match: false })
+  }
+  return parts
+}
 </script>

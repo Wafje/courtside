@@ -8,6 +8,7 @@
       :class="classes"
       :src="logoUrl(clubId)"
       alt=""
+      loading="lazy"
     >
   </NuxtLink>
   <img
@@ -15,6 +16,7 @@
     :class="classes"
     :src="logoUrl(clubId)"
     alt=""
+    loading="lazy"
   >
 </template>
 
@@ -23,11 +25,11 @@ const props = defineProps<{
   clubId: string | null
   /** Link to the club page. */
   link?: boolean
-  size?: 'sm' | 'lg'
+  size?: 'xs' | 'sm' | 'md' | 'lg'
 }>()
 
 const classes = computed(() => [
-  'shrink-0 rounded-full bg-gray-50 ring-2 ring-white object-cover',
-  props.size === 'lg' ? 'h-16 w-16' : 'h-8 w-8'
+  'shrink-0 rounded-full bg-white object-cover ring-1 ring-line',
+  { xs: 'size-6', sm: 'size-8', md: 'size-10', lg: 'size-14' }[props.size ?? 'sm']
 ])
 </script>

@@ -1,19 +1,17 @@
 <template>
-  <div class="py-4">
+  <div>
     <div
       v-if="team.poules.length > 1"
-      class="mb-3 flex flex-wrap gap-2"
+      class="-mx-4 mb-3 flex gap-1.5 overflow-x-auto px-4"
     >
-      <button
+      <AppChip
         v-for="(option, index) in team.poules"
         :key="option.id"
-        type="button"
-        class="no-highlights rounded-full px-3 py-1 text-xs font-medium"
-        :class="option.id === selectedId ? 'bg-green-700 text-white' : 'bg-white text-gray-700 shadow-sm hover:bg-gray-100'"
+        :active="option.id === selectedId"
         @click="selectedId = option.id"
       >
         {{ index === 0 ? $t('team.league') : option.name }}
-      </button>
+      </AppChip>
     </div>
 
     <ErrorState
@@ -21,28 +19,26 @@
       @retry="refresh()"
     />
     <template v-else-if="poule">
-      <h2 class="text-base font-semibold leading-7">
-        Poule:
-      </h2>
-      <p class="font-thin">
-        <NuxtLink
-          :to="poulePath(poule.id)"
-          class="hover:underline"
-        >
-          {{ poule.name }}
-        </NuxtLink>
-        - {{ team.category }}
-      </p>
+      <NuxtLink
+        :to="poulePath(poule.id)"
+        class="section-title flex items-center gap-1 hover:text-ink"
+      >
+        {{ poule.name }}
+        <ChevronRightIcon
+          class="size-3.5"
+          aria-hidden="true"
+        />
+      </NuxtLink>
       <StandingsHidden v-if="standingsHidden(poule.standings, poule.id, matches)" />
       <StandingsTable
         v-else
         :standings="poule.standings"
-        :highlight="team.id"
+        :highlight="[team.id]"
       />
     </template>
     <p
       v-else
-      class="font-thin"
+      class="card px-4 py-6 text-center text-sm text-muted"
     >
       {{ $t('standings.none') }}
     </p>
@@ -50,6 +46,7 @@
 </template>
 
 <script setup lang="ts">
+import { ChevronRightIcon } from '@heroicons/vue/20/solid'
 import type { MatchSummary, Team } from '#shared/types/vbl'
 
 const props = defineProps<{

@@ -38,7 +38,7 @@ the browser and is hard-wired to one club (`BVBL1441`). There is no backend and 
 | 5 | [Match page and calendar](phases/5-match-and-calendar.md) | Done (optional tasks open) | 2b |
 | 6 | [VBL login and sync](phases/6-login-and-sync.md) | Blocked on VBL | 2b |
 
-A visual redesign is planned after this work, so phases 1–2 don't aim for pixel-perfect styling.
+The visual redesign followed phases 1–5; see [redesign.md](redesign.md).
 
 Phase 2a (upgrade) comes before 2b so the new code is written once, in the Nuxt 4 structure.
 Phase 5 only needs the API layer from phase 2b, so it can run alongside phases 3 and 4.

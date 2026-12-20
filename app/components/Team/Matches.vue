@@ -2,24 +2,23 @@
   <div>
     <div
       v-if="filters.length > 2"
-      class="flex flex-wrap gap-2 pt-2"
+      class="-mx-4 mb-3 flex gap-1.5 overflow-x-auto px-4"
     >
-      <button
+      <AppChip
         v-for="option in filters"
         :key="option.value"
-        type="button"
-        class="no-highlights rounded-full px-3 py-1 text-xs font-medium"
-        :class="option.value === filter ? 'bg-green-700 text-white' : 'bg-white text-gray-700 shadow-sm hover:bg-gray-100'"
+        :active="option.value === filter"
         @click="filter = option.value"
       >
         {{ option.label }}
-      </button>
+      </AppChip>
     </div>
     <MatchList
       :key="filter"
       :matches="visible"
       :perspective="team.id"
       :tag-for="tagFor"
+      group-by="status"
       auto-scroll
     />
   </div>

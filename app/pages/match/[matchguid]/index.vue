@@ -1,135 +1,109 @@
 <template>
-  <div class="mx-auto max-w-2xl">
+  <div>
     <ErrorState
       v-if="matchError"
       @retry="refreshAll"
     />
     <template v-else-if="match">
-      <AppBreadcrumbs :items="breadcrumbs" />
-      <MatchHeader
-        class="py-4"
+      <MatchHero
         :match="shownMatch ?? match"
         :perspective="perspective"
+        :live="live"
       />
       <p
         v-if="live"
-        class="-mt-2 mb-4 text-center text-xs text-gray-500"
+        class="mt-2 text-center text-xs text-muted"
       >
         {{ $t('match.liveHint') }}
       </p>
 
-      <dl class="mb-4 space-y-2 rounded-md bg-white px-4 py-3 text-sm shadow-xs">
-        <div class="flex gap-2">
-          <dt class="w-28 shrink-0 text-gray-500">
-            {{ $t('match.poule') }}
-          </dt>
-          <dd>
-            <NuxtLink
-              :to="poulePath(match.poule.id)"
-              class="text-yellow-700 hover:underline"
-            >
-              {{ match.poule.name }}
-            </NuxtLink>
-          </dd>
-        </div>
-        <div
-          v-if="match.venue"
-          class="flex gap-2"
-        >
-          <dt class="w-28 shrink-0 text-gray-500">
-            {{ $t('match.venue') }}
-          </dt>
-          <dd class="flex min-w-0 flex-1 items-start justify-between gap-2">
-            <div class="min-w-0">
-              <p>{{ match.venue.name }}</p>
-              <p class="text-gray-500">
-                {{ match.venue.address }}
-              </p>
-            </div>
-            <button
-              type="button"
-              class="shrink-0 rounded-md p-1 text-yellow-700 hover:bg-yellow-50"
-              :aria-label="$t('match.openInMaps', { place: match.venue.name ?? $t('match.theVenue') })"
-              @click="openPlace(match.venue.name, match.venue.address)"
-            >
-              <MapPinIcon
-                class="h-5 w-5"
-                aria-hidden="true"
-              />
-            </button>
-          </dd>
-        </div>
-        <div
-          v-if="match.referees.length"
-          class="flex gap-2"
-        >
-          <dt class="w-28 shrink-0 text-gray-500">
-            {{ $t('match.referees') }}
-          </dt>
-          <dd>{{ match.referees.join(', ') }}</dd>
-        </div>
-      </dl>
-
       <ErrorState
         v-if="boxScoreError"
+        class="mt-3"
         :message="$t('match.scoreSheetError')"
         @retry="refreshBoxScore()"
       />
-      <p
-        v-else-if="!boxScore || (!boxScore.home.players.length && !boxScore.away.players.length)"
-        class="py-8 text-center font-thin"
+      <AppTabs
+        v-else-if="hasSheet && boxScore"
+        class="mt-3"
+        :tabs="[$t('match.flowTab'), $t('match.boxScoreTab'), $t('match.infoTab')]"
       >
-        {{ $t('match.noScoreSheet') }}
-      </p>
-      <template v-else>
-        <template v-if="boxScore.flow.length">
-          <section class="mb-4 rounded-md bg-white px-4 py-3 shadow-xs">
-            <h2 class="mb-1 text-sm font-medium text-gray-500">
-              {{ $t('sheet.periods') }}
-            </h2>
+        <template #tab-0>
+          <div
+            v-if="boxScore.flow.length"
+            class="space-y-3"
+          >
             <MatchPeriodScores
               :periods="boxScore.periods"
               :names="names"
             />
-          </section>
-          <section class="mb-4 rounded-md bg-white px-4 py-3 shadow-xs">
-            <h2 class="mb-2 text-sm font-medium text-gray-500">
-              {{ $t('sheet.flow') }}
-            </h2>
-            <MatchScoreFlow
-              :flow="boxScore.flow"
-              :periods="boxScore.periods"
+            <section class="card px-4 py-3">
+              <h2 class="mb-2 text-[13px] font-semibold text-muted">
+                {{ $t('sheet.flow') }}
+              </h2>
+              <MatchScoreFlow
+                :flow="boxScore.flow"
+                :periods="boxScore.periods"
+                :names="names"
+                :finished="match.played"
+              />
+            </section>
+            <MatchTopScorers
+              :home="boxScore.home"
+              :away="boxScore.away"
               :names="names"
-              :finished="match.played"
             />
-          </section>
-          <section class="mb-4 rounded-md bg-white px-4 py-3 shadow-xs">
-            <h2 class="mb-1 text-sm font-medium text-gray-500">
-              {{ $t('sheet.totals') }}
-            </h2>
             <MatchTeamTotals
               :home="boxScore.home.totals"
               :away="boxScore.away.totals"
               :names="names"
             />
-          </section>
+          </div>
+          <p
+            v-else
+            class="card px-4 py-6 text-center text-sm text-muted"
+          >
+            {{ $t('match.noScoreSheet') }}
+          </p>
         </template>
-        <h2 class="text-base font-semibold leading-7">
-          <TeamLink :team="match.home" />
-        </h2>
-        <MatchBoxScore :team="boxScore.home" />
-        <h2 class="mt-4 text-base font-semibold leading-7">
-          <TeamLink :team="match.away" />
-        </h2>
-        <MatchBoxScore :team="boxScore.away" />
-        <p class="mt-2 px-2 text-xs text-gray-500">
-          {{ $t('sheet.starters') }}
-        </p>
-        <p
-          v-if="[...boxScore.home.players, ...boxScore.away.players].some(p => p.minutes !== null)"
-          class="mt-1 px-2 text-xs text-gray-500"
-        >
-          {{ $t('sheet.minutesNote') }}
+        <template #tab-1>
+          <div
+            class="mb-3 flex gap-1.5"
+            role="group"
+            :aria-label="$t('sheet.team')"
+          >
+            <AppChip
+              v-for="side in (['home', 'away'] as const)"
+              :key="side"
+              class="min-w-0 flex-1 justify-center"
+              :active="boxSide === side"
+              @click="boxSide = side"
+            >
+              <span class="truncate">{{ match[side].name }}</span>
+            </AppChip>
+          </div>
+          <MatchBoxScore :team="boxScore[boxSide]" />
+          <p class="mt-2 px-1 text-xs text-muted">
+            {{ $t('sheet.starters') }}
+          </p>
+          <p
+            v-if="[...boxScore.home.players, ...boxScore.away.players].some(p => p.minutes !== null)"
+            class="mt-1 px-1 text-xs text-muted"
+          >
+            {{ $t('sheet.minutesNote') }}
+          </p>
+        </template>
+        <template #tab-2>
+          <MatchInfo :match="match" />
+        </template>
+      </AppTabs>
+      <template v-else>
+        <MatchInfo
+          class="mt-3"
+          :match="match"
+        />
+        <p class="mt-3 px-1 text-center text-xs text-muted">
+          {{ $t('match.noScoreSheet') }}
         </p>
       </template>
     </template>
@@ -137,7 +111,6 @@
 </template>
 
 <script setup lang="ts">
-import { MapPinIcon } from '@heroicons/vue/24/outline'
 import { useDocumentVisibility, useIntervalFn } from '@vueuse/core'
 
 const route = useRoute()
@@ -188,7 +161,7 @@ const shownMatch = computed(() => {
 
 const names = computed(() => ({ home: match.value?.home.name ?? '', away: match.value?.away.name ?? '' }))
 
-// Only for the breadcrumbs: not awaited, and a failure just leaves them shorter.
+// Only for the header: not awaited, and a failure just shows the poule instead.
 const { data: fromTeam } = useAsyncData(
   () => `vbl-team-${fromTeamId.value ?? 'none'}`,
   () => (fromTeamId.value ? vbl.team(fromTeamId.value) : Promise.resolve(null))
@@ -200,20 +173,23 @@ const perspective = computed(() => {
   return id && match.value && (match.value.home.id === id || match.value.away.id === id) ? id : undefined
 })
 
-const { openPlace } = useVenueMaps()
-const { t } = useI18n()
+const hasSheet = computed(() => Boolean(boxScore.value && (boxScore.value.home.players.length || boxScore.value.away.players.length)))
 
-const breadcrumbs = computed(() => {
-  const here = { label: t('match.title') }
+/** Box score tab: the team the match was opened from first, else the home team. */
+const boxSide = ref<'home' | 'away'>('home')
+watchEffect(() => {
+  if (perspective.value && match.value?.away.id === perspective.value) {
+    boxSide.value = 'away'
+  }
+})
+
+// The header links back to the team the match was opened from, or else to the poule.
+usePageHeader(() => {
   const team = fromTeam.value
   if (perspective.value && team) {
-    return [
-      { label: team.clubName, to: clubPath(team.clubId) },
-      { label: team.shortName, to: teamPath(team.id) },
-      here
-    ]
+    return { context: { label: team.name, to: teamPath(team.id) } }
   }
-  return match.value ? [{ label: match.value.poule.name, to: poulePath(match.value.poule.id) }, here] : [here]
+  return match.value ? { context: { label: match.value.poule.name, to: poulePath(match.value.poule.id) } } : {}
 })
 
 usePageTitle(() => (match.value ? `${match.value.home.name} – ${match.value.away.name}` : null))

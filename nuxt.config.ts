@@ -19,11 +19,14 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'icon', sizes: '16x16', href: '/favicon-16x16.png' },
         { rel: 'icon', sizes: '32x32', href: '/favicon-32x32.png' },
-        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Anton&display=swap' }
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }
       ],
+      // Content may run under the iPhone notch and home bar; the layout pads with safe-area insets.
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       meta: [
-        { name: 'theme-color', content: '#212529' }
+        // Same as the page background (--c-bg in main.css), per colour scheme.
+        { name: 'theme-color', content: '#F7F6F3', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#121214', media: '(prefers-color-scheme: dark)' }
       ],
     },
   },
@@ -60,8 +63,8 @@ export default defineNuxtConfig({
       lang: 'nl-BE',
       start_url: '/?standalone=true',
       display: 'standalone',
-      background_color: '#212529',
-      theme_color: '#212529',
+      background_color: '#F7F6F3',
+      theme_color: '#F7F6F3',
       icons: [
         { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
         { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

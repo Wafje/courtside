@@ -1,16 +1,15 @@
 <template>
-  <div class="flex min-h-screen flex-col">
+  <div class="flex min-h-dvh flex-col font-sans">
     <NuxtPwaManifest />
     <NuxtLoadingIndicator :color="APP_COLOUR" />
     <AppHeader />
-    <main class="mx-auto w-full max-w-7xl flex-1 py-6 sm:px-6 lg:px-8">
-      <div class="px-4 mt-16 sm:px-6 lg:px-8">
-        <slot />
-      </div>
+    <main class="mx-auto w-full max-w-2xl flex-1 px-4 pt-2 pb-6">
+      <slot />
     </main>
-    <footer class="px-4 pb-6 text-center text-xs text-gray-400">
+    <footer class="px-4 pb-[calc(84px+env(safe-area-inset-bottom))] text-center text-xs text-faint">
       {{ APP_NAME }} · {{ $t('app.unofficial') }}
     </footer>
+    <BottomNav />
   </div>
 </template>
 
@@ -19,7 +18,6 @@ const { locale, locales } = useI18n()
 
 useHead({
   htmlAttrs: {
-    class: 'h-full bg-gray-50',
     lang: () => locales.value.find(l => l.code === locale.value)?.language ?? locale.value,
   },
   // Pages set their own title; the app name is appended (or used alone).

@@ -4,12 +4,25 @@ import type { ClubTeam, MatchSummary, Standing } from '#shared/types/vbl'
 export const logoUrl = (clubId: string | null | undefined): string | undefined =>
   clubId ? `https://vblcb.wisseq.eu/vbldata/organisatie/${clubId}_Small.jpg` : undefined
 
-/** `58 - 70`; `? - ?` for a played match without a readable result; empty when not played. */
+/** `58–70`; `?–?` for a played match without a readable result; empty when not played. */
 export const formatScore = (match: Pick<MatchSummary, 'score' | 'played'>): string => {
   if (match.score) {
-    return `${match.score.home} - ${match.score.away}`
+    return `${match.score.home}–${match.score.away}`
   }
-  return match.played ? '? - ?' : ''
+  return match.played ? '?–?' : ''
+}
+
+/** The other team of a match, seen from `teamId`. */
+export const opponentOf = (match: MatchSummary, teamId: string) =>
+  (match.home.id === teamId ? match.away : match.home)
+
+/** The winning side of a played match with a score; `null` for a draw or no score. */
+export const winnerOf = (match: Pick<MatchSummary, 'score'>): 'home' | 'away' | null => {
+  const { score } = match
+  if (!score || score.home === score.away) {
+    return null
+  }
+  return score.home > score.away ? 'home' : 'away'
 }
 
 /** Path segment for a VBL GUID. Team GUIDs contain spaces, so always encode. */
@@ -69,22 +82,12 @@ export const currentStreak = (results: Result[]): { result: Result, length: numb
   return { result: last, length }
 }
 
+/** The team's row in a standings table. */
+export const standingOf = (standings: Standing[] | null | undefined, teamId: string) =>
+  standings?.find(s => s.team.id === teamId) ?? null
+
 /** Index of the most recent played match in a chronological list, or -1. */
 export const lastPlayedIndex = (matches: MatchSummary[]) => matches.findLastIndex(m => m.played)
-
-// --- Colours ----------------------------------------------------------------------------
-
-const NEUTRAL = '#374151'
-
-/** Background and readable text colour for a club or team colour (`#rrggbb`), with a neutral fallback. */
-export const accentStyle = (colour: string | null | undefined) => {
-  const background = colour ?? NEUTRAL
-  const [r, g, b] = [1, 3, 5].map(i => Number.parseInt(background.slice(i, i + 2), 16) / 255) as [number, number, number]
-  // Relative luminance (WCAG); light colours get dark text.
-  const linear = (c: number) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
-  const luminance = 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
-  return { backgroundColor: background, color: luminance > 0.4 ? '#111827' : '#ffffff' }
-}
 
 /**
  * VBL hides the standings of (youth) poules from anonymous users: the teams are listed with

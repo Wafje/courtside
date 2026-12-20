@@ -1,57 +1,59 @@
 <template>
-  <table class="w-full table-fixed text-sm">
-    <caption class="sr-only">
+  <section class="card px-4 py-3">
+    <h2 class="mb-1 text-[13px] font-semibold text-muted">
       {{ $t('sheet.totals') }}
-    </caption>
-    <thead class="text-gray-500">
-      <tr>
-        <th
-          scope="col"
-          class="w-[35%] truncate py-1 text-left font-medium"
+    </h2>
+    <table class="w-full table-fixed text-sm">
+      <thead class="text-[11px] font-semibold text-muted">
+        <tr>
+          <th
+            scope="col"
+            class="w-[30%] truncate py-1 text-left font-semibold"
+          >
+            {{ names.home }}
+          </th>
+          <th
+            scope="col"
+            class="py-1"
+          >
+            <span class="sr-only">{{ $t('sheet.totals') }}</span>
+          </th>
+          <th
+            scope="col"
+            class="w-[30%] truncate py-1 text-right font-semibold"
+          >
+            {{ names.away }}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          v-for="row in rows"
+          :key="row.key"
+          class="border-t border-line"
         >
-          {{ names.home }}
-        </th>
-        <th
-          scope="col"
-          class="py-1 text-center font-medium"
-        >
-          <span class="sr-only">{{ $t('sheet.totals') }}</span>
-        </th>
-        <th
-          scope="col"
-          class="w-[35%] truncate py-1 text-right font-medium"
-        >
-          {{ names.away }}
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr
-        v-for="row in rows"
-        :key="row.key"
-        class="border-t border-gray-100"
-      >
-        <td
-          class="py-1.5 text-left tabular-nums"
-          :class="{ 'font-semibold': row.better && row.home > row.away }"
-        >
-          {{ row.home }}
-        </td>
-        <th
-          scope="row"
-          class="py-1.5 text-center font-normal text-gray-500"
-        >
-          {{ $t(`sheet.${row.key}`) }}
-        </th>
-        <td
-          class="py-1.5 text-right tabular-nums"
-          :class="{ 'font-semibold': row.better && row.away > row.home }"
-        >
-          {{ row.away }}
-        </td>
-      </tr>
-    </tbody>
-  </table>
+          <td
+            class="py-1.5 text-left font-display text-lg tabular-nums"
+            :class="row.better && row.home > row.away ? 'font-bold' : 'font-medium text-muted'"
+          >
+            {{ row.home }}
+          </td>
+          <th
+            scope="row"
+            class="py-1.5 text-center text-xs font-normal text-muted"
+          >
+            {{ $t(`sheet.${row.key}`) }}
+          </th>
+          <td
+            class="py-1.5 text-right font-display text-lg tabular-nums"
+            :class="row.better && row.away > row.home ? 'font-bold' : 'font-medium text-muted'"
+          >
+            {{ row.away }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 </template>
 
 <script setup lang="ts">

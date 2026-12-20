@@ -6,13 +6,14 @@
   />
   <p
     v-else-if="status === 'pending'"
-    class="py-8 text-center font-thin"
+    class="card px-4 py-6 text-center text-sm text-muted"
   >
     {{ $t('match.loadingList') }}
   </p>
   <MatchList
     v-else
     :matches="data ?? []"
+    group-by="date"
     auto-scroll
   />
 </template>
